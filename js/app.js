@@ -406,6 +406,7 @@ function needsPractice(w) {
 /* ---------- local fallback storage ---------- */
 function lsGet() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { return null; } }
 function lsSet() {
+  if (!state.progressLoaded) return;   // never write before the saved state is read: boot renders Home (and builds today's path) first
   const json = JSON.stringify({ words: state.words, bank: state.bank, settings: state.settings, sample: state.sample, progress: state.progress, saved: Date.now() });
   try { localStorage.setItem(LS_KEY, json); } catch {}
   nativeSave(json);
@@ -452,6 +453,7 @@ function loadLocal() {
 /* ---------- saving (one write at a time per document) ---------- */
 let progSaving = false, progDirty = false;
 async function saveProgress() {
+  if (!state.progressLoaded) return;
   if (state.mode !== "online") { lsSet(); return; }
   if (progSaving) { progDirty = true; return; }
   progSaving = true;
@@ -462,6 +464,7 @@ async function saveProgress() {
 }
 let wordsChain = Promise.resolve();
 function saveWords() {
+  if (!state.wordsLoaded) return Promise.resolve(false);
   if (state.mode !== "online") { lsSet(); return Promise.resolve(true); }
   const body = { words: clone(state.words), bank: clone(state.bank), settings: clone(state.settings), sample: state.sample, updated: today() };
   wordsChain = wordsChain.then(() => state.db.doc("lists/current").set(body).then(() => true, (e) => { console.warn(e); return false; }));
