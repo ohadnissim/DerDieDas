@@ -1,0 +1,100 @@
+Verdict: Part A is the right learning direction for Noga's school week and 1 Dec reading test, but it packs too much into one week, repeats a Christmas sticker set that already exists, and hits real traps in `make_week.py`, TTS audio, and home-screen clutter; overall the app is full of love and smart pedagogy, and its biggest upgrade now is turning a crowded 20-tile shelf into a guided daily path.
+
+---
+
+## PART A: This week's plan (view, risks, what I'd change)
+
+### 1. New school list `Wortschatz T,t` (20 words via [make_week.py](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/tools/make_week.py))
+- **Bug risk on `Elefant` (n-Deklination):** [make_week.py](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/tools/make_week.py#L60-L61) auto-builds `den Elefant` unless `week.txt` has `der Elefant 🐘 | den Elefanten`. It also adds `elefant` to `DEN_IDS` ([make_week.py](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/tools/make_week.py#L199-L200)), whereas `Sätze` excludes n-Deklination nouns via `NO_OBJ` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4727)). Fix: write `| den Elefanten` in `week.txt` and add `"elefant"` to `NO_OBJ` (same as `affe` and `loewe`). Also make sure `Tor` is `das Tor`.
+- **Duplicate IDs (`tuer`, `hut`, `tisch`, `tasse`, `auto`):**
+  - `make_week.py` appends `pw-<id>` to `PACKS` after `pk-xw`, so the new `w-`/`n-`/`q-`/`st-den-` slices override `pk-xw` and `DEFAULT_ART` cleanly ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2428-L2429)).
+  - **Picture mismatch:** [make_week.py](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/tools/make_week.py#L77-L79) only checks `img/t-<id>.webp`, so it will generate 5 new cards while `X_WORDS` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1939-L1942)) still points at `img/x-*.webp`. If you want the school-sheet drawings (per [CLAUDE.md](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/CLAUDE.md#L21)), update those 4 `pic` paths in `X_WORDS` to `img/t-*.webp` (or drop them from `X_WORDS` once T is built in) so the same word never shows two different drawings across games.
+- **20 words at once breaks Practice pacing:** `startSession` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2941-L2948)) shuffles all unmastered `state.words` equally. With 20 words at `box: 0` and 5 current-week slots per round (8 minus 3 review), she gets random words each round and struggles to hit 3-in-a-row (`MASTERED`). **Change:** either split T into two 10-word batches, OR update `startSession` to prioritise words already in progress (`box > 0` or `seen > 0`, capping active unmastered focus to ~6–8 words at a time).
+- **Manual follow-ups `make_week.py` does not do:** add new single-T words to `LAUT_WORDS.t` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4976)) and `LESEN_WORDS` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L6792)) so `Wo hörst du?`, `Anfang/Ende`, and `Detektiv` use them. **Leave out `tinte` and `tomate`** from `LAUT_WORDS.t` (two T sounds; `lautItem` at [index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4987) rejects words with more than one match). Also add `MAX_CLAIMS` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2439)) if you want T words in the Max game.
+
+### 2. New game `Welcher Satz passt zum Bild?`
+- **View:** Strong bridge from single words to real sentences, and it matches her school worksheet directly.
+- **Risk 1 (accidental submits / listening shortcut):** If tapping a sentence both reads it aloud AND selects it, she cannot explore the three choices. **Change:** separate **listen** (tap the sentence row or small speaker to hear Mila read the whole sentence with word+rebus highlight, reusing `sayLit`) from **choose** (a big checkbox `☐` on the left of each sentence, just like the worksheet).
+- **Risk 2 (known-words rule):** Your example uses `Oma` and `Baum`, which are not in her word cards or audio packs yet ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1931-L1981)). Stick to her known characters (`Mia, Mil, Max, Mila, Mama, Mann`) and known M/I/L/A/T picture words first, or introduce any new rebus noun through `NEW_WORDS` / `meetWords`.
+- **Risk 3 (audio & difficulty):** Record each full sentence in one Mila take (not word-spliced, so `ist im` sounds natural). Ramp difficulty: start with obvious actor/object contrasts (`Mia` vs `Max`, `Bett` vs `Tisch`), then add tiny-word contrasts (`im Bett` vs `am Bett`) where the rebus pictures are identical so she actually attends to `im`/`am`.
+
+### 3. New games from the 1 Dec reading test (`Anlaute` + `Silben lesen`)
+- **View:** Highest learning impact of anything in Part A. `Silben lesen` is a much better fit than the removed `Lesen` blending game ([CLAUDE.md](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/CLAUDE.md#L193-L197)) because 2-letter CV syllables (`Ba, Be, Pa, Pe, Da, De, Ma, La, Ta`) are natural speech units.
+- **Biggest technical risk (ElevenLabs TTS on isolated sounds & `b/p/d`):**
+  - TTS often spells `H` ("Ha"), `Z` ("Zett"), `Eu` ("E-U"), and turns isolated plosives into letter names. Worse, synthetic `Ba` vs `Pa` vs `Da` can blur on an iPad speaker.
+  - **Change (hard gate before coding):** Record the sound and syllable packs first, run STT check, AND have Ohad do a blind ear test on the iPad speaker. If Ohad cannot tell Mila's `Ba / Pa / Da` and `Be / Pe` apart 100% blind, re-record (or record Ohad/human reference takes).
+- **Pedagogical change for `Anlaute`:** For sounds TTS cannot isolate cleanly (like `H`, `Z`, plosives), anchor them the way a German *Anlauttabelle* does: play a known picture word (`"Auto!"`, `"Hand!"`, `"Eimer!"`, `"Eule!"`) and ask which starting letter/digraph (`Au`, `H`, `Ei`, `Eu`, `Z`) it begins with. Note: she has **zero `Z` words** in her school word lists right now (only stickers/Laden: `Zelt`, `Zug`, `Ziege`), so pick 1–2 known `Z` pictures (`Zelt` or `Zug`) explicitly.
+- **Pedagogical change for `Silben lesen` (`b/p/d` focus):**
+  - Do not start every round with a 3-way `Ba / Pa / Da` trap (too frustrating). Ramp in 3 steps: (1) easy known consonants (`Ma, Mi, La, Li, Ta, Ti`) + `Ba`, (2) 2-way contrasts (`Ba` vs `Pa`, then `Ba` vs `Da`), (3) full `b/p/d` (`Ba/Pa/Da`, `Be/Pe/De`, `Bi/Pi/Di`).
+  - **Contrastive correction on a miss:** If she taps `Pa` when asked for `Ba`, show both cards side-by-side briefly and have Mila say *"Das ist Pa... wir suchen Ba!"* so she hears and sees the difference.
+  - Log per-syllable and per-letter misses in `state.progress` so Ohad can see `Be -> Pe` progress in Grown-ups.
+
+### 4. Two new T stories + new Christmas sticker set
+- **Stop and check the Christmas sticker set:** A `weihnachten` sticker set (12 stickers, `ready: true`, `Winterinsel`, `pk-xm` audio) **already exists** in [index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2041-L2042) and [index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3754), alongside 3 Christmas stories (`story14–16`) in [stories.json](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/data/stories.json#L3100-L3858). Unless Noga has already collected all 12 Christmas stickers and wants a part 2, skip this. (If she did finish them, add stickers to the existing Winterinsel rather than building an 8th island.)
+- **Stories:** Two T-word stories are great (stories 14–16 only used the 5 old `X_WORDS` T nouns). Make sure any `laut`/`pos` word is in `LAUT_WORDS.t`, and avoid en dashes (`–`), which slipped into `story15–16` ([stories.json](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/data/stories.json#L3435)).
+- **Scope warning:** Shipping 20 new words + 3 new games + 2 stories + a sticker set in one week is too much at once for a 7-year-old. **Suggested split:** Week 1 = Wortschatz T (10+10 or focused pool) + `Silben lesen (b/p/d)` + `Anlaute` + 1 T story. Week 2 = `Welcher Satz passt zum Bild?` + 2nd T story.
+
+---
+
+## PART B: Overall app review + Top 7 upgrades for a 7-year-old
+
+### Overall view
+The heart of the app is genuinely special: Mila's warm voice, exact school colours, kind self-correction (`oops()`), clay art, and zero runtime AI. Its main problem right now is **growth without pruning**. Everything accumulated onto one flat home screen and one 7,539-line file, creating two real issues for a 7-year-old who cannot read fluently:
+
+### What is confusing or too much for a 7-year-old right now
+1. **Home screen overload (26 buttons on one screen):** Look at [index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1437-L1470): 3 top-bar buttons + Play + Mila + Quiz + **19 shelf tiles** (6 der/die/das, 8 letters/sounds, 5 world/Christmas) + sticker bar + 3 houses. Adding 3 new games brings it to **29 buttons**. Every game tile relies on a small text label she cannot read (`Wo hörst du?`, `Detektiv`, `Anfang, Ende`, `Stimmt das?`).
+2. **Duplicate games & dead ends:**
+   - Three separate tiles do "hear a letter in a word" (`Wo hörst du?`, `Anfang, Ende`, `Detektiv`).
+   - `Stimmt das?` (needs a parent beside her) sits right next to `Max` (the solo version of the same game). If she taps `Stimmt das?` alone, she gets blocked by `"Jetzt Mama oder Papa!"`.
+   - `Karte` (Shelf 3) is a second menu for `Schreiben`, `Sch-Lok`, and `ich · ach` (Shelf 2), so games live in two places.
+3. **Disconnected rewards & slow pacing:**
+   - **7 separate reward loops** (Stars, Sticker meter, Sticker Book, Garden, Islands, Mila's Tree, plus Advent + Christmas Tree).
+   - Stickers now take **30 stars** (~5 full rounds!) ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2285-L2286)), with no milestone feel in between. Compare that to Christmas ornaments (1 per round, max 3/day), which feels instant and fun.
+   - Laden prices (`★ 650`, `★ 2500` for Zuckerinsel = ~140 days of play) are huge numbers a 1st grader cannot grasp yet ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2060-L2098)).
+   - The Garden stops growing permanently after 12 days played ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2128-L2131), [L3647](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3647)).
+   - **Mila's Tree doesn't grow from other games:** Only leaves played *inside* Mila's Tree feed her ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4410-L4412)). Doing Practice, Quiz, Schreiben, or Silben does nothing for Mila.
+4. **Small bugs & stale spots found in code:**
+   - `quitSession()` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3113-L3120)) and `busy()` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2827)) do not track or clear the newer games (`H`, `DT`, `ZO`, `EC`, `MB`). Quitting mid-round can leave async timers/callbacks dangling.
+   - Grown-ups Progress ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L7289)) shows `stickers.length / 24` (`STICKERS.length`) instead of `ALL_STICKERS().length` (84).
+   - `.rooms` on the home screen is `display:none` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L71)), so `celebrateStarred()` ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2886)) animates hidden elements, and the Help tab still claims tapping Mila on Home plays the der/die/das chant ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L7351)) even though Mila now opens her Tree ([index.html](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3326)).
+
+---
+
+### Top 7 concrete upgrades (ranked by impact for Noga's learning and fun)
+
+1. **"Heute mit Mila" (Daily 3-step quest on Home) — Impact: #1 Learning + Focus**
+   Replace the giant purple Play button's single action with a clear **3-stepping-stone daily trail** right at the top of Home (e.g., Step 1: 1 der/die/das round, Step 2: today's reading/sound focus like Silben `b/p/d` or `Anlaute`, Step 3: 1 Story or `Welcher Satz` → big treasure chest / 3 leaves for Mila). She always knows what to tap first without reading a single word, finishes her real school priorities in ~8 minutes, and gets a big daily finish celebration. Ohad can optionally pin Step 2's focus in Grown-ups!
+
+2. **Declutter Home into 3 big doors (or tabs) instead of 29 buttons — Impact: #2 Usability**
+   Keep Home calm for a 7-year-old:
+   - Top hero: **Heute mit Mila** (daily 3-step quest) + **Mila's Tree**.
+   - Three big illustrated portals below: **Wörter** (der/die/das games + Quiz), **Lesen & Laute** (Silben, Anlaute, Schreiben, Sätze/Welcher Satz, Sch-Lok, ich·ach, Echo), and **Meine Welt** (Inseln, Laden, Geschichten, Kalender/Baum).
+   - Merge `Wo hörst du?` + `Anfang, Ende` + `Detektiv` into one **"Laute hören"** picker (3 visual mode cards), and tuck parent-assisted `Stimmt das?` into a small "Mit Mama/Papa" badge or inside Wörter so she doesn't hit it solo by mistake.
+   - Add **spoken tile previews** (or tap-to-hear on portals) so every button speaks its name.
+
+3. **Make Mila's Tree the unified heart of progress — Impact: #3 Motivation**
+   Right now Mila only grows when she plays inside the tree. Change it so **every finished round in ANY game** drops a glowing leaf onto Mila's home badge (`+1 Blatt`), and tapping Mila lets her feed it to Mila (or play a quick tree branch). That ties all 15+ games to ONE living companion she cares about — caterpillar → cocoon → butterfly → egg — and immediately rewards every single 3-minute round (just like the December ornaments do!).
+
+4. **Track phonics & reading mastery (not just der/die/das) — Impact: #4 Learning**
+   Add lightweight mastery + confusion tracking (`state.progress.phonics`, e.g., per letter in `Anlaute`/`Wo hörst du?` and per syllable pair in `Silben`) mirroring `scoreWord`/`noteMiss`. Two immediate payoffs:
+   - Games adaptively repeat her tricky items (like `Be/Pe` and `Ba/Da`) instead of pure random shuffles.
+   - Grown-ups → **This week** gets a 1-glance **Reading & Sounds box** ("Strong: M, I, L, A · Tricky: Be/Pe, Au/Eu, Sch") right alongside der/die/das.
+
+5. **Fix the 20-word focus window (`startSession` / `mixWords`) — Impact: #5 Retention**
+   Instead of shuffling all 20 new T words at once, keep a **working set of 6–8 unmastered words** (`box > 0` first, then the next unstarted words in order) until she masters a word (3 in a row), which unlocks the next word from this week's list. She hits her first starred words in 2–3 rounds instead of 12, which keeps her proud and makes repetition actually stick.
+
+6. **Tune the reward economy for a 7-year-old (stickers + Laden + Garden) — Impact: #6 Fun**
+   - Drop `perSticker` default from 30 back to **15–20 stars** (2–3 rounds per sticker = one sticker most days she plays) and show a clear visual counter (e.g., 5 big stars filling up, not a tiny bar).
+   - Bring Laden's mega-items down to realistic 1st-grade goals (e.g., `Zuckerinsel` from 2500 → ~600–800 stars, ~4–6 weeks instead of 5 months) and add small daily-buyable treats (like the 60-star Schmuckkiste works in December: e.g., a 50-star "Blumen-Kiste" for her Garden once the 12-day garden caps out!).
+   - Merge Sticker Book and Inseln: put a small "Album" toggle button inside `Inseln` so stickers live in one place, not two.
+
+7. **Clean up Grown-ups + modularise `index.html` — Impact: #7 Reliability & Parent Control**
+   - In Grown-ups: fix the `/ 24` sticker bug, add a **"This week's focus"** selector (e.g., checkmarks for "Wortschatz T", "Silben b/p/d", "Anlaute", "Sch-Lok") that steers "Heute mit Mila", and show a clear **Print / Practice tricky syllables** option.
+   - In code: fix the `quitSession()` / `busy()` leak for `H`, `DT`, `ZO`, `EC`, `MB` by introducing one shared `activeGame` object with a `.stop()` hook, and consider splitting JS data (`data/packs.js`, `js/games/*.js`) out of the 7,539-line `index.html` before adding 3 more games (still 100% static, zero build step, works in GitHub Pages and Capacitor).
+
+---
+
+### What I did not read or could not check
+- I did not read CSS lines 448–800 of `index.html`, `phon.js`, the iOS Capacitor wrapper (`app/ios/`), or inspect the `img/` and `audio/` directories directly.
+- I have not seen the photos of the `Wortschatz T,t` sheet, the `Welcher Satz passt zum Bild?` worksheet, or Noga's 1 Dec reading test (e.g., whether her test used uppercase `Ba/Pe` or lowercase `ba/pe`).
+- I ran in read-only mode (no shell, no browser test).

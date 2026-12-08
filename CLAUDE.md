@@ -228,6 +228,36 @@ Home icons are `img/ic-<name>.webp`: Higgsfield `nano_banana_flash` with the sto
   +1 to +7, Chs words about +6, ich words +1.1 to +5.1. Milch sat at -0.09 on its older recording, so it is not asked for yet.
 - espeak writes Fuchs as fʊxs; it is fʊks (and Dachs daks, Ochse ɔksə). TTS: Mila never says "Ch" alone; she says example words.
 
+## Silben and Anlaute (Wortschatz T week, 2026-12-08)
+From Noga's Leseverstehen test of 1 Dec: Anlaute all right, Silben not (Be read as Pe, Ba as Pa or Da). One home tile
+"Silben" (`silScreen`) with two modes. **Silben**: Mila says a syllable, she taps it; 10 cards: 3 easy, b/p, b/d, then all
+three; the last three in small letters (b and d look alike). A b/p/d mix-up plays what she tapped, then a lip tip
+(`sil-hint-b/p/d`), then the right one. Misses go to `progress.sil` (`{ba: [right, wrong]}`) and hard syllables come first.
+**Anlaute**: a picture word from `detPool`, she picks its first sound (St/Sp count as Sch), then the card flips with the
+sound in bold.
+**Only syllables in `SIL_OK` may be used** (36 of them, in `pk-sil`). Speech-to-text cannot check a lone syllable, so each
+take was scored in the browser with the phon.js phoneme model: the consonant against b/p/d and the vowel against the other
+vowels (German b/d/g come out as unaspirated p/t/k, p/t/k as ph/th/kh). Two spellings were tried ("Ba" and "Bah, Beh,
+Bie"); the better clear take was kept. Not yet clear: Be, Pe, Pi, Bo, Po and the R and F syllables. Ohad should still
+listen to Ba / Pa / Da on the iPad once.
+
+## Satz & Bild (built, hidden until its pictures exist)
+From the "Welcher Text passt zum Bild?" sheet: a picture, three sentences, the wrong two differ by im / am or by who.
+`sbScreen`, 12 scenes in `SB_SCENES`, picture `img/sb-<id>.webp`, all 43 clips in `pk-sb`. Mila first reads all three
+(ear buttons), then she picks; a miss explains `sb-im` / `sb-am` / `sb-wer`. The home tile `sbBtn` is `hidden` until the
+12 scene pictures are made (Higgsfield was out of credits on 2026-12-08): then unhide it and add it to the map.
+
+## Waiting for Higgsfield credits (2026-12-08: the account had 0.02 credits)
+Everything is ready in `tools/pending-t/` (run `gen.py` from there; it writes to the app):
+- `jobs-sb.json`: the 12 Satz & Bild scenes → then unhide `sbBtn`.
+- `jobs-story.json` + `stories-new.json`: stories 17 "Tee für den Tiger" and 18 "Wo ist der Hut?" (10 pages each, text,
+  find targets and Mia lines). Mila and Mia audio are recorded (`audio/sp-story17.mp3`, `sp-story18.mp3`, kept out of git
+  until the pictures exist). Still to do: the Mil/Max lines (`pk-sk17`), find x/y/r from the pictures, `stories.json`.
+- `jobs-stk.json`: 9 new Christmas stickers for the existing "weihnachten" set and the two tile icons (`ic-satzbild`,
+  `ic-silben`, now a glyph). Five sticker takes are already made and picked in `gen/` (Weihnachtsmann, Schneemann, Engel,
+  Eisbär, Mütze): they still need the cut-out and Mila's `stk-weihnachten-<id>` clips.
+- Cards still on emoji: Teller, Tomate, Tee, Treppe, Ente, Tulpe (Tasse uses `x-tasse.webp`).
+
 ## Known words first (Ohad, 2026-11-25)
 "We have to make sure to currently use words she knows … happy to introduce slowly new words, but we cant stir too far away."
 - `NEW_WORDS`: picture words that are not from her school lists (the ich · ach words, added 2026-11-25). The St/Sp words were

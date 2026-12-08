@@ -1,0 +1,119 @@
+[
+ {
+  "name": "stk-weihnachtsmann",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-weihnachtsmann.webp",
+  "cut": "img/cut-weihnachten-weihnachtsmann.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: Santa Claus with a white beard, red coat and a sack. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-schneemann",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-schneemann.webp",
+  "cut": "img/cut-weihnachten-schneemann.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a snowman with a carrot nose, a scarf and a hat. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-engel",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-engel.webp",
+  "cut": "img/cut-weihnachten-engel.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a little Christmas angel child with golden wings and a star. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-eisbaer",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-eisbaer.webp",
+  "cut": "img/cut-weihnachten-eisbaer.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a cute polar bear cub with a red scarf. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-muetze",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-muetze.webp",
+  "cut": "img/cut-weihnachten-muetze.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a red knitted winter bobble hat. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-kugel",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-kugel.webp",
+  "cut": "img/cut-weihnachten-kugel.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a shiny red Christmas tree bauble with a gold cap. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-mandarine",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-mandarine.webp",
+  "cut": "img/cut-weihnachten-mandarine.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a mandarin orange with a green leaf. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-schaukelpferd",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-schaukelpferd.webp",
+  "cut": "img/cut-weihnachten-schaukelpferd.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a wooden rocking horse. One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "stk-lebkuchenherz",
+  "kind": "sticker",
+  "out": "img/stk-weihnachten-lebkuchenherz.webp",
+  "cut": "img/cut-weihnachten-lebkuchenherz.webp",
+  "refs": [
+   "img/stk-weihnachten-glocke.webp",
+   "img/stk-weihnachten-rentier.webp"
+  ],
+  "prompt": "Die-cut sticker in exactly the same style as the reference images: handmade clay / plasticine look, thick white sticker edge around the object, soft shadow, on a plain warm light grey-cream background. The object: a gingerbread heart with white icing decorations (no writing). One object alone in the middle, centred, bright warm Christmas colours. No text, no letters."
+ },
+ {
+  "name": "ic-satzbild",
+  "kind": "icon",
+  "out": "img/ic-satzbild.webp",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f"
+  ],
+  "prompt": "Clay stop-motion style app icon, same style as the style reference: handmade plasticine look. A small framed picture of a red ball in a green tree, and next to it a sheet of paper with three short grey lines and three little tick boxes, one box ticked with a green check mark. Bright, warm, cheerful, simple, on a plain pure white background. No text, no letters."
+ },
+ {
+  "name": "ic-silben",
+  "kind": "icon",
+  "out": "img/ic-silben.webp",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f"
+  ],
+  "prompt": "Clay stop-motion style app icon, same style as the style reference: handmade plasticine look. A big friendly cartoon ear made of clay and three colourful rounded clay cards lying in a fan (blue, yellow, red), the cards are blank. Bright, warm, cheerful, simple, on a plain pure white background. No text, no letters."
+ }
+]

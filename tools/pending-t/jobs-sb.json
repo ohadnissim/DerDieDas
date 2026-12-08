@@ -1,0 +1,146 @@
+[
+ {
+  "name": "sb-mia-auto",
+  "kind": "scene",
+  "out": "img/sb-mia-auto.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-auto.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mia sits INSIDE a small yellow car, behind the steering wheel, waving through the open window. The car is clearly around her. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-katze-bett",
+  "kind": "scene",
+  "out": "img/sb-katze-bett.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/katze.webp",
+   "img/t-bett.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A cat lies INSIDE a bed, tucked under the blanket, only its head on the pillow. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-ball-tor",
+  "kind": "scene",
+  "out": "img/sb-ball-tor.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/l-ball.webp",
+   "img/t-tor.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A football lies INSIDE a football goal, in the net. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-mil-turm",
+  "kind": "scene",
+  "out": "img/sb-mil-turm.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-turm.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mil stands NEXT TO a tall white tower with a red roof, outside, leaning on its wall. He is clearly beside it, not inside. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-mila-apfel",
+  "kind": "scene",
+  "out": "img/sb-mila-apfel.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mila",
+   "img/a-apfel.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mila the caterpillar peeks out of a hole INSIDE a big red apple, her head coming out of the apple. Characters: Mila (exactly like the caterpillar reference: round beige head, curly brown antennae, blue-yellow-red segmented body). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-hund-haus",
+  "kind": "scene",
+  "out": "img/sb-hund-haus.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/hund.webp",
+   "img/haus.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A dog sits outside NEXT TO a small house, beside the front door. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-tiger-bett",
+  "kind": "scene",
+  "out": "img/sb-tiger-bett.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/t-tiger.webp",
+   "img/t-bett.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A tiger sits on the floor NEXT TO a bed, beside it, not on it. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-ente-topf",
+  "kind": "scene",
+  "out": "img/sb-ente-topf.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/t-ente.webp",
+   "img/t-topf.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A white duck sits INSIDE a big blue cooking pot, only its body and head sticking out of the pot. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-max-bett",
+  "kind": "scene",
+  "out": "img/sb-max-bett.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "max",
+   "img/t-bett.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Max lies INSIDE a bed under the blanket, sleeping. Characters: Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-elefant-auto",
+  "kind": "scene",
+  "out": "img/sb-elefant-auto.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/t-elefant.webp",
+   "img/t-auto.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A grey elephant stands NEXT TO a small yellow car, beside it. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-mia-tor",
+  "kind": "scene",
+  "out": "img/sb-mia-tor.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-tor.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mia stands NEXT TO a football goal, beside the goal post, outside the goal. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "sb-maus-haus",
+  "kind": "scene",
+  "out": "img/sb-maus-haus.webp",
+  "aspect": "4:3",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "img/m-maus.webp",
+   "img/haus.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A little mouse looks out of the window of a small house; the mouse is INSIDE the house. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ }
+]

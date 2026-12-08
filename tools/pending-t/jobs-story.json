@@ -1,0 +1,267 @@
+[
+ {
+  "name": "story17-1",
+  "kind": "story",
+  "out": "img/story17-1.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "mil",
+   "max",
+   "img/t-tisch.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A cosy living room in winter, snow outside the window. Mia, Mil and Max come in through the door in winter coats. A set table with a plate, a cup and a teapot. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls); Mil (boy with neat BROWN hair, navy blue sweater with white collar); Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-2",
+  "kind": "story",
+  "out": "img/story17-2.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "max",
+   "img/t-teller.webp",
+   "img/x-tasse.webp",
+   "img/t-tee.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Close view of a wooden table with a plate, a teacup and a steaming green teapot. Max looks at it happily. Characters: Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-3",
+  "kind": "story",
+  "out": "img/story17-3.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-tuer.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. The living room. Mil looks curiously at a closed wooden front door on the right side of the room. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-4",
+  "kind": "story",
+  "out": "img/story17-4.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-tiger.webp",
+   "img/t-tomate.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A friendly tiger stands in the open doorway with snow on his head, holding a red tomato. Mia waves hello. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-5",
+  "kind": "story",
+  "out": "img/story17-5.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "max",
+   "img/t-tiger.webp",
+   "img/x-tasse.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. The shivering tiger sits on a chair wrapped in a blanket. Mia hands him a steaming teacup. Max watches. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls); Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-6",
+  "kind": "story",
+  "out": "img/story17-6.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-elefant.webp",
+   "img/t-tuer.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A big grey elephant squeezes through the front door on the left side of the room. Mil stands on the right, amazed. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-7",
+  "kind": "story",
+  "out": "img/story17-7.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-elefant.webp",
+   "img/t-bett.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. The elephant sits on a bed and the bed breaks in the middle with a crash. Mia holds her hands to her cheeks. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-8",
+  "kind": "story",
+  "out": "img/story17-8.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "mil",
+   "max",
+   "img/t-ente.webp",
+   "img/t-teller.webp",
+   "img/t-tiger.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A white duck waddles in carrying a plate of Christmas cookies. The tiger, Mia, Mil and Max laugh together. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls); Mil (boy with neat BROWN hair, navy blue sweater with white collar); Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-9",
+  "kind": "story",
+  "out": "img/story17-9.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "max",
+   "img/t-telefon.webp",
+   "img/t-tiger.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Max talks into an old yellow telephone. The tiger sits next to him drinking tea. Characters: Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story17-10",
+  "kind": "story",
+  "out": "img/story17-10.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-tiger.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mia paints a picture of the tiger on paper. The real tiger waves goodbye at the door, snow falling outside. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-1",
+  "kind": "story",
+  "out": "img/story18-1.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-hut.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Outside in a snowy village. Mil proudly wears a new black hat with a blue band. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-2",
+  "kind": "story",
+  "out": "img/story18-2.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-hut.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A gust of wind. The hat flies high up in the sky in the top left corner. Mil on the right reaches up after it. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-3",
+  "kind": "story",
+  "out": "img/story18-3.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "mil",
+   "max",
+   "img/t-treppe.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mia, Mil and Max run down a stone staircase in the snowy village. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls); Mil (boy with neat BROWN hair, navy blue sweater with white collar); Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-4",
+  "kind": "story",
+  "out": "img/story18-4.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "max",
+   "img/t-auto.webp",
+   "img/t-ente.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A small yellow car parked in the snow. A white duck sits inside the car at the steering wheel. Max looks in through the window. Characters: Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-5",
+  "kind": "story",
+  "out": "img/story18-5.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-turm.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mia stands next to a tall white tower with a red top covered in snow, looking around. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-6",
+  "kind": "story",
+  "out": "img/story18-6.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "max",
+   "img/t-tor.webp",
+   "img/l-ball.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A snowy football field. A ball lies inside a football goal net. Max cheers. Characters: Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-7",
+  "kind": "story",
+  "out": "img/story18-7.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "img/t-tafel.webp",
+   "img/t-hut.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. A classroom. The black hat hangs on the corner of a green chalkboard on an easel on the right. Mil points at it from the left. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-8",
+  "kind": "story",
+  "out": "img/story18-8.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mia",
+   "img/t-hut.webp",
+   "img/t-tomate.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Close view: the hat lies upside down on a school desk and a red tomato lies inside it. Mia looks surprised. Characters: Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-9",
+  "kind": "story",
+  "out": "img/story18-9.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "max",
+   "img/t-hut.webp",
+   "img/t-teller.webp",
+   "img/t-tomate.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mil wears his hat again and smiles. Max puts the tomato on a white plate. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar); Max (boy with SPIKY RED hair, light blue shirt, grey trousers). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ },
+ {
+  "name": "story18-10",
+  "kind": "story",
+  "out": "img/story18-10.webp",
+  "aspect": "16:9",
+  "refs": [
+   "56a6949f-0dc8-4c09-a972-940f8bd2ba9f",
+   "mil",
+   "mia",
+   "img/t-tafel.webp",
+   "img/t-tinte.webp"
+  ],
+  "prompt": "Clay stop-motion style scene, same style as the style reference: handmade plasticine look. Mil draws a picture of his hat on the green chalkboard. A blue ink bottle stands on the desk. Mia claps. Characters: Mil (boy with neat BROWN hair, navy blue sweater with white collar); Mia (girl with BLACK hair in two braids, white long-sleeve top, light blue-grey overalls). Each character looks exactly like their own reference image. Objects follow their reference drawings but are made of clay like everything else. Bright, warm, cheerful children's picture book. No text, no letters."
+ }
+]

@@ -46,6 +46,16 @@ Built in this order, one PR per step. Tick a step when its PR is merged, and not
         cards and Mila's voices the usual way (CLAUDE.md), ready as a PR.
 11. [x] **Weekly voice report for grown-ups:** per sound, how often she said it right, with a couple of her clips.
 
+## Neon's ideas (co-architect review, 2026-12-08; full text in tools/pending-t/neon-t.txt)
+1. [ ] **Heute mit Mila**: a daily quest of 3 short steps instead of choosing from the whole shelf.
+2. [ ] **Three doors on Home**: merge Wo hörst du / Anfang-Ende / Detektiv into one door; hide "Stimmt das?".
+3. [ ] **Mila's tree grows from every game**, not only from its own games.
+4. [ ] **Phonics mastery per sound**, plus a short reading box for grown-ups (what she can read, what is next).
+5. [ ] **Focus window**: a working set of 6 to 8 unlearned words at a time inside `mixWords` (20 at once is too many).
+6. [ ] **Rewards**: a sticker every 15 to 20 stars instead of 30, cheaper Laden items, Album and Inseln in one place.
+7. [ ] **Grown-ups fixes**: the sticker "/24" count, the help text; split `index.html` into modules.
+8. [ ] **Bugs it found**: `quitSession` / `busy` do not clear H, ZO, EC, MB; `.rooms` is hidden.
+
 ## Rules for every step
 - Known words first: games use only words she knows; new words are shown on a "Neue Wörter!" card first, at most two a day
   (Ohad, 2026-11-25: "we cant stir too far away").
