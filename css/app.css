@@ -893,7 +893,11 @@ textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
 .sbrow.right{box-shadow:0 0 0 5px #3FB37F,0 6px 0 var(--line)}
 .sbrow.saying{background:#FFF6D8;box-shadow:0 0 0 4px #F7B92B,0 6px 0 var(--line)}
 .sbrow.saying .sbtxt{color:var(--grape)}
-.sbctl{justify-content:center;padding-bottom:clamp(8px,2vh,20px)}
+.sbctl{justify-content:center;padding-bottom:clamp(8px,2vh,20px);min-height:clamp(80px,13vmin,120px)}
+/* Mila sits under the picture, never in front of the sentences; in landscape the sentences stay beside the picture */
+.sbside{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,18px)}
+.sbside .mila-btn{width:clamp(64px,10vmin,88px)}
+@media (min-aspect-ratio:1/1){.sbstage{flex-wrap:nowrap}.sbpic{width:clamp(200px,min(32vw,44vh),480px)}.sbrows{flex:0 1 auto;min-width:0}.sbtxt{font-size:clamp(22px,3.9vmin,40px)}}
 /* Laute & Silben (her Leseverstehen test) */
 .silbtns{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;justify-content:center}
 .silbtn{min-width:clamp(110px,min(22vw,18vh),180px);padding:clamp(14px,2.4vh,26px) clamp(16px,2.6vw,30px);border-radius:28px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6);box-shadow:inset 0 0 0 3px #F5D9A0,0 7px 0 #E2BE7A;font:800 clamp(52px,min(11vw,10vh),96px)/1 var(--display);color:#3B2352}
@@ -1545,6 +1549,8 @@ circle.inked{fill:#8E3FC7;stroke:none}
 .lword .sy{position:relative;display:inline-block;padding-bottom:.12em}
 .lword .sy::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:.14em;border:.05em solid currentColor;border-top:0;border-radius:0 0 1em 1em;opacity:.55}
 .lword .art.die{color:var(--die)}
+.lword .art.der{color:var(--der)}
+.lword .art.das{color:var(--das-ink)}
 .lword.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .lstage.pl .lword{min-width:0;width:clamp(110px,20vmin,180px);aspect-ratio:1;padding:0;border-radius:28px;background:var(--grape);box-shadow:0 0 0 3px var(--line),var(--lift);display:grid;place-items:center}
 .lstage.pl .lword .detq{font-size:clamp(56px,11vmin,100px);animation:pulse 1.6s ease-in-out infinite}

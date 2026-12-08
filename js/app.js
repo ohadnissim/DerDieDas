@@ -979,7 +979,7 @@ function show(name) {
 }
 let S = null, Q = null, M = null, J = null, ST = null, WU = null, G = null, T = null, L = null, B = null, SL = null, SB = null, SY = null, DT = null, H = null, ZO = null, EC = null, MB = null;
 let lastActivity = "practice";
-const busy = () => !!(S || Q || M || J || ST || WU || G || T || L || B || SL || SB || SY || DT || H || ZO || EC || MB);
+const busy = () => !!(S || Q || M || J || ST || WU || G || T || L || B || SL || SB || SY || DT || H || ZO || EC || MB || RD);
 
 /* ---------- home ---------- */
 function renderStars() {
@@ -1271,7 +1271,7 @@ function finishSession() {
 }
 function quitSession() {
   clearFix();
-  if (busy()) { saveProgress(); S = Q = M = J = ST = G = T = L = B = SL = SB = SY = DT = H = ZO = EC = MB = null; }
+  if (busy()) { saveProgress(); S = Q = M = J = ST = G = T = L = B = SL = SB = SY = DT = H = ZO = EC = MB = RD = null; }
   ADV = null; slMicStop();
   stopRecording();
   stopAudio();
@@ -1452,7 +1452,7 @@ function showDone(earned, rows, fresh, offerQuiz, grew) {
       .then(() => {
         if (!setDone) return;
         // a whole themed set is complete: trophy, fanfare, and the next mission
-        $("setDone").textContent = "🏆 " + setDone.name + " – komplett!"; $("setDone").hidden = false;
+        $("setDone").textContent = "🏆 " + setDone.name + " komplett!"; $("setDone").hidden = false;
         confetti(); fanfare(); sparkle($("setDone"), 24);
         const next = activeSet(), parts = [C("f-setdone")];
         if (next && next.id !== "erste") { parts.push(C("f-mission-" + next.id)); state.progress.missionSeen = next.id; saveProgress(); }
@@ -5037,7 +5037,8 @@ function detHit(p, k, id) {
   const q = p.toLowerCase();
   if (id === "sch") return q === "sch" || (k === 0 && (q === "st" || q === "sp"));
   if (id === "a") return q.startsWith("a") && q !== "au";
-  if (id === "t") return q.startsWith("t") && q !== "tz";
+  if (id === "t") return (q.startsWith("t") && q !== "tz") || (k === 0 && q.startsWith("st"));
+  if (id === "p") return q.startsWith("p") || (k === 0 && q.startsWith("sp"));
   return q.startsWith(id);
 }
 function startDet(id) {
@@ -5045,7 +5046,7 @@ function startDet(id) {
   DT = { phase: "pick" };
   if (id) return detPick(id);
   $("detStage").hidden = true; $("detPickBox").hidden = false; $("detDots").innerHTML = "";
-  $("detPickBox").innerHTML = [...LETTERS, ...LAUT_ONLY].map(l => {
+  $("detPickBox").innerHTML = [...LETTERS, ...LAUT_ONLY].filter(l => CLIP_TEXT["ld-" + l.id]).map(l => {
     const w = findWord(l.word);
     return '<button class="wtile" data-id="' + l.id + '" aria-label="' + l.up + " " + l.low + '"><span class="pair">' + l.up + " " + l.low + "</span>" + (w ? faceHTML(w) : "") + "</button>";
   }).join("");
@@ -5899,7 +5900,7 @@ $("liesPics").addEventListener("click", (e) => {
     return rdMiss(q, b, rdSay(q));
   }
   b.classList.add("right");
-  if (RD.mode === "pl") $("liesWord").innerHTML = '<span class="lw"><span class="art die">die</span> ' + esc(q.many ? q.noun : q.w.noun) + "</span>";
+  if (RD.mode === "pl") { const art = q.many ? "die" : q.w.article; $("liesWord").innerHTML = '<span class="lw"><span class="art ' + art + '">' + art + "</span> " + esc(q.many ? q.noun : q.w.noun) + "</span>"; }
   rdRight(q, b);
 });
 const rdAgain = () => { if (!RD || !RD.list[RD.i]) return; const q = RD.list[RD.i]; if (RD.mode === "lies") { q.heard = true; say([N(q.w)]); } else say(rdSay(q)); };
@@ -6270,7 +6271,7 @@ function readingReport() {
   const ph = state.progress.phon, sy = state.progress.sil;
   const row = (label, keys, cls) => keys.length ? '<p style="margin-top:6px"><b>' + label + ':</b> ' + keys.map(k => '<span class="chip ' + cls + '" style="display:inline-block;padding:2px 10px;margin:2px">' + esc(up(k)) + "</span>").join("") + "</p>" : "";
   const body = row("Sounds she knows", strong(ph), "das") + row("Sounds still tricky", tricky(ph), "die") + row("Syllables she reads well", strong(sy), "das") + row("Syllables still tricky", tricky(sy), "die");
-  const f = todayFocus(), fname = { sil: "Silben", anl: "Anlaute", laut: "Wo hörst du?", write: "Schreiben", sent: "Sätze", sch: "Sch-Lok", echo: "Echo" }[f];
+  const f = todayFocus(), fname = { sil: "Silben", anl: "Anlaute", laut: "Wo hörst du?", write: "Schreiben", sent: "Sätze", sch: "Sch-Lok", echo: "Echo", bau: "Silben-Bau", lies: "Lies das Wort" }[f] || f;
   return '<section><h3>Reading &amp; sounds</h3>' + (body || '<p class="small">Nothing yet. This fills in as she plays Silben, Anlaute, Wo hörst du? and Lautdetektiv.</p>') +
     '<p class="small" style="margin-top:8px">Today\'s game on Mila\'s path: <b>' + fname + '</b>' + (state.settings.focus ? " (set by you in Settings)" : " (Mila picks; tricky syllables come up more often)") + ".</p></section>";
 }
