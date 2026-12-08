@@ -72,7 +72,7 @@ const X_WORDS = [
 // St and Sp words are known from the start (Ohad, 2026-11-25: "add them now, she needs to practice these as well")
 const NEW_WORDS = new Set([
   "licht", "becher", "broetchen", "kirche", "maedchen", "buch", "dach", "bauch", "kuchen", "koch", "drache", "fuchs", "dachs", "ochse"]);
-const newPerDay = () => [2, 4, 6].includes(Number(state.settings.newPerDay)) ? Number(state.settings.newPerDay) : 4;   // grown-ups pick 2, 4 or 6 (Neon round 2)
+const newPerDay = () => [2, 4, 6].includes(Number(state.settings.newPerDay)) ? Number(state.settings.newPerDay) : 6;   // grown-ups pick 2, 4 or 6 (Neon round 2); 6 since Ohad, 2026-12-08
 const isKnown = (id) => !NEW_WORDS.has(id) || !!(state.progress.met && state.progress.met[id]);
 const newToday = () => Object.values(state.progress.met || {}).filter(d => d === today()).length;
 // which of these new words may be shown today (none once today's two are used)
@@ -382,6 +382,7 @@ const setProg = (id, patch) => { state.progress.words[id] = { ...prog(id), ...pa
 // First-try answers (practice and quiz) needed for each new sticker.
 const perSticker = () => Math.max(3, Number(state.settings.perSticker) || 30);
 function fixPace() { if (state.settings.r2 !== 1) { state.settings.r2 = 1; if (state.settings.sayFirst !== "new") state.settings.sayFirst = "smart"; if (![2, 4, 6].includes(Number(state.settings.newPerDay))) state.settings.newPerDay = 4; }
+  if (state.settings.r3 !== 1) { state.settings.r3 = 1; state.settings.newPerDay = 6; }   // Ohad, 2026-12-08: "set new words a day to 6"
   if (state.settings.stkPace !== 2) { if (!(Number(state.settings.perSticker) > 10)) state.settings.perSticker = 30; state.settings.stkPace = 2; } }
 function syncLearn() { const n = Number(state.settings.learnAfter); MASTERED = [3, 4, 5].includes(n) ? n : 3; }
 const learned = (w) => (prog(w.id).box || 0) >= MASTERED;
