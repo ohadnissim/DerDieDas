@@ -3854,6 +3854,554 @@
      }
     }
    ]
+  },
+  {
+   "id": "story17",
+   "title": "Tee für den Tiger",
+   "cover": "img/story17-1.webp",
+   "titleAudio": "t-story17",
+   "sprite": {
+    "file": "sp-story17",
+    "map": {
+     "t-story17": [
+      0.3,
+      1.454
+     ],
+     "story17-1": [
+      2.054,
+      5.195
+     ],
+     "story17-2": [
+      7.549,
+      3.323
+     ],
+     "sq17-tasse": [
+      11.172,
+      1.4
+     ],
+     "story17-3": [
+      12.872,
+      2.748
+     ],
+     "sf17-tuer": [
+      15.92,
+      1.6
+     ],
+     "story17-4": [
+      17.82,
+      3.463
+     ],
+     "story17-5": [
+      21.583,
+      3.612
+     ],
+     "story17-6": [
+      25.495,
+      3.1
+     ],
+     "sf17-elefant": [
+      28.895,
+      1.851
+     ],
+     "story17-7": [
+      31.046,
+      2.859
+     ],
+     "sq17-bett": [
+      34.205,
+      1.446
+     ],
+     "story17-8": [
+      35.951,
+      3.2
+     ],
+     "story17-9": [
+      39.451,
+      3.601
+     ],
+     "story17-10": [
+      43.352,
+      3.122
+     ],
+     "sk17-1a": [
+      46.775,
+      1.476
+     ],
+     "sk17-4a": [
+      48.551,
+      1.262
+     ],
+     "sk17-7a": [
+      50.113,
+      1.232
+     ],
+     "sk17-10a": [
+      51.645,
+      1.801
+     ]
+    }
+   },
+   "pages": [
+    {
+     "img": "img/story17-1.webp",
+     "text": "Es ist kalt. Mia, Mil und Max kommen nach Hause. Der Tisch ist schon gedeckt.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Brr, ist das kalt!",
+       "audio": "sk17-1a"
+      }
+     ],
+     "audio": "story17-1",
+     "laut": {
+      "word": "tisch",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story17-2.webp",
+     "text": "Auf dem Tisch stehen ein Teller, eine Tasse und Tee.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Tee! Lecker!",
+       "audio": "sk17-2a"
+      }
+     ],
+     "audio": "story17-2",
+     "q": {
+      "text": "Was steht auf dem Tisch?",
+      "answer": "tasse",
+      "choices": [
+       "tasse",
+       "tafel",
+       "tor"
+      ],
+      "audio": "sq17-tasse"
+     }
+    },
+    {
+     "img": "img/story17-3.webp",
+     "text": "Da klopft es an der Tür. Tock, tock, tock!",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Wer ist da?",
+       "audio": "sk17-3a"
+      }
+     ],
+     "audio": "story17-3",
+     "find": {
+      "text": "Wo ist die Tür? Zeig mal!",
+      "answer": "tuer",
+      "audio": "sf17-tuer",
+      "x": 83,
+      "y": 48,
+      "r": 14
+     }
+    },
+    {
+     "img": "img/story17-4.webp",
+     "text": "Es ist der Tiger! Er hat eine Tomate mitgebracht.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Hallo, Tiger!",
+       "audio": "sk17-4a"
+      }
+     ],
+     "audio": "story17-4",
+     "pos": {
+      "word": "tiger",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story17-5.webp",
+     "text": "Der Tiger friert. Mia gibt ihm heißen Tee in einer Tasse.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Vorsicht, heiß!",
+       "audio": "sk17-5a"
+      }
+     ],
+     "audio": "story17-5",
+     "laut": {
+      "word": "tasse",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story17-6.webp",
+     "text": "Dann kommt auch der Elefant. Er passt kaum durch die Tür!",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Oh, ist der groß!",
+       "audio": "sk17-6a"
+      }
+     ],
+     "audio": "story17-6",
+     "find": {
+      "text": "Wo ist der Elefant? Zeig mal!",
+      "answer": "elefant",
+      "audio": "sf17-elefant",
+      "x": 60,
+      "y": 45,
+      "r": 16
+     }
+    },
+    {
+     "img": "img/story17-7.webp",
+     "text": "Der Elefant setzt sich auf das Bett. Krach!",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Oh nein, das Bett!",
+       "audio": "sk17-7a"
+      }
+     ],
+     "audio": "story17-7",
+     "q": {
+      "text": "Wo sitzt der Elefant?",
+      "answer": "bett",
+      "choices": [
+       "bett",
+       "tisch",
+       "turm"
+      ],
+      "audio": "sq17-bett"
+     }
+    },
+    {
+     "img": "img/story17-8.webp",
+     "text": "Alle lachen. Die Ente bringt Plätzchen auf einem Teller.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Plätzchen!",
+       "audio": "sk17-8a"
+      }
+     ],
+     "audio": "story17-8",
+     "laut": {
+      "word": "teller",
+      "letter": "l"
+     }
+    },
+    {
+     "img": "img/story17-9.webp",
+     "text": "Max ruft mit dem Telefon die Oma an: Der Tiger ist da!",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Hallo Oma!",
+       "audio": "sk17-9a"
+      }
+     ],
+     "audio": "story17-9",
+     "ask": {
+      "word": "telefon",
+      "who": "mil"
+     }
+    },
+    {
+     "img": "img/story17-10.webp",
+     "text": "Zum Schluss malt Mia den Tiger. Tschüss, Tiger!",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Tschüss, lieber Tiger!",
+       "audio": "sk17-10a"
+      }
+     ],
+     "audio": "story17-10",
+     "satz": {
+      "s": "mia",
+      "o": "tiger"
+     }
+    }
+   ]
+  },
+  {
+   "id": "story18",
+   "title": "Wo ist der Hut?",
+   "cover": "img/story18-1.webp",
+   "titleAudio": "t-story18",
+   "sprite": {
+    "file": "sp-story18",
+    "map": {
+     "t-story18": [
+      0.3,
+      0.919
+     ],
+     "story18-1": [
+      1.519,
+      2.351
+     ],
+     "story18-2": [
+      4.17,
+      2.672
+     ],
+     "sf18-hut": [
+      7.142,
+      1.456
+     ],
+     "story18-3": [
+      8.897,
+      3.322
+     ],
+     "story18-4": [
+      12.519,
+      3.941
+     ],
+     "sq18-ente": [
+      16.76,
+      1.063
+     ],
+     "story18-5": [
+      18.123,
+      3.429
+     ],
+     "story18-6": [
+      21.852,
+      3.154
+     ],
+     "sq18-ball": [
+      25.306,
+      1.024
+     ],
+     "story18-7": [
+      26.63,
+      2.684
+     ],
+     "sf18-tafel": [
+      29.614,
+      1.804
+     ],
+     "story18-8": [
+      31.717,
+      2.079
+     ],
+     "sq18-tomate": [
+      34.096,
+      1.417
+     ],
+     "story18-9": [
+      35.813,
+      3.548
+     ],
+     "story18-10": [
+      39.661,
+      3.529
+     ],
+     "sk18-3a": [
+      43.49,
+      0.516
+     ],
+     "sk18-5a": [
+      44.307,
+      1.01
+     ],
+     "sk18-8a": [
+      45.616,
+      0.883
+     ],
+     "sk18-10a": [
+      46.8,
+      1.162
+     ]
+    }
+   },
+   "pages": [
+    {
+     "img": "img/story18-1.webp",
+     "text": "Mil hat einen neuen Hut. Er ist schwarz.",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Mein Hut!",
+       "audio": "sk18-1a"
+      }
+     ],
+     "audio": "story18-1b",
+     "pos": {
+      "word": "hut",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story18-2.webp",
+     "text": "Huiii! Der Wind kommt. Der Hut fliegt weg!",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Oh nein, mein Hut!",
+       "audio": "sk18-2a"
+      }
+     ],
+     "audio": "story18-2",
+     "find": {
+      "text": "Wo ist der Hut? Zeig mal!",
+      "answer": "hut",
+      "audio": "sf18-hut",
+      "x": 20,
+      "y": 20,
+      "r": 12
+     }
+    },
+    {
+     "img": "img/story18-3.webp",
+     "text": "Mia, Mil und Max laufen schnell die Treppe hinunter.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Schnell!",
+       "audio": "sk18-3a"
+      }
+     ],
+     "audio": "story18-3",
+     "laut": {
+      "word": "treppe",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story18-4.webp",
+     "text": "Ist der Hut im Auto? Nein, im Auto ist die Ente.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Quak, quak!",
+       "audio": "sk18-4a"
+      }
+     ],
+     "audio": "story18-4",
+     "q": {
+      "text": "Wer ist im Auto?",
+      "answer": "ente",
+      "choices": [
+       "ente",
+       "tiger",
+       "elefant"
+      ],
+      "audio": "sq18-ente"
+     }
+    },
+    {
+     "img": "img/story18-5.webp",
+     "text": "Ist der Hut am Turm? Nein, am Turm ist nur Schnee.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Hier ist er nicht!",
+       "audio": "sk18-5a"
+      }
+     ],
+     "audio": "story18-5",
+     "laut": {
+      "word": "turm",
+      "letter": "m"
+     }
+    },
+    {
+     "img": "img/story18-6.webp",
+     "text": "Ist der Hut im Tor? Nein, im Tor ist ein Ball.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Tor!",
+       "audio": "sk18-6a"
+      }
+     ],
+     "audio": "story18-6",
+     "q": {
+      "text": "Was ist im Tor?",
+      "answer": "ball",
+      "choices": [
+       "ball",
+       "topf",
+       "hut"
+      ],
+      "audio": "sq18-ball"
+     }
+    },
+    {
+     "img": "img/story18-7.webp",
+     "text": "Da! Der Hut hängt in der Schule an der Tafel!",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Da ist er!",
+       "audio": "sk18-7a"
+      }
+     ],
+     "audio": "story18-7",
+     "find": {
+      "text": "Wo ist die Tafel? Zeig mal!",
+      "answer": "tafel",
+      "audio": "sf18-tafel",
+      "x": 78,
+      "y": 45,
+      "r": 16
+     }
+    },
+    {
+     "img": "img/story18-8.webp",
+     "text": "Und im Hut liegt eine Tomate!",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Eine Tomate?",
+       "audio": "sk18-8a"
+      }
+     ],
+     "audio": "story18-8",
+     "q": {
+      "text": "Was liegt im Hut?",
+      "answer": "tomate",
+      "choices": [
+       "tomate",
+       "tasse",
+       "tulpe"
+      ],
+      "audio": "sq18-tomate"
+     }
+    },
+    {
+     "img": "img/story18-9.webp",
+     "text": "Mil setzt den Hut auf. Die Tomate kommt auf den Teller.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Lecker!",
+       "audio": "sk18-9a"
+      }
+     ],
+     "audio": "story18-9",
+     "ask": {
+      "word": "teller",
+      "who": "max"
+     }
+    },
+    {
+     "img": "img/story18-10.webp",
+     "text": "Zum Schluss malt Mil den Hut an die Tafel. Mit Tinte!",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Das ist schön, Mil!",
+       "audio": "sk18-10a"
+      }
+     ],
+     "audio": "story18-10",
+     "satz": {
+      "s": "mil",
+      "o": "hut"
+     }
+    }
+   ]
   }
  ]
 }

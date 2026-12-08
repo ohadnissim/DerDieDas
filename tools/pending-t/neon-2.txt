@@ -1,0 +1,163 @@
+Verdict: For a fast 7-year-old who burns through sticker sets and handles 20-word weeks easily, the highest-leverage stretch is a 4-step German reading ladder plus a zero-new-art Glitzer sticker endgame, and the visual layer needs a unified midnight-clay palette, calmer idle motion, and fixes for live dark-mode CSS bugs (including an invisible checkbox border and a stray syntax error).
+
+---
+
+## 1. Top 6 Upgrades to Stretch a Fast Learner (Ranked)
+
+*(Excludes everything Claude is already building: Heute mit Mila, 3 Home doors, merged Laute hören, universal Mila tree leaves, phonics mastery + grown-ups box, cheaper Laden, Album inside Inseln, grown-ups fixes, busy/quitSession fix, and JS split.)*
+
+### 1. A 4-Step Reading Ladder Beyond Single Syllables (Highest learning impact)
+Right now `Silben` ([index.html#L7052-L7068](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L7052-L7068)) stops at single CV syllables (`Ba / Pa / Da`), and `Satz & Bild` ([index.html#L6969-L6974](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L6969-L6974)) still replaces nouns with rebus pictures. With old `Lesen` removed ([CLAUDE.md#L193-L197](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/CLAUDE.md#L193-L197)), there is no bridge from `La` to reading `Lama` or a short sentence on her own.
+- **What to change:** Add three progressive modes inside `silScreen` / `sbScreen` (almost zero new audio needed):
+  1. **Silben-Bau (2-syllable assembly):** Show a known 2-syllable picture (`Lama, Lupe, Sofa, Mama, Mila, Taxi, Igel, Tafel, Tiger, Auto, Ente, Tulpe`), play existing `N(w)`, and let her tap two syllable cards in order (`La` + `ma`, `Ti` + `ger`, with 1 distractor like `Pa` or `da`). Colour alternating syllables in classic 1st-grade German *Silbenmethode* blue/red.
+  2. **Lies das Wort (silent decode to picture):** Show ONE written 2-syllable word with gentle syllable dots (`La·ma`, `So·fa`, `Au·to`, `Ti·ger`) and **3 known pictures** below. Mila stays quiet until she taps (ear button available as backup). On the right tap, Mila reads `W(w)` and cheers. Unlike old `Lesen`, this needs zero synthetic phoneme stretching.
+  3. **Satz & Bild "Profi-Modus" (no rebus):** Once she gets 5/6 in a `sbScreen` round, unlock a toggle in `sbHTML()` ([index.html#L6969-L6974](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L6969-L6974)) that renders `SB_PLACE` (`Auto, Bett, Tor, Turm, Apfel, Haus, Topf`) as written words instead of pictures, and hides the `sbear` button until after a miss or tap.
+- **Sure:** Confirmed from `silRound`, `SB_SCENES`, and `CLAUDE.md`.
+
+### 2. Keep Stickers Coming Without Making Them Cheaper: Glitzer-Tier + Visitor Quests + 3 New Sets
+Right now `ALL_STICKERS()` caps at 84 stickers ([index.html#L2103-L2117](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2103-L2117)); once `nextStickerId()` returns `null` ([index.html#L2181-L2187](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2181-L2187)), the sticker meter freezes at `★` ([index.html#L2921](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2921)) and stars stop unlocking stickers. Even adding the 9 queued Christmas stickers ([jobs-stk.json#L1-L99](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/tools/pending-t/jobs-stk.json#L1-L99)) only buys a fast player ~2 weeks.
+- **What to change (keeps 30 stars/sticker):**
+  1. **Glitzer-Sticker (Tier 2, zero Higgsfield credits needed):** Add `progress.glitzer = []` in `normalizeProgress()` ([index.html#L2283-L2326](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2283-L2326)). Once a themed set reaches 12/12, its stickers become eligible for a **Glitzer-Upgrade** (gold holographic shimmer + crown/star halo in CSS on both the Album and Islands). She can earn Glitzer-Stickers either via the same 30-star track after finishing a set, or as a bonus for a clean Profi-Quiz. That immediately doubles the 84-sticker runway to 168 milestones with zero new art.
+  2. **Island "Wunsch-Aufträge" (interactive collection goals):** Extend the existing island visitor mechanic (`.visit` at [index.html#L1277-L1309](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1277-L1309)) so Mia/Mil/Max occasionally bring a **3-sticker mini-quest** (*"Bring mir 3 der-Sticker!"* or *"3 fliegende Sticker!"*). Finishing one awards a golden frame or Glitzer-Upgrade for one sticker, turning her sticker collection into an active grammar game.
+  3. **3 high-appeal new sets when Higgsfield credits refill:** `Weltraum` (der Astronaut, der Planet, die Rakete, das Ufo...), `Dinosaurier` (der Vulkan, das Fossil, das Ei...), and `Safari` (die Giraffe, das Zebra, der Pinguin...) — each adds 12 new `der/die/das` words plus an island.
+- **Sure:** Confirmed from `STICKER_SETS`, `nextStickerId`, and `.visit`.
+
+### 3. Auto-Fade Training Wheels + "Profi" Harder Tiers Across Existing Games
+Because she is fast, the app currently over-scaffolds her:
+- `state.settings.sayFirst` defaults to `"always"` ([index.html#L2277](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2277), [L3031](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3031)), meaning Mila tells her the answer (`"der Tiger"`) *before* she taps even on words she already answered right twice!
+- `Sätze` (`nextSent`, [index.html#L4890-L4899](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4890-L4899)) always reads the whole sentence aloud before emptying the article circles.
+- **What to change:**
+  1. **Smart recall default (`sayFirst: "smart"`):** In `nextCard()` ([index.html#L3031](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L3031)), speak `W(w)` (`"der Tiger"`) only when `prog(w.id).box === 0`. At `box >= 1`, speak `N(w)` (`"Tiger"`) or `C("f-wieheisst")` so she must recall the article herself. Do the same in `nextSent()`: once she has cleared 2 rounds of `Sätze`, skip the upfront full read so she fills `der/den/die/das` cold.
+  2. **Word-to-Picture Memory (Profi-Memory):** In `memory` ([index.html#L1087](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1087)), add a toggle or Level 2 where one card shows the picture and its matching pair shows the **written word** (`die Maus` / `der Tiger`, article coloured). Killer reading + article workout using existing data.
+  3. **Faster `Blasen` Level 2:** In `startBubbles()` ([index.html#L4587-L4641](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4587-L4641)), once she scores a 5-streak (`b.streak % 5 === 0`, [L4674](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4674)), offer a **Schnell-Modus** (higher speed, 2-article switch mid-round, bonus +2★).
+- **Sure:** Confirmed from `nextCard`, `nextSent`, and `startBubbles`.
+
+### 4. "Wort-Werkstatt" (Magnetic Tile Spelling) + `B/b, P/p, D/d` in `Schreiben`
+`Schreiben` only has 5 letters (`M, I, L, A, T`, [index.html#L4987-L4993](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4987-L4993)) and stops after single-letter tracing. Meanwhile `LAUT_WORDS` ([index.html#L5025-L5048](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L5025-L5048)) and `LESEN_WORDS` ([index.html#L6859](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L6859)) already contain clean phoneme-tile splits for 60+ known words (`["M","au","s"]`, `["T","i","sch"]`, `["L","a","m","a"]`).
+- **What to change:**
+  1. **Add `B/b`, `P/p`, `D/d` to `GLYPHS` & `LETTERS`** ([index.html#L4968-L4993](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L4968-L4993)): Kinesthetic tracing of `b` (stroke down, belly right) vs `d` (belly left, stroke up-down) directly reinforces the exact `b/p/d` distinction from her 1 Dec reading test.
+  2. **New "Wort-Werkstatt" game (reusing `LAUT_WORDS` + `LESEN_WORDS` + `n-<id>` audio):** Show a picture and scrambled sound tiles (`M`, `au`, `s` + 1 tricky distractor like `n` or `p`). She taps tiles in order into the puzzle slots (`.htiles`) to build the word. Zero new recordings required.
+- **Sure:** Confirmed from `GLYPHS`, `LETTERS`, `LAUT_WORDS`, and `LESEN_WORDS`.
+
+### 5. "Ich lese selbst!" Mode on Stories + Voice-Recorded `Mein Buch`
+Stories currently auto-read every page via Mila, and once seen (`storyDone`, [index.html#L2915](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2915)), there is no harder replay mode. `Mein Buch` ([index.html#L7394-L7456](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L7394-L7456)) is capped at `"<Hero> malt <Object>"`.
+- **What to change:**
+  1. **Self-read toggle on replayed stories (`story` screen, [index.html#L1920-L1936](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1920-L1936)):** Add a small book button on the bar for stories already in `storiesSeen`. When active, Mila does not auto-read the page; `.stext` shows soft syllable dots, and tapping any `.wd` span ([L1134](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1134)) reads just that word if it is a known noun (`W(w)`/`N(w)`), or tapping Mila reads the whole page.
+  2. **Record her own voice in `Mein Buch`:** Reuse `vbWav` + IndexedDB ([index.html#L6435-L6452](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L6435-L6452)) so she can record herself reading each page of her custom book and play it back from the Stories shelf.
+- **Likely** (depends on how much she enjoys hearing herself back; `recordHer` at L6082 already has the mic flow).
+
+### 6. Uncap Fast Vocabulary Pacing + Next Grammar Step (Plurals) + Save Backup
+Three small gaps that pinch a fast user who plays a lot:
+- **Configurable `NEW_PER_DAY` ([index.html#L2053](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2053)):** Hardcoded to `2` new words/day, which throttles `ich · ach` words for a full week even though she learns fast. Add a Grown-ups selector (`2 / 4 / 6 per day`, default `4`).
+- **Next grammar step ("Eins & Viele" — Plurals):** Once she has 25+ words at `box >= MASTERED`, add a quick 6-card plural round showing 1 object vs 2–3 objects (`der Apfel` → `die Äpfel`, `das Haus` → `die Häuser`, teaching the core German rule: plural is *always* `die`). Needs plural recordings when you next batch ElevenLabs clips.
+- **1-tap Save Export/Import in Grown-ups → Settings ([index.html#L7597-L7598](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L7597-L7598)):** `CLAUDE.md` notes she once lost islands/stickers on an iOS update ([index.html#L2388-L2389](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2388-L2389)). Add a Download/Copy JSON backup button beside Reset so months of fast progress are never trapped on one iPad.
+- **Sure:** Confirmed from `NEW_PER_DAY`, `SaveStore`, and Grown-ups Settings.
+
+---
+
+## 2. Top 8 Visual Push Recommendations (Ranked)
+
+*Checked against all 1,452 lines of CSS and HTML lines 1453–1977. Every item keeps calm 7-year-old pacing, big tap targets, `prefers-reduced-motion` safety, and never animates `.orb`.*
+
+### 1. Fix Live Visual & Dark-Mode CSS Bugs First (Immediate)
+Four concrete bugs are visible right now, especially on the dark December night sky:
+- **Invisible checkbox border in `Satz & Bild` ([index.html#L821](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L821)):** `.sbbox` sets `background:#fff; box-shadow:inset 0 0 0 4px var(--ink)`. In dark mode ([L35](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L35)), `--ink` is `#F7EEFF` (near-white), so the box outline disappears (1.08:1 contrast). **Fix:** `box-shadow:inset 0 0 0 4px #3B2352` (always dark ink on white paper) and add `min-width:56px`.
+- **Broken orphan CSS line ([index.html#L799](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L799)):** Leftover from deleting `Lesen` (`font-family:var(--display);...}` with no selector or `{`). Delete line 799 cleanly so the parser never error-recovers around `.detstage`.
+- **Undefined CSS token `--ink-2` ([index.html#L240](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L240), [L352](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L352)) and stray hardcoded yellow/das colours ([L874](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L874), [L1269](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1269), [L1435](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1435)):** Replace `--ink-2` with `var(--muted)` and replace `#E0A800` / `#C2A300` / `#B08A00` with `var(--das-ink)` so dark mode stays legible.
+- **Direct `.orb` animations that violate the iPad `cqw` rule ([CLAUDE.md#L275](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/CLAUDE.md#L275), [index.html#L902](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L902)):** `.munch .orb` ([L530](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L530)), `.worb.right/.hint .orb` ([L700-L701](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L700-L701)), `.tsl.circ.filled .orb` ([L730](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L730)), `.ghouse .orb` ([L1191](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1191) — infinite bounce!), `.ghouse.happy/.nope .orb` ([L1272-L1274](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1272-L1274)), and `.bfriend.nope .orb` ([L1438](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1438)) all animate `.orb` itself. **Fix:** Animate the parent wrapper (`.worb`, `.tsl.circ`, `.ghouse`, `.bfriend`) or an inner `.orbwrap` instead of `.orb`.
+- **Sure:** Verified directly in CSS.
+
+### 2. Unify the December Dark Night Sky Palette & Upgrade the Backdrop
+Right now in dark December mode ([index.html#L193-L194](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L193-L194)), `--ground` switches to cold navy (`#0F1D33` to `#1B2A44`), **but `--surface` stays purple (`#2F1E45`) and `--line` stays `#44305E`** ([L35](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L35), [L49](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L49)). Behind those purple cards sit muddy red/green blobs (`rgba(225,55,60,.18)`, `rgba(40,160,90,.18)`) plus 4 flat system emojis (`🎄 ⭐ 🎁 🔔`, `.hwfly` at [L5868-L5869](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L5868-L5869)), which look dated next to Higgsfield clay art.
+- **Exact CSS/JS changes:**
+  - Under `:root[data-xm]` dark mode ([L193-L194](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L193-L194)), override surfaces to match the midnight sky:
+    ```css
+    --ground:#0B132B; --ground-2:#172549;
+    --surface:#1D2B52; --surface-hi:#263766;
+    --line:#32467A; --grape-soft:#243360;
+    --glass:rgba(255,255,255,.08);
+    --blob-a:rgba(255,204,102,.14);   /* warm lantern glow, not muddy red */
+    --blob-b:rgba(92,148,255,.16);    /* moonlight blue */
+    --blob-c:rgba(166,118,245,.12);   /* soft violet */
+    ```
+  - Remove the 4 floating `.hwfly` emojis from `hwSky("xm")` ([L5868-L5869](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L5868-L5869)) and add a subtle **twinkling starfield** (`radial-gradient` pinpoints like `data-farbe="nacht"` at [L165](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L165), `opacity:.45`) plus softer circular snow dots (`border-radius:50%; background:rgba(255,255,255,.75)`) in 2 depth layers (small slow blurred far snow + crisp near snow) instead of harsh `text-shadow` `❄` glyphs ([L196](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L196)).
+  - Also dark-theme `.sltrack` ([L303](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L303)) and `.slmeter` ([L352](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L352)) so they don't flash as bright white boxes on the night sky (`background:linear-gradient(180deg,#1F335C,#23424E 72%)` for `.sltrack` in dark mode).
+- **Sure:** Verified directly in CSS and `hwSky`.
+
+### 3. Give UI Cards Tactile "Clay / Plasticine" Depth Instead of Flat Solid Lips
+The Higgsfield illustrations have soft rounded plasticine light and shadow, while UI tiles (`.ptile` [L80](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L80), `.wtile` [L998](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L998), `.silbtn` [L835](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L835), `.sbrow` [L820](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L820), `.zooani` [L850](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L850), `.pill` [L375](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L375)) are flat solid blocks with a single sharp bottom border (`0 5px 0 var(--line)`). That makes the chrome feel like a flat web template pasted underneath 3D clay art.
+- **Exact CSS changes:**
+  - Add reusable clay elevation tokens in `:root` ([L26](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L26), [L42](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L42)):
+    ```css
+    /* dark */
+    --clay-rim: inset 0 1.5px 0 rgba(255,255,255,.18), inset 0 -4px 8px rgba(4,8,24,.32);
+    --clay-shadow: 0 14px 28px rgba(4,8,24,.45), 0 5px 0 var(--line);
+    /* light */
+    --clay-rim: inset 0 2px 0 rgba(255,255,255,.92), inset 0 -4px 8px rgba(92,38,130,.08);
+    --clay-shadow: 0 14px 26px rgba(92,38,130,.14), 0 5px 0 var(--line);
+    ```
+  - Apply `background: linear-gradient(180deg, var(--surface-hi, var(--surface)), var(--surface)); box-shadow: var(--clay-rim), var(--clay-shadow);` to interactive tiles, doors, pills, and modals.
+  - Fix the subtle card-edge seam: set `--paper:#F2EFE7` ([L16](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L16), currently `#F1EEE6`, 1–2 RGB steps off the `#F2EFE7` paper baked into word pictures per [CLAUDE.md#L21](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/CLAUDE.md#L21)) so `mix-blend-mode:darken` ([L384](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L384)) blends invisibly. Frame picture cards (`.card`, `.detcard`, `.hpic`, `.zoocard`, `.slpic`, `.sbpic`) with a warm matte border (`border: 4px solid rgba(255,250,242,.85)`) instead of `0 0 0 3px var(--line)`.
+- **Sure:** Verified `--paper` mismatch and flat shadow rules in CSS.
+
+### 4. Design the New Home Screen: Storybook "Heute mit Mila" Trail + 3 Arched Clay Doors
+Right now Home ([index.html#L1475-L1497](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1475-L1497)) packs 4 cramped horizontal bands into `100vh` (`justify-content:space-evenly` [L399](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L399)), forcing `.orbwrap` down to `72px` ([L90](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L90)) and `.ptile .tl` down to `12px–14.5px` ([L84](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L84)). Since Claude is building **Heute mit Mila** and the **3 Doors** now, style them as a calm 2-zone storybook layout:
+- **Top Zone — "Heute mit Mila" Daily Trail card:**
+  - One wide rounded lantern-lit card (`max-width:860px; width:100%; border-radius:34px; padding:clamp(14px,2.2vh,22px) clamp(16px,2.8vw,28px)`) with **Mila's Tree avatar** (`96px–116px`) on the left, a dotted glowing trail across the middle connecting **3 big circular clay stepping stones (`min 76px × 76px`)**, and a glowing leaf/chest goal on the right.
+  - **3 unmistakable visual states (zero reading needed):**
+    - *Done:* emerald/gold soft gradient (`#4CC66B` → `#2F9A5E`) + crisp `✓`.
+    - *Active (only glowing element on Home):* `scale(1.08)`, warm gold ring (`box-shadow: 0 0 0 4px var(--star), 0 0 26px rgba(255,196,60,.45)`), slow gentle pulse inside `prefers-reduced-motion: no-preference`.
+    - *Upcoming:* calm translucent night-glass (`var(--glass)`) with `2px dashed var(--slot-line)`.
+- **Middle Zone — 3 Big Arched Doors (`Wörter`, `Lesen & Laute`, `Meine Welt`):**
+  - 3-column grid (`grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2.4vw,24px); max-width:900px; width:100%`), portrait collapses cleanly only below `540px`.
+  - Arched portal silhouette (`border-radius: 42px 42px 26px 26px; min-height:clamp(170px,28vh,240px); padding:18px 14px 16px`), each with its own soft radial top-glow tint so she recognises the door instantly by colour + big `96px–128px` clay icon:
+    - **Wörter:** subtle royal-blue/coral/gold tint (`radial-gradient(circle at 50% 20%, rgba(74,170,232,.22), transparent 68%)`) + mini 3-ring progress pills for `der / die / das`.
+    - **Lesen & Laute:** subtle amethyst/teal tint (`rgba(180,118,240,.22)`) + clay book/syllable emblem.
+    - **Meine Welt:** subtle starlight-amber tint (`rgba(255,184,56,.22)`) + clay island emblem + single calm `!` badge when Advent or new stickers wait.
+  - **Move `#houses` ([L1492-L1496](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1492-L1496)) inside the `Wörter` door** (leaving only a slim `der/die/das` progress dots strip on the Wörter door card). Home drops from 4 competing bands to 3 ultra-calm elements: **Top bar → Heute mit Mila trail → 3 Big Doors + Next Sticker pill**.
+- **Inside each Door (room screen):** Big clay tiles (`--tw: clamp(112px, 18vmin, 156px)` instead of `68–100px`, labels `clamp(17px, 2.3vmin, 21px)`), max 6–7 tiles per room so every tap target is huge and comfortable.
+- **Sure:** Directly addresses the new Home structure Claude is building.
+
+### 5. Calm Down Idle Motion (Keep the Tap Feedback, Cut the Visual Noise)
+Right now on Home, **over 30 elements animate simultaneously at idle**: 3 drifting blobs ([L363](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L363)), 22 falling snowflakes ([L5867](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L5867)), 4 floating emojis ([L5868](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L5868)), `#playBtn` breathing ([L401](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L401)), `.mila-home` bobbing ([L462](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L462)) **plus** `.mila-face` breathing nested inside it ([L898](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L898)), all 19 `.ptile img` bobbing ([L891](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L891), fighting `#ladenBtn`'s `ldbob` at [L87](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L87)), `.due` badges wiggling ([L86](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L86)), and 3 `.orbwrap`s floating ([L782](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L782)). For a 7-year-old, when everything moves, nothing guides her eye.
+- **Exact CSS changes (all inside `@media (prefers-reduced-motion: no-preference)`, [L889](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L889)):**
+  - **Stop idle bobbing on all shelf/door tiles:** Remove `.ptile img{animation:m-bob...}` ([L891](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L891)) and `#ladenBtn img{animation:ldbob...}` ([L87](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L87)). Keep `.ptile.m-tap img` spring wiggle on tap ([L892](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L892)) and tactile press squish (`transform:translateY(4px) scale(.97)`).
+  - **Remove the double-nested animation on Mila:** Drop `animation:bob` from `.mila-home` ([L462](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L462)) so only `.mila-face`'s calm `m-breathe` runs.
+  - **Limit Home idle motion to 2 focal points:** slow ambient snow + the **one active stepping stone** in *Heute mit Mila*. Replace constant frantic `.due` wiggle ([L86](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L86)) with a gentle soft glow pulse every `3.2s`.
+- **Sure:** Confirmed every simultaneous keyframe in CSS.
+
+### 6. Enforce a 7-Year-Old Typography Scale (16px Floor & Consistent Reading Font)
+Multiple child-facing labels drop below `15px` (`.ptile .tl` down to `10.5px` at [L84](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L84), [L97](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L97); `.adoor.open .num` `10px` at [L268](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L268); `.slot .slabel` `13px` at [L583](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L583); `.advcount` `12px` at [L247](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L247)), and `Satz & Bild` (`.sbtxt`, [L824](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L824)) uses `var(--body)` (Nunito) while every other reading surface (`.caption` [L454](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L454), `.ttext` [L739](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L739), `.stext` [L1132](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1132), `.hword` [L989](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L989)) uses `var(--display)` (Baloo 2).
+- **Exact CSS changes:**
+  - Define 4 child-UI scale tokens in `:root`:
+    ```css
+    --fs-tag: clamp(16px, 2.1vmin, 19px);     /* tile labels, album tags, counters */
+    --fs-ui: clamp(20px, 3vmin, 26px);        /* door titles, bar titles */
+    --fs-read: clamp(28px, 4.8vmin, 44px);    /* sentences, decoded words */
+    --fs-big: clamp(48px, 9.5vmin, 88px);     /* syllable cards, article captions */
+    ```
+  - Switch `.sbtxt` ([L824](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L824)) to `var(--display)` for visual consistency across all reading games (and `SchoolI Display` bars on capital `I` stay intact).
+  - Add `word-spacing: .12em; letter-spacing: .015em; line-height: 1.32;` to `.stext` ([L1132](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1132)), `.ttext` ([L739](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L739)), and `.sbtxt` ([L824](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L824)) — wider word gaps make first-grade decoding much easier.
+- **Sure:** Verified all font-size declarations in CSS.
+
+### 7. Redesign the Sticker Meter, Progress Dots & Round-Done Screen
+Three shared UI components look cramped or ambiguous right now:
+- **`.nextsticker` ([index.html#L409-L418](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L409-L418), [L2921-L2922](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L2921-L2922)):** Defined 3 times with `!important` overrides, and applies `filter:grayscale(...) opacity(...)` to the upcoming sticker, which looks dull/muddy on dark purple. **Fix:** Consolidate to one clean rule; show a **6-segment golden progress bar** (each segment = 5 stars toward 30) plus crisp `22 / 30 ★` numerals (`font-variant-numeric:tabular-nums`), and style the mystery sticker preview as a clean soft silhouette inside a glowing golden ring until unlocked.
+- **`.dots` in every game top bar ([index.html#L438-L442](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L438-L442)):** Currently `16px` hollow circles that nearly vanish on dark backgrounds. **Fix:** Wrap `.dots` in a frosted pill track (`background:var(--glass); padding:8px 14px; border-radius:999px; gap:10px`), make `.dot` `16px` with `background:rgba(255,255,255,.18)`, and morph `.dot.now` into a warm golden capsule (`width:28px; border-radius:999px; background:var(--star); box-shadow:0 0 12px rgba(255,159,28,.6)`).
+- **`#done` screen actions ([index.html#L1814-L1819](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1814-L1819)):** `#homeBtn` and `#againSessionBtn` are identical size and both `.candy.grape`! **Fix:** Make `#againSessionBtn` (or "Weiter" in Heute mit Mila) the one large glowing primary button (`116px`, `.candy.grape` or warm gold), and restyle `#homeBtn` as a calmer secondary `76px` surface circle so her thumb naturally hits the right next action.
+- **Sure:** Verified directly in CSS and HTML.
+
+### 8. Upgrade Game Surfaces (`Silben`, `Satz & Bild`, `Laute hören`, `Echo`) From Prototype Emojis to Warm Flash-Card Polish
+The newest reading/sound games still carry prototype styling that clashes with the clay aesthetic:
+- **`Silben` & `Detektiv` & `Echo` raw emojis ([L1655](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1655), [L1690](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1690), [L1732](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L1732), [L829](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L829)):** Replace raw `👂`, `🔍`, `✋`, `🗣️` with crisp, rounded custom inline SVGs inside tactile circular clay buttons (warm amber for listen/magnifier, soft coral for no) until clay icons exist.
+- **`Silben` cards (`.silbtn`, [L835](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L835)):** Give syllable tiles a **warm school flash-card surface** (`background:#FFFDF7; color:#2A1838; box-shadow:inset 0 2px 0 #fff, 0 8px 0 #CFC4DB, 0 16px 26px rgba(4,8,24,.4)`), making `b / p / d` shapes razor-sharp against the dark night sky (13:1+ contrast).
+- **`Satz & Bild` rows (`.sbrow`, [L820-L831](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L820-L831)):** Make rows uniform width (`width:min(100%, 500px)`), fix `.sbrow.saying` ([L831](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L831)) from low-contrast purple text to a clear highlight pill (`background:var(--grape-soft); box-shadow:0 0 0 3px var(--star), 0 6px 0 var(--line)`), and bump `.sbear` ([L829](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L829)) to `min 54px` with a soft speaker SVG.
+- **`Wo hörst du?` puzzle tiles (`.htile`, [L977-L988](file:///Volumes/WORK/CLAUDE/Learn%20German/DerDieDas/index.html#L977-L988)):** Replace the harsh `3px solid var(--ink)` wireframe outline in dark mode with soft clay domino tiles (`background:var(--surface-hi, var(--surface)); border:2.5px solid rgba(255,255,255,.26); box-shadow:0 5px 0 rgba(4,8,24,.35)`), keeping the interlocking knob clean and glowing warm gold (`#FFD447` with `#2A1838` text) on `.ok`.
+- **Sure:** Verified every selector in CSS and HTML.
+
+---
+
+## What I Did Not Read or Could Not Check
+- **No live browser / iPad visual inspection (read-only, no shell):** I could not see screenshots of the rendered dark December sky, verify how the Higgsfield `.webp` clay icons sit against `#0B132B` / `#1D2B52`, or test real iPad touch targets and WebKit `cqw` rendering.
+- **Files not read in this call:** `phon.js`, `data/stories.json`, `app/ios/`, and the image files in `img/` (I read all of `index.html` CSS/HTML and the relevant JS sections, plus `CLAUDE.md`, `ROADMAP.md`, `data/words.json`, `tools/pending-t/jobs-stk.json`, and `tools/pending-t/neon-t.txt`).
+- **Live child state unknown:** I did not inspect Noga's current saved progress (exact sticker/star count or which letters her school plans right after T).

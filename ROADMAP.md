@@ -27,7 +27,7 @@ Built in this order, one PR per step. Tick a step when its PR is merged, and not
        the matching picture. Words from the letters she knows. First step into reading, the way German schools teach it.
 2. [x] **Lautdetektiv:** Mila says words one at a time with the picture hidden; she decides whether she hears the sound
        (magnifier yes, hand no). A word parade instead of a story, so it runs on Mila's existing word recordings.
-3. [ ] **Pronunciation checker:** a real model that hears which sounds she made (ʃ / s / ç / x …), scored against the word
+3. [x] **Pronunciation checker:** a real model that hears which sounds she made (ʃ / s / ç / x …), scored against the word
        she was asked to say and its likely mistakes (Stern vs Schtern, ich vs isch). Model picked from the research run
        on 2026-11-25: facebook/wav2vec2-lv-60-espeak-cv-ft (onnx-community q4f16, about 190 MB, transformers.js) won the
        test on synthetic voices (about 85 to 97 % right; ZIPA-small lower). Weak spot: high child voices push ç toward s/ʃ,
@@ -47,14 +47,25 @@ Built in this order, one PR per step. Tick a step when its PR is merged, and not
 11. [x] **Weekly voice report for grown-ups:** per sound, how often she said it right, with a couple of her clips.
 
 ## Neon's ideas (co-architect review, 2026-12-08; full text in tools/pending-t/neon-t.txt)
-1. [ ] **Heute mit Mila**: a daily quest of 3 short steps instead of choosing from the whole shelf.
-2. [ ] **Three doors on Home**: merge Wo hörst du / Anfang-Ende / Detektiv into one door; hide "Stimmt das?".
-3. [ ] **Mila's tree grows from every game**, not only from its own games.
-4. [ ] **Phonics mastery per sound**, plus a short reading box for grown-ups (what she can read, what is next).
-5. [ ] **Focus window**: a working set of 6 to 8 unlearned words at a time inside `mixWords` (20 at once is too many).
-6. [ ] **Rewards**: a sticker every 15 to 20 stars instead of 30, cheaper Laden items, Album and Inseln in one place.
-7. [ ] **Grown-ups fixes**: the sticker "/24" count, the help text; split `index.html` into modules.
-8. [ ] **Bugs it found**: `quitSession` / `busy` do not clear H, ZO, EC, MB; `.rooms` is hidden.
+**Ohad, 2026-12-08: "go with all of NEON ideas, just not the sticker stars reduction, 15-20 is too quick. she's already too fast
+and finishing her stickers. also, 20 new words is fine, she's fast."** So: no focus window (5), stars per sticker stay 30 (6),
+everything else is built. She finishes sticker sets fast: more sets are welcome, cheaper stickers are not.
+1. [x] **Heute mit Mila**: a daily quest of 3 short steps instead of choosing from the whole shelf.
+2. [x] **Three doors on Home**: merge Wo hörst du / Anfang-Ende / Detektiv into one door; hide "Stimmt das?".
+3. [x] **Mila's tree grows from every game**, not only from its own games.
+4. [x] **Phonics mastery per sound**, plus a short reading box for grown-ups (what she can read, what is next).
+5. [–] **Focus window** (not wanted, Ohad 2026-12-08): a working set of 6 to 8 unlearned words at a time inside `mixWords` (20 at once is too many).
+6. [x] **Rewards**: (stars per sticker stay 30, Ohad 2026-12-08) cheaper Laden items, Album and Inseln in one place.
+7. [x] **Grown-ups fixes**: the sticker "/24" count, the help text; split `index.html` into modules.
+8. [x] **Bugs it found**: `quitSession` / `busy` do not clear H, ZO, EC, MB; `.rooms` is hidden.
+
+## Neon's round-2 ideas (2026-12-08, full text in tools/pending-t/neon-2.txt), waiting for Ohad's pick
+1. [ ] Reading ladder: Silben-Bau, "Lies das Wort", Satz & Bild Profi-Modus.
+2. [ ] Glitzer stickers, visitor quests, new sets (Weltraum, Dinosaurier, Safari).
+3. [ ] Fewer hints: smarter "say first", word-picture Memory, faster Blasen.
+4. [ ] b / p / d tracing in Schreiben, Wort-Werkstatt.
+5. [ ] "Ich lese selbst!" stories, her voice in Mein Buch.
+6. [ ] New-words-per-day setting, plurals, save backup.
 
 ## Rules for every step
 - Known words first: games use only words she knows; new words are shown on a "Neue Wörter!" card first, at most two a day

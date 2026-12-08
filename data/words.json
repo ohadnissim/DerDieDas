@@ -1,160 +1,166 @@
 {
- "version": 9,
- "week": "Wortschatz T,t",
- "words": [
-  {
-   "id": "tafel",
-   "noun": "Tafel",
-   "article": "die",
-   "emoji": "🧑‍🏫",
-   "rec": true,
-   "pic": "img/t-tafel.webp"
-  },
-  {
-   "id": "auto",
-   "noun": "Auto",
-   "article": "das",
-   "emoji": "🚗",
-   "rec": true,
-   "pic": "img/t-auto.webp"
-  },
-  {
-   "id": "elefant",
-   "noun": "Elefant",
-   "article": "der",
-   "emoji": "🐘",
-   "rec": true,
-   "pic": "img/t-elefant.webp"
-  },
-  {
-   "id": "turm",
-   "noun": "Turm",
-   "article": "der",
-   "emoji": "🗼",
-   "rec": true,
-   "pic": "img/t-turm.webp"
-  },
-  {
-   "id": "hut",
-   "noun": "Hut",
-   "article": "der",
-   "emoji": "🎩",
-   "rec": true,
-   "pic": "img/t-hut.webp"
-  },
-  {
-   "id": "bett",
-   "noun": "Bett",
-   "article": "das",
-   "emoji": "🛏️",
-   "rec": true,
-   "pic": "img/t-bett.webp"
-  },
-  {
-   "id": "tuer",
-   "noun": "Tür",
-   "article": "die",
-   "emoji": "🚪",
-   "rec": true,
-   "pic": "img/t-tuer.webp"
-  },
-  {
-   "id": "telefon",
-   "noun": "Telefon",
-   "article": "das",
-   "emoji": "☎️",
-   "rec": true,
-   "pic": "img/t-telefon.webp"
-  },
-  {
-   "id": "tor",
-   "noun": "Tor",
-   "article": "das",
-   "emoji": "🥅",
-   "rec": true,
-   "pic": "img/t-tor.webp"
-  },
-  {
-   "id": "tinte",
-   "noun": "Tinte",
-   "article": "die",
-   "emoji": "🖋️",
-   "rec": true,
-   "pic": "img/t-tinte.webp"
-  },
-  {
-   "id": "tiger",
-   "noun": "Tiger",
-   "article": "der",
-   "emoji": "🐯",
-   "rec": true,
-   "pic": "img/t-tiger.webp"
-  },
-  {
-   "id": "tisch",
-   "noun": "Tisch",
-   "article": "der",
-   "emoji": "🪑",
-   "rec": true,
-   "pic": "img/t-tisch.webp"
-  },
-  {
-   "id": "topf",
-   "noun": "Topf",
-   "article": "der",
-   "emoji": "🍲",
-   "rec": true,
-   "pic": "img/t-topf.webp"
-  },
-  {
-   "id": "teller",
-   "noun": "Teller",
-   "article": "der",
-   "emoji": "🍽️",
-   "rec": true
-  },
-  {
-   "id": "tomate",
-   "noun": "Tomate",
-   "article": "die",
-   "emoji": "🍅",
-   "rec": true
-  },
-  {
-   "id": "tasse",
-   "noun": "Tasse",
-   "article": "die",
-   "emoji": "☕",
-   "rec": true,
-   "pic": "img/x-tasse.webp"
-  },
-  {
-   "id": "tee",
-   "noun": "Tee",
-   "article": "der",
-   "emoji": "🍵",
-   "rec": true
-  },
-  {
-   "id": "treppe",
-   "noun": "Treppe",
-   "article": "die",
-   "emoji": "🪜",
-   "rec": true
-  },
-  {
-   "id": "ente",
-   "noun": "Ente",
-   "article": "die",
-   "emoji": "🦆",
-   "rec": true
-  },
-  {
-   "id": "tulpe",
-   "noun": "Tulpe",
-   "article": "die",
-   "emoji": "🌷",
-   "rec": true
-  }
- ]
+  "version": 10,
+  "week": "Wortschatz T,t",
+  "words": [
+    {
+      "id": "tafel",
+      "noun": "Tafel",
+      "article": "die",
+      "emoji": "🧑‍🏫",
+      "rec": true,
+      "pic": "img/t-tafel.webp"
+    },
+    {
+      "id": "auto",
+      "noun": "Auto",
+      "article": "das",
+      "emoji": "🚗",
+      "rec": true,
+      "pic": "img/t-auto.webp"
+    },
+    {
+      "id": "elefant",
+      "noun": "Elefant",
+      "article": "der",
+      "emoji": "🐘",
+      "rec": true,
+      "pic": "img/t-elefant.webp"
+    },
+    {
+      "id": "turm",
+      "noun": "Turm",
+      "article": "der",
+      "emoji": "🗼",
+      "rec": true,
+      "pic": "img/t-turm.webp"
+    },
+    {
+      "id": "hut",
+      "noun": "Hut",
+      "article": "der",
+      "emoji": "🎩",
+      "rec": true,
+      "pic": "img/t-hut.webp"
+    },
+    {
+      "id": "bett",
+      "noun": "Bett",
+      "article": "das",
+      "emoji": "🛏️",
+      "rec": true,
+      "pic": "img/t-bett.webp"
+    },
+    {
+      "id": "tuer",
+      "noun": "Tür",
+      "article": "die",
+      "emoji": "🚪",
+      "rec": true,
+      "pic": "img/t-tuer.webp"
+    },
+    {
+      "id": "telefon",
+      "noun": "Telefon",
+      "article": "das",
+      "emoji": "☎️",
+      "rec": true,
+      "pic": "img/t-telefon.webp"
+    },
+    {
+      "id": "tor",
+      "noun": "Tor",
+      "article": "das",
+      "emoji": "🥅",
+      "rec": true,
+      "pic": "img/t-tor.webp"
+    },
+    {
+      "id": "tinte",
+      "noun": "Tinte",
+      "article": "die",
+      "emoji": "🖋️",
+      "rec": true,
+      "pic": "img/t-tinte.webp"
+    },
+    {
+      "id": "tiger",
+      "noun": "Tiger",
+      "article": "der",
+      "emoji": "🐯",
+      "rec": true,
+      "pic": "img/t-tiger.webp"
+    },
+    {
+      "id": "tisch",
+      "noun": "Tisch",
+      "article": "der",
+      "emoji": "🪑",
+      "rec": true,
+      "pic": "img/t-tisch.webp"
+    },
+    {
+      "id": "topf",
+      "noun": "Topf",
+      "article": "der",
+      "emoji": "🍲",
+      "rec": true,
+      "pic": "img/t-topf.webp"
+    },
+    {
+      "id": "teller",
+      "noun": "Teller",
+      "article": "der",
+      "emoji": "🍽️",
+      "rec": true,
+      "pic": "img/t-teller.webp"
+    },
+    {
+      "id": "tomate",
+      "noun": "Tomate",
+      "article": "die",
+      "emoji": "🍅",
+      "rec": true,
+      "pic": "img/t-tomate.webp"
+    },
+    {
+      "id": "tasse",
+      "noun": "Tasse",
+      "article": "die",
+      "emoji": "☕",
+      "rec": true,
+      "pic": "img/t-tasse.webp"
+    },
+    {
+      "id": "tee",
+      "noun": "Tee",
+      "article": "der",
+      "emoji": "🍵",
+      "rec": true,
+      "pic": "img/t-tee.webp"
+    },
+    {
+      "id": "treppe",
+      "noun": "Treppe",
+      "article": "die",
+      "emoji": "🪜",
+      "rec": true,
+      "pic": "img/t-treppe.webp"
+    },
+    {
+      "id": "ente",
+      "noun": "Ente",
+      "article": "die",
+      "emoji": "🦆",
+      "rec": true,
+      "pic": "img/t-ente.webp"
+    },
+    {
+      "id": "tulpe",
+      "noun": "Tulpe",
+      "article": "die",
+      "emoji": "🌷",
+      "rec": true,
+      "pic": "img/t-tulpe.webp"
+    }
+  ]
 }
