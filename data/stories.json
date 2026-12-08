@@ -4505,7 +4505,7 @@
       {
        "who": "mia",
        "text": "Eine Weihnachtsparty!",
-       "audio": "sk19-1a"
+       "audio": "sk19-1b"
       }
      ],
      "audio": "story19-1",
@@ -4553,7 +4553,7 @@
       {
        "who": "mia",
        "text": "Hallo Tonio! Komm zu unserer Party!",
-       "audio": "sk19-4a"
+       "audio": "sk19-4b"
       }
      ],
      "audio": "story19-4",
@@ -4573,7 +4573,7 @@
       {
        "who": "tonio",
        "text": "Ja, ich komme gern!",
-       "audio": "sk19-5a"
+       "audio": "sk19-5b"
       }
      ],
      "audio": "story19-5",
@@ -4589,7 +4589,7 @@
       {
        "who": "tim",
        "text": "Ich kann nicht tanzen!",
-       "audio": "sk19-6a"
+       "audio": "sk19-6b"
       }
      ],
      "audio": "story19-6"
@@ -4601,7 +4601,7 @@
       {
        "who": "tonio",
        "text": "Frohe Weihnachten!",
-       "audio": "sk19-7a"
+       "audio": "sk19-7b"
       }
      ],
      "audio": "story19-7",
@@ -4643,7 +4643,7 @@
       {
        "who": "mia",
        "text": "Komm, Tim! Tanz mit uns!",
-       "audio": "sk19-9a"
+       "audio": "sk19-9b"
       }
      ],
      "audio": "story19-9",
@@ -4659,7 +4659,7 @@
       {
        "who": "tim",
        "text": "Ich kann tanzen!",
-       "audio": "sk19-10a"
+       "audio": "sk19-10b"
       }
      ],
      "audio": "story19-10"

@@ -75,11 +75,15 @@ PR as a draft until the assets are made the usual way.
   `--audio-references 5c231e48-60a2-4e03-b0f2-32968633f0cb` for Mil, `7b457cbc-dbfa-451d-b8f6-a6db13f1c6cb` for Max,
   with `--sample_rate 24000 --format mp3 --pitch_rate 0 --speech_rate 0 --loudness_rate 0` (the server adds
   expression 5, mood 0; the CLI doesn't take those two). Max's claims are said as "Der Laden!".
-- **Tonio and Tim** (story 19, 2026-12-08): ElevenLabs "Andi Freitag" (`UFMIjG2r9JyefPpfkQoL`) for Tonio and "Wally"
-  (`aHb0rsWUX1Fsr1L8EX7f`) for Tim, same settings as Mila. Their looks come from the drawings on the school T,t sheet
+- **Tonio and Tim** (story 19, 2026-12-08): ElevenLabs "Manni - Youthful Know-It-All" (`KP4GbmyDmwaoy5dUlvZY`) for Tonio and
+  "Finnegan - Children's Story Actress" (`Ewvy14akxdhONg4fmNry`) for Tim, model `eleven_multilingual_v2` (Ohad: "need more kids
+  voices"; the first ones, Andi Freitag and Wally, sounded grown up). ElevenLabs Voice Design refuses any prompt about a child, so
+  kid voices come from the shared library (pitch ~240-260 Hz). Mia's story lines also sound better on multilingual_v2 (turbo
+  garbled "Weihnachtsparty"); write compounds with a hyphen in the TTS text ("Weihnachts-Party"). Four takes a line, keep one. Their looks come from the drawings on the school T,t sheet
   (Ohad: "make them look like the images"); Higgsfield references Tonio `ca391c9c-6f93-45ea-b8b0-ddfb9be750cc`,
   Tim `524d2ee0-8b7e-4937-aa78-e1ea6174db2e`; pop-up pictures img/kid-tonio.webp, img/kid-tim.webp. They have no
-  Christmas costume. Story 19 "Die Weihnachtsparty!" (tanzen, telefonieren): lines in sp-story19, Mil and Max in pk-sk19.
+  Christmas costume. Story 19 "Die Weihnachtsparty!" (tanzen, telefonieren): Mila in sp-story19, Mil and Max in pk-sk19,
+  Mia, Tonio and Tim in pk-sk19b (the sk19-*a copies of those lines in sp-story19 are unused).
 - When only the ElevenLabs connector is available (no API key in the session), make one `tts` node per line with `model_parameters` `{"language_code": "de", "voice_settings": {...}}` and the voice from `creative_list_voices`. It only gives MP3 (44.1 kHz, 128k): decode it once, run the same processing, and encode once into the new pack (as for `pk-billig`).
   For many lines, put 10 to 15 lines in one node separated by `<break time="1.5s" />` and split the take at the pauses
   (0.7 s for words and sentences, 1.6 s for story pages, which have long pauses of their own; check the count). Put a take on
