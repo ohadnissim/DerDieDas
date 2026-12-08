@@ -68,6 +68,21 @@ everything else is built. She finishes sticker sets fast: more sets are welcome,
 5. [x] "Ich lese selbst!" stories, her voice in Mein Buch.
 6. [x] New-words-per-day setting, plurals, save backup.
 
+## Neon's round-3 ideas (2026-12-08, full text in tools/pending-t/neon-3.txt)
+Waiting for Ohad's pick. Neon's 3 bugs are fixed (#53). Checked against our rules; notes in brackets.
+1. [ ] b/p/d + e/o syllables (Be, Pe, Po, Bo, Te, Le...) in Silben, b/p/d look-alike wrong answers in Silben-Bau and
+   Lies das Wort, and words she misses come back more often. 12 Mila syllable clips. [b/p/d is her 1 Dec test miss.]
+2. [ ] "Echt oder Quatsch?": she reads a short sentence with no picture first ("Der Tisch schwimmt.") and taps
+   Stimmt or Quatsch; the word card shows after. Known words only. ~38 Mila clips.
+3. [ ] "Wort-Kombis": two known words snap into one (Schnee + Mann = der Schneemann) and the LAST word picks
+   der/die/das. Pictures and audio already exist. [Neon's list had wrong pieces: "die Schatz", "Leucht",
+   "Fleder". Use only pairs where both parts are real words she knows.]
+4. [ ] Silben-Schreiben: trace ba / pa / da side by side, then short words (Mila, Mama, Lama). No new assets.
+5. [ ] Play Lies das Wort, Test and Memory with the stickers she has won. No new assets. [Check with Ohad:
+   sticker words are not on her school list, so this stretches the "known words first" rule.]
+6. [ ] Heute mit Mila: step 1 rotates games instead of always Üben; Satz & Bild grows from 12 to 24 scenes using
+   story pictures. ~36 clips. [Every story picture must be checked against its sentence first.]
+
 ## Rules for every step
 - Known words first: games use only words she knows; new words are shown on a "Neue Wörter!" card first, at most two a day
   (Ohad, 2026-11-25: "we cant stir too far away").

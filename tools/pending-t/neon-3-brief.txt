@@ -1,0 +1,17 @@
+Neon, round 3 for DER DIE DAS (the kids' German article and reading app). Read-only: use file tools only, no shell.
+Repo: /Volumes/WORK/CLAUDE/Learn German/DerDieDas. Read CLAUDE.md first (it is current), then ROADMAP.md, then js/app.js where needed.
+Your round-1 and round-2 ideas are ALL built and live (tools/pending-t/neon-t.txt, neon-2.txt; CLAUDE.md sections "Home (Neon round 1)" and "Neon round 2").
+
+The child: 7, first grade in Germany, fast learner, plays on an iPad. School gives a new 20-word list each week (now T,t).
+Her 1 Dec reading test: Anlaute fine, Silben weak (b/p/d mix-ups). Ohad (her father) just set 6 new picture words a day.
+
+Ohad's standing rules (do not break any):
+- Known words first: games use words she knows; new ones come via the "Neue Wörter!" card, max newPerDay() a day.
+- Never lose her progress; build on it (CLAUDE.md "Saved progress"). New progress fields go in normalizeProgress.
+- No paid credits or APIs while she plays. Pictures/voices are made at build time (Higgsfield, ElevenLabs).
+- Every picture must match its sentence exactly. No lettering in pictures.
+- Plain words. No em/en dashes in shipped copy. Never animate .orb.
+- Lesen (stretched phoneme reading) was removed because it sounded robotic and did not work for her: do not bring it back in that form.
+- Do not propose anything already built.
+
+Task: propose the TOP 6 upgrades for round 3, ranked by learning impact for her, plus up to 3 quick fixes or bugs you can SEE in the code (give file and line, and say how sure you are). For each upgrade: what it is in one line, why it helps her, exactly which code it touches, what new pictures/audio it needs (count), and how hard (S/M/L). Prefer things that reuse existing recordings and pictures. End with a one-line verdict.
