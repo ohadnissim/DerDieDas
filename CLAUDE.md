@@ -302,8 +302,8 @@ when they change, so phones don't keep an old copy.
   taken out the same day (Ohad: "add them now, she needs to practice these as well"), so they play straight away.
   `isKnown(id)` is true for every other word, and for a new word once Mila has shown it (`progress.met[id]` = the day).
 - `meetWords(ids)`: the "Neue Wörter!" card (picture, article in its colour, the word, Mila's `w-` clip, tap on), lines in `pk-mw`.
-- At most `newPerDay()` new words a day across the whole app (`canMeet`): a Grown-ups setting 2 / 4 / 6, default 4 since
-  Neon round 2 (Ohad, 2026-12-08: "20 new words is fine, she's fast"; 4 was Neon's pick). Every game picks only known words: Lesen and
+- At most `newPerDay()` new words a day across the whole app (`canMeet`): a Grown-ups setting 2 / 4 / 6, default 6 (Ohad,
+  2026-12-08: "set new words a day to 6"; settings.r3 moved every device to 6 once, after that the grown-ups choice holds). Every game picks only known words: Lesen and
   Lautdetektiv leave new words out; the Sch-Lok and the Ch-Zoo show up to today's two first, then play with what she knows.
 - A new picture word that is not from her school sheet goes into `NEW_WORDS`. Words from a new school list are known already.
 
