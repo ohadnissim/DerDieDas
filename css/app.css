@@ -1596,3 +1596,65 @@ circle.inked{fill:#8E3FC7;stroke:none}
 #mbMic.rec{background:#E2553F;color:#fff;animation:pulse 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.slot.got.glitzer::after,.bcard.hint,.lpic.hint,#mbMic.rec{animation:none}}
 .stext.self .syw{white-space:nowrap}
+/* Silben-Schreiben tiles (Neon round 3): a second row under the letters */
+.wsets{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.4vw,24px)}
+.wtile.wset{padding:clamp(10px,1.8vh,18px) clamp(16px,2.6vw,26px);background:#FFF6D8}
+.wtile.wset .pair{font-size:clamp(22px,3.6vmin,32px)}
+
+/* Insel-Runde (Neon round 3) */
+.irbtn svg{width:22px;height:22px}
+.irbtn{animation:irpulse 2.4s ease-in-out infinite}
+@keyframes irpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.irpick{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(40,30,60,.35)}
+.irbox{position:relative;display:flex;gap:clamp(12px,2.5vmin,24px);padding:clamp(22px,4vmin,40px);background:#fff;border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.irk{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(110px,20vmin,170px);padding:18px 10px;border:0;border-radius:22px;background:#F4F0FA;font:inherit;font-size:clamp(18px,3vmin,26px);font-weight:800;color:#3B2F5C;cursor:pointer}
+.irk:active{transform:scale(.95)}
+.ire{font-size:clamp(40px,7vmin,64px);line-height:1.1}
+.ire b{font-size:clamp(15px,2.4vmin,20px)}
+.ire b.der{color:var(--der-deep)}.ire b.die{color:var(--die-deep)}.ire b.das{color:var(--das-deep)}
+.irx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;color:#8A80A0;cursor:pointer}
+
+/* Wort-Kombis (Neon round 3) */
+.wkico{font-size:clamp(30px,5vmin,46px);line-height:1;display:flex;align-items:center;gap:2px}
+.wkico b{font-size:.6em;color:#6B5CA5}
+.wkstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px);padding:12px;position:relative;min-height:0}
+.wkmila{position:absolute;top:8px;left:12px}
+.wkrow{display:flex;align-items:center;gap:clamp(10px,2.4vmin,24px);transition:gap .4s}
+.wkrow.join{gap:0}
+.wkrow.join .wkplus{width:0;padding:0;opacity:0;margin:0}
+.wkcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:clamp(8px,1.6vmin,14px);background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(60,40,90,.14);cursor:pointer;transition:transform .4s}
+.wkrow.join .wkcard{transform:scale(.82)}
+.wkcard.hint{outline:5px solid #FFB020;animation:wkhint .5s ease-in-out 3}
+@keyframes wkhint{50%{transform:scale(1.06)}}
+.wkpic{display:block;width:clamp(96px,19vmin,180px);height:clamp(96px,19vmin,180px)}
+.wkpic .tile,.wkpic .emo,.wkpic .txt{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:clamp(56px,12vmin,120px)}
+.wkpic img{width:100%;height:100%;object-fit:contain}
+.wkw{font-size:clamp(20px,3.4vmin,32px);font-weight:800;color:#3B2F5C}
+.wkplus{width:clamp(56px,9vmin,84px);height:clamp(56px,9vmin,84px);border-radius:50%;border:0;background:#8E6CC8;color:#fff;font-size:clamp(36px,6vmin,56px);font-weight:900;line-height:1;cursor:pointer;box-shadow:0 6px 0 #6B4FA0;transition:all .35s;animation:irpulse 1.8s ease-in-out infinite}
+.wkres{display:flex;align-items:center;gap:clamp(10px,2vmin,20px);padding:10px 26px;background:#fff;border-radius:26px;box-shadow:0 8px 24px rgba(60,40,90,.16);border:5px solid transparent}
+.wkres.der{border-color:var(--der)}.wkres.die{border-color:var(--die)}.wkres.das{border-color:var(--das)}
+.wkbig{font-size:clamp(60px,12vmin,110px);line-height:1;display:flex}
+.wkbig img{width:clamp(80px,15vmin,140px);height:clamp(80px,15vmin,140px);object-fit:contain}
+.wkword{font-size:clamp(30px,6vmin,56px);font-weight:900;color:#3B2F5C}
+.wkword .t{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-color:#FFB020}
+.tile.wkt{display:flex;align-items:center;justify-content:center;font-size:44px}
+@media (max-aspect-ratio:1/1){.wkrow{flex-direction:row}.wkpic{width:clamp(90px,24vmin,200px);height:clamp(90px,24vmin,200px)}}
+
+/* Echt oder Quatsch? (Neon round 3) */
+.eqsent{font-size:clamp(34px,7vmin,68px);font-weight:800;color:#3B2F5C;background:#fff;padding:clamp(16px,3vmin,30px) clamp(24px,5vmin,48px);border-radius:28px;box-shadow:0 8px 24px rgba(60,40,90,.14);text-align:center;max-width:92vw;border:5px solid transparent}
+.eqsent.echt{border-color:#3FB56B}.eqsent.quatsch{border-color:#FF8A1F}
+.eqbtns{display:flex;gap:clamp(16px,4vmin,40px)}
+.eqb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:clamp(130px,22vmin,200px);padding:14px 18px;border:0;border-radius:24px;font:inherit;font-size:clamp(20px,3.4vmin,30px);font-weight:800;cursor:pointer;color:#fff}
+.eqb span{font-size:clamp(44px,8vmin,72px);line-height:1.1}
+.eqb.yes{background:#3FB56B;box-shadow:0 6px 0 #2A8A4E}.eqb.no{background:#FF8A1F;box-shadow:0 6px 0 #C7650E}
+.eqb:disabled{opacity:.45}
+.eqb.right{transform:scale(1.08)}
+.eqcard{display:flex;align-items:center;gap:16px;background:#fff;padding:10px 22px;border-radius:24px;box-shadow:0 6px 18px rgba(60,40,90,.14)}
+.eqpic{display:block;width:clamp(80px,15vmin,140px);height:clamp(80px,15vmin,140px)}
+.eqpic .tile,.eqpic .emo,.eqpic .txt{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:clamp(50px,10vmin,100px)}
+.eqpic img{width:100%;height:100%;object-fit:contain}
+.eqpic.silly{animation:eqwob 1s ease-in-out 2}
+@keyframes eqwob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.eqsent .art.der,.wkw .art.der,.eqcard .art.der{color:var(--der)}
+.eqsent .art.die,.wkw .art.die,.eqcard .art.die{color:var(--die)}
+.eqsent .art.das,.wkw .art.das,.eqcard .art.das{color:var(--das-ink)}

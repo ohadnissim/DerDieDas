@@ -21,7 +21,7 @@ const old = {
   phonLog: [{ d: "2026-12-01", w: "Schaf", m: 0.7, h: "sch" }], phonCal: { line: 0.55, t: "2026-12-01" },
   met: { ich: "2026-11-26" }, sil: { la: [3, 1] }, phon: { sch: [4, 1] }, played: { sil: 5, zoo: 2 }, mapSeen: ["sch", "st"],
   books: [{ h: "mila", o: ["ball", "hut"], d: "2026-12-02" }], lesen: { rounds: 4 },
-  stickers: ["hund", "meer-wal", "weltraum-rakete"], nextStk: "katze", glitzer: ["meer-wal"], sbPro: true, bubFast: true,
+  stickers: ["hund", "meer-wal", "weltraum-rakete"], nextStk: "katze", glitzer: ["meer-wal"], sbPro: true, bubFast: true, read: { birne: [3, 1], pinsel: [0, 2] }, sbSeen: ["mia-auto", "loewe-sofa"],
   questDay: "2026-12-07", missionSeen: "x", gardenPos: { hund: [10, 20] }, world: { garten: { s: { a: 1 } } }, trayed: ["hund"],
   islandsSeen: ["garten"], ate: ["kuchen"], lastIsland: "meer", starred: ["hund"], lifeStart: 5, butterflies: 3,
   owned: [], farbe: "rosa", konfetti: "herz", today: { d: "2026-12-08", s: ["words", "sil", "sb"], done: [true, false, false], chest: false }
