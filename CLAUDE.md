@@ -267,6 +267,29 @@ already exists in `gen/`: move the old takes aside first. No lettering in pictur
 - Laden prices were lowered on 2026-12-08 (Zuckerinsel 700, the rest about 60 %); stars per sticker stay 30. The price
   lines are re-recorded in `pk-ldp` (later packs override earlier keys).
 
+## Neon round 2 (2026-12-08, Ohad: "All six")
+- Reading ladder, all in `silScreen` (`RD_MODES`, `startRd`): **Silben-Bau** (tap the syllable cards in order under the
+  picture; one distractor; `SYL` holds the cut, `sylHTML` colours them `.sy.s1` blue / `.sy.s2` red, deeper than der/die),
+  **Lies das Wort** (word in syllable colours, three pictures), **Wort-Werkstatt** (sounds and letter groups, `WW_TRICK`),
+  **Eins & Viele** (`PLURALS`, pictures `img/pl-<id>.webp` show three of the t- card; opens at 25 learned words, button
+  `#plBtn` in the Wörter room). `PL_READY` lists plurals whose picture passed review (Tiger failed both takes: out).
+- Satz & Bild Profi-Modus: `progress.sbPro` after 5 of 6 right; places are written words, ears wait for a miss; a pro
+  round under 3 right turns it off.
+- Fewer hints: `settings.sayFirst = "smart"` (Mila says the article only while the word is new, box 0); Sätze stops
+  reading the sentence first after 2 rounds (`progress.sentRounds`); Memory level 2 (picture with its written word) on
+  every even game from the 4th (`progress.memN`); Blasen fast mode every other game once a 5-streak unlocks it
+  (`progress.bubFast`, `bubN`).
+- Stickers: three new sets with islands (Weltraum, Dinosaurier, Safari; `img/stk-`, `img/cut-`, `img/island-<set>.webp`).
+  When every sticker is collected the next reward is a Glitzer upgrade (`progress.glitzer`, `glitzerUp`, sparkle CSS);
+  a perfect quiz also gives one. Island visitors from the second one on may bring a wish once a day (3 things with one
+  article, `questFor`), paid with a Glitzer and 2 stars (`progress.questDay`).
+- Schreiben: B b, P p, D d with Birne, Pinsel, Dackel.
+- Stories: "Ich lese selbst!" (`#sSelf`, only on a story she has heard): no reading aloud, dots under the vowel groups
+  (`sylDots`, each word unbreakable), tap a word to hear it.
+- Mein Buch: after Mila reads a page she can record her own reading (`#mbMic`, IndexedDB `derdiedas.mybook`, 9 s max);
+  next time her voice plays instead of Mila's second read. Not yet tried on the iPad microphone.
+- Lines: packs `pk-r2` (80 clips) and `pk-r2b`.
+
 ## Files
 `index.html` is the markup only; styles are `css/app.css`, the app is `js/app.js` (one classic script, no build step;
 `PACKS`, `CLIP_TEXT`, `LADEN`, `SB_SCENES` and the word lists live there). `tools/make_week.py` edits `js/app.js`.
@@ -279,7 +302,8 @@ when they change, so phones don't keep an old copy.
   taken out the same day (Ohad: "add them now, she needs to practice these as well"), so they play straight away.
   `isKnown(id)` is true for every other word, and for a new word once Mila has shown it (`progress.met[id]` = the day).
 - `meetWords(ids)`: the "Neue Wörter!" card (picture, article in its colour, the word, Mila's `w-` clip, tap on), lines in `pk-mw`.
-- At most `NEW_PER_DAY` (2) new words a day across the whole app (`canMeet`). Every game picks only known words: Lesen and
+- At most `newPerDay()` new words a day across the whole app (`canMeet`): a Grown-ups setting 2 / 4 / 6, default 4 since
+  Neon round 2 (Ohad, 2026-12-08: "20 new words is fine, she's fast"; 4 was Neon's pick). Every game picks only known words: Lesen and
   Lautdetektiv leave new words out; the Sch-Lok and the Ch-Zoo show up to today's two first, then play with what she knows.
 - A new picture word that is not from her school sheet goes into `NEW_WORDS`. Words from a new school list are known already.
 
@@ -316,6 +340,11 @@ when they change, so phones don't keep an old copy.
   that, so the app also keeps the save natively: `SaveStore` in `app/ios/App/App/SceneDelegate.swift` (UserDefaults),
   written right after every save and read at start, and the newer copy wins (`saved` stamp).
 - A new field in `state.progress` must also be listed in `normalizeProgress`, or it is dropped at every start.
+- Nothing may save before the saved state is read: boot draws Home first, and since round 1 Home builds today's path and
+  saved, which wrote an empty profile over hers (hotfix #47, 2026-12-08). `lsSet` and `saveProgress` return until
+  `state.progressLoaded`, `saveWords` until `state.wordsLoaded`. Keep it that way.
+- Backup (Grown-ups → Settings → Save a backup): `backupJSON()` downloads or copies words, bank, settings and progress;
+  Load backup reads pasted JSON through `normalizeProgress` and needs a second tap.
 
 ## Weekly list
 **The tool:** Claude reads the photo of the school sheet and writes the list (`der Bär 🐻 | den Bären`, the `| den …` form for

@@ -68,15 +68,15 @@ const X_WORDS = [
 /* Words she knows come first (Ohad, 2026-11-25: "we have to make sure to currently use words she knows … happy to introduce
    slowly new words, but we cant stir too far away"). Her school lists and the words that have been in her games for weeks
    are known. The picture words added on 2026-11-25 (St, Sp and the Ch-Zoo words) are new: a game uses one only after
-   Mila has shown it to her ("Neue Wörter!", meetWords), and at most NEW_PER_DAY new words a day across the whole app. */
+   Mila has shown it to her ("Neue Wörter!", meetWords), and at most newPerDay() new words a day across the whole app. */
 // St and Sp words are known from the start (Ohad, 2026-11-25: "add them now, she needs to practice these as well")
 const NEW_WORDS = new Set([
   "licht", "becher", "broetchen", "kirche", "maedchen", "buch", "dach", "bauch", "kuchen", "koch", "drache", "fuchs", "dachs", "ochse"]);
-const NEW_PER_DAY = 2;
+const newPerDay = () => [2, 4, 6].includes(Number(state.settings.newPerDay)) ? Number(state.settings.newPerDay) : 4;   // grown-ups pick 2, 4 or 6 (Neon round 2)
 const isKnown = (id) => !NEW_WORDS.has(id) || !!(state.progress.met && state.progress.met[id]);
 const newToday = () => Object.values(state.progress.met || {}).filter(d => d === today()).length;
 // which of these new words may be shown today (none once today's two are used)
-const canMeet = (ids, n) => ids.filter(id => !isKnown(id)).slice(0, Math.max(0, Math.min(n, NEW_PER_DAY - newToday())));
+const canMeet = (ids, n) => ids.filter(id => !isKnown(id)).slice(0, Math.max(0, Math.min(n, newPerDay() - newToday())));
 // Mila shows each word, one card at a time (picture, article in its colour, the word); she taps on. Then the words are known.
 function meetWords(ids) {
   const words = ids.map(findWord).filter(Boolean);
@@ -131,7 +131,10 @@ const STICKER_SETS = [
   { id: "halloween", name: "Halloween", color: "#FF8A1F", ready: true, items: [["kuerbis", "der", "Kürbis"], ["geist", "der", "Geist"], ["besen", "der", "Besen"], ["kessel", "der", "Kessel"], ["fledermaus", "die", "Fledermaus"], ["hexe", "die", "Hexe"], ["spinne", "die", "Spinne"], ["laterne", "die", "Laterne"], ["bonbon", "das", "Bonbon"], ["spinnennetz", "das", "Spinnennetz"], ["monster", "das", "Monster"], ["skelett", "das", "Skelett"]] },
   { id: "meer", name: "Unter dem Meer", color: "#3FA7D6", ready: true, items: [["wal", "der", "Wal"], ["delfin", "der", "Delfin"], ["seestern", "der", "Seestern"], ["fisch", "der", "Fisch"], ["schildkroete", "die", "Schildkröte"], ["qualle", "die", "Qualle"], ["krabbe", "die", "Krabbe"], ["moewe", "die", "Möwe"], ["robbe", "die", "Robbe"], ["seepferdchen", "das", "Seepferdchen"], ["schiff", "das", "Schiff"], ["walross", "das", "Walross"]] },
   { id: "wald", name: "Zauberwald", color: "#8E6CC8", ready: true, items: [["drache", "der", "Drache"], ["zauberstab", "der", "Zauberstab"], ["pilz", "der", "Pilz"], ["fuchs", "der", "Fuchs"], ["fee", "die", "Fee"], ["eule", "die", "Eule"], ["prinzessin", "die", "Prinzessin"], ["kutsche", "die", "Kutsche"], ["einhorn", "das", "Einhorn"], ["schloss", "das", "Schloss"], ["gluehwuermchen", "das", "Glühwürmchen"], ["zauberbuch", "das", "Zauberbuch"]] },
-  { id: "hof", name: "Bauernhof", color: "#E8A03A", ready: true, items: [["traktor", "der", "Traktor"], ["hahn", "der", "Hahn"], ["esel", "der", "Esel"], ["kuh", "die", "Kuh"], ["ente", "die", "Ente"], ["ziege", "die", "Ziege"], ["scheune", "die", "Scheune"], ["schwein", "das", "Schwein"], ["pferd", "das", "Pferd"], ["schaf", "das", "Schaf"], ["kueken", "das", "Küken"], ["huhn", "das", "Huhn"]] }
+  { id: "hof", name: "Bauernhof", color: "#E8A03A", ready: true, items: [["traktor", "der", "Traktor"], ["hahn", "der", "Hahn"], ["esel", "der", "Esel"], ["kuh", "die", "Kuh"], ["ente", "die", "Ente"], ["ziege", "die", "Ziege"], ["scheune", "die", "Scheune"], ["schwein", "das", "Schwein"], ["pferd", "das", "Pferd"], ["schaf", "das", "Schaf"], ["kueken", "das", "Küken"], ["huhn", "das", "Huhn"]] },
+  { id: "weltraum", name: "Weltraum", color: "#5B5BD6", ready: true, items: [["astronaut", "der", "Astronaut"], ["planet", "der", "Planet"], ["mond", "der", "Mond"], ["komet", "der", "Komet"], ["rakete", "die", "Rakete"], ["sonne", "die", "Sonne"], ["erde", "die", "Erde"], ["sternschnuppe", "die", "Sternschnuppe"], ["ufo", "das", "Ufo"], ["teleskop", "das", "Teleskop"], ["alien", "das", "Alien"], ["mondauto", "das", "Mondauto"]] },
+  { id: "dino", name: "Dinosaurier", color: "#4E9A3A", ready: true, items: [["vulkan", "der", "Vulkan"], ["knochen", "der", "Knochen"], ["dinosaurier", "der", "Dinosaurier"], ["flugsaurier", "der", "Flugsaurier"], ["hoehle", "die", "Höhle"], ["palme", "die", "Palme"], ["fussspur", "die", "Fußspur"], ["libelle", "die", "Libelle"], ["ei", "das", "Ei"], ["fossil", "das", "Fossil"], ["nest", "das", "Nest"], ["mammut", "das", "Mammut"]] },
+  { id: "safari", name: "Safari", color: "#D9922E", ready: true, items: [["loewe", "der", "Löwe"], ["affe", "der", "Affe"], ["elefant", "der", "Elefant"], ["papagei", "der", "Papagei"], ["giraffe", "die", "Giraffe"], ["schlange", "die", "Schlange"], ["gazelle", "die", "Gazelle"], ["kokosnuss", "die", "Kokosnuss"], ["zebra", "das", "Zebra"], ["nashorn", "das", "Nashorn"], ["nilpferd", "das", "Nilpferd"], ["krokodil", "das", "Krokodil"]] }
 ];
 const themedSets = () => STICKER_SETS.filter(t => t.ready).map(t => ({ ...t, ids: t.items.map(i => t.id + "-" + i[0]) }));
 const firstSet = () => ({ id: "erste", name: "Meine ersten Sticker", color: "#E2559A", ids: STICKERS });
@@ -305,7 +308,7 @@ function blankProgress() { return { words: {}, stars: 0, sessions: 0, lastPlayed
 function normalizeProgress(p) {
   const out = blankProgress();
   if (p && typeof p === "object") {
-    for (const k of ["stars", "sessions", "points", "pointsUsed", "roundsSinceQuiz", "quizzes", "gardenSeen", "sentNext", "fed", "leaves", "gift"]) out[k] = Number(p[k]) || 0;
+    for (const k of ["stars", "sessions", "points", "pointsUsed", "roundsSinceQuiz", "quizzes", "gardenSeen", "sentNext", "fed", "leaves", "gift", "sentRounds", "memN", "bubN"]) out[k] = Number(p[k]) || 0;
     if (Array.isArray(p.days)) out.days = p.days.filter(d => typeof d === "string").slice(-120);
     out.storySeen = typeof p.storySeen === "string" ? p.storySeen : "";
     out.storiesSeen = Array.isArray(p.storiesSeen) ? p.storiesSeen.filter(x => typeof x === "string") : (out.storySeen ? [out.storySeen] : []);
@@ -326,6 +329,9 @@ function normalizeProgress(p) {
     if (p.lesen && typeof p.lesen === "object") out.lesen = { rounds: Math.max(0, Number(p.lesen.rounds) || 0) };
     if (Array.isArray(p.stickers)) out.stickers = p.stickers.filter(s => typeof s === "string");
     out.nextStk = typeof p.nextStk === "string" ? p.nextStk : "";
+    out.glitzer = Array.isArray(p.glitzer) ? p.glitzer.filter(x => typeof x === "string") : [];
+    out.sbPro = !!p.sbPro; out.bubFast = !!p.bubFast;
+    out.questDay = typeof p.questDay === "string" ? p.questDay : "";
     out.missionSeen = typeof p.missionSeen === "string" ? p.missionSeen : "";
     if (p.gardenPos && typeof p.gardenPos === "object") out.gardenPos = clone(p.gardenPos);
     if (p.world && typeof p.world === "object") out.world = clone(p.world);
@@ -375,7 +381,8 @@ const prog = (id) => state.progress.words[id] || { box: 0, due: null, seen: 0, w
 const setProg = (id, patch) => { state.progress.words[id] = { ...prog(id), ...patch }; };
 // First-try answers (practice and quiz) needed for each new sticker.
 const perSticker = () => Math.max(3, Number(state.settings.perSticker) || 30);
-function fixPace() { if (state.settings.stkPace !== 2) { if (!(Number(state.settings.perSticker) > 10)) state.settings.perSticker = 30; state.settings.stkPace = 2; } }
+function fixPace() { if (state.settings.r2 !== 1) { state.settings.r2 = 1; if (state.settings.sayFirst !== "new") state.settings.sayFirst = "smart"; if (![2, 4, 6].includes(Number(state.settings.newPerDay))) state.settings.newPerDay = 4; }
+  if (state.settings.stkPace !== 2) { if (!(Number(state.settings.perSticker) > 10)) state.settings.perSticker = 30; state.settings.stkPace = 2; } }
 function syncLearn() { const n = Number(state.settings.learnAfter); MASTERED = [3, 4, 5].includes(n) ? n : 3; }
 const learned = (w) => (prog(w.id).box || 0) >= MASTERED;
 // a word she knows only comes back when its check is due; every other word keeps coming until she knows it
@@ -473,7 +480,7 @@ function saveWords() {
 
 /* ---------- sound: recorded voice first, iPad voice as fallback ---------- */
 // Bump AUDIO_V when a recording is replaced, so the iPad fetches the new file instead of a cached one.
-const AUDIO_V = 55;
+const AUDIO_V = 56;
 // Recorded clips (Mila's voice) live in audio/<key>.mp3. Words added later have no clip and use the iPad's German voice.
 const CLIP_TEXT = {"p-super":"Super!","p-richtig":"Richtig!","p-toll":"Toll!","p-prima":"Prima!","p-genau":"Genau!","p-klasse":"Klasse!",
   "f-wieheisst":"Wie heißt das?","f-schau":"Schau!","f-supergemacht":"Super gemacht!",
@@ -513,14 +520,14 @@ const CLIP_TEXT = {"p-super":"Super!","p-richtig":"Richtig!","p-toll":"Toll!","p
   "stk-laden-brunnen":"der Brunnen","stk-laden-schneemann":"der Schneemann","stk-laden-schatzkiste":"die Schatzkiste",
   "stk-laden-baumhaus":"das Baumhaus","stk-laden-rakete":"die Rakete","stk-laden-karussell":"das Karussell",
   "stk-laden-leuchtturm":"der Leuchtturm","stk-laden-riesenrad":"das Riesenrad",
-  "f-mission-weihnachten":"Neue Mission: Weihnachten! Sammle alle Weihnachts-Sticker!","o-gewonnen":"Juhu! Du hast Schmuck für deinen Baum gewonnen!","xb-hallo":"Schau mal, dein Weihnachtsbaum! Zieh den Schmuck aus der Kiste an den Baum!","xb-schoen":"Oh, wie schön dein Baum glitzert!","xb-leer":"Die Schmuckkiste ist leer. Spiel eine Runde, dann gibt es neuen Schmuck!","xb-tipp":"Zieh den Schmuck an einen grünen Zweig!","adv-hallo":"Der Adventskalender! Welches Türchen ist heute dran?","adv-heute":"Mach das Türchen von heute auf!","adv-morgen":"Toll! Morgen wartet das nächste Türchen auf dich.","adv-bald":"Am ersten Dezember geht es los. Dann gibt es jeden Tag ein Türchen!","adv-warte":"Psst! Dieses Türchen ist noch zu. Ein bisschen warten!","adv-baum":"Komm, wir hängen es an den Baum!","adv-sticker":"Ein neuer Sticker für dich!","adv-nikolaus":"Heute ist Nikolaus! Ein Sticker für dich!","adv-lichter":"Eine Lichterkette für deinen Baum! Jetzt leuchtet er!","adv-spitze":"Frohe Weihnachten! Der goldene Stern für die Spitze von deinem Baum!","adv-sterne-20":"Zwanzig Sterne für dich!","adv-sterne-30":"Dreißig Sterne für dich!","adv-sterne-40":"Vierzig Sterne für dich!","adv-sterne-50":"Fünfzig Sterne für dich!","sl-intro":"Tschu tschu! Das ist die Schhh-Lok. Sie fährt nur mit Schhh!","sl-frage":"Hörst du Schhh oder Sss?","sl-sch":"Ja, Schhh!","sl-s":"Ja, Sss!","sl-nein":"Hör noch mal genau.","sl-sag":"Mach die Lippen rund wie ein Kuss und sag es mit mir:","sl-puste":"Jetzt schieb die Lok an! Sag ganz lange Schhhhh!","sl-stsp":"Hör mal genau: Hier klingt das S am Anfang wie Schhh!","ld-intro":"Du bist jetzt Lautdetektiv! Ich sage dir Wörter. Hörst du unseren Laut, tipp auf die Lupe. Hörst du ihn nicht, tipp auf Nein.","ld-m":"Wir suchen das M!","ld-i":"Wir suchen das I, wie Igel!","ld-l":"Wir suchen das L!","ld-a":"Wir suchen das A!","ld-t":"Wir suchen das T!","ld-sch":"Wir suchen das Schhh!","ld-jaes":"Ja! Da ist es!","ld-keins-gut":"Richtig! Da ist keins.","ld-doch":"Hör noch mal genau. Da ist es doch!","ld-keins":"Hör noch mal genau. Da ist keins.","cz-intro":"Hör genau hin! Welches Bild klingt so wie dein Wort?","cz-frage":"Wie klingt dieses Wort?","cz-katze":"Ja! Wie bei Milch.","cz-drache":"Ja! Wie bei Buch.","cz-fuchs":"Ja! So wie bei Fuchs.","cz-nein":"Hör noch mal genau.","cz-sag":"Jetzt du! Sag es ganz deutlich.","cz-ich-tipp":"Lächle breit und lass die Luft ganz leise zischen. So: ich.","cz-ach-tipp":"Mach den Mund weit auf, und lass es hinten im Hals kratzen. So: ach.","cz-gut":"Super! Genau so!","cz-fertig":"Super gehört und super gesagt!","mw-intro":"Neue Wörter! Schau gut hin und hör gut zu.","mw-los":"Jetzt kennst du sie. Los geht es!","ec-intro":"Echo! Ich sage ein Wort, und du sagst es mir nach. Wir werden immer schneller!","ec-schneller":"Und jetzt schneller!","ec-fertig":"Was für ein tolles Echo! Super gemacht!","ec-nochmal":"Sag es noch mal mit mir.","mk-intro":"Das ist deine Insel-Karte! Jeder Laut, den du lernst, macht einen neuen Ort auf.","mk-zu":"Dieser Ort ist noch zu. Lern zuerst seinen Laut, dann geht er auf!","mk-neu":"Juhu! Ein neuer Ort ist offen!","mk-m":"Die Mühle! M wie Mühle.","mk-i":"Das Iglu! I wie Iglu.","mk-l":"Der Leuchtturm! L wie Leuchtturm.","mk-a":"Der Apfelbaum! A, wie Apfel.","mk-t":"Der Tannenwald! T wie Tanne.","mk-sch":"Der Bahnhof! Hier wohnt die Schhh-Lok.","mk-st":"Der Sternturm! Hör mal: Stern.","mk-sp":"Der Spinnengarten! Hör mal: Spinne.","mk-ch":"Der Zoo! Hier hörst du weich wie ich und rau wie Buch.","bk-wer":"Wer ist in deinem Buch? Tipp auf einen!","bk-was":"Was wird gemalt? Such drei Sachen aus!","bk-lies":"Jetzt lies du! Ich lese es dir danach vor.","bk-fertig":"Dein Buch ist fertig! Es steht jetzt in deinem Regal.","bk-ende":"Ende! Das war ein schönes Buch.","sl-sag-s":"Lächle wie eine Schlange, die Zähne zusammen, und sag es mit mir:","sm-gut-s":"Ja! Super gezischt, wie eine Schlange!","sl-zaehne":"Das war ein Schhh. Für das Sss lächle breit und mach die Zähne zusammen, wie eine Schlange!","sb-mia-ist-im-auto":"Mia ist im Auto.","sb-mia-ist-am-auto":"Mia ist am Auto.","sb-mil-ist-im-auto":"Mil ist im Auto.","sb-die-katze-ist-im-bett":"Die Katze ist im Bett.","sb-die-katze-ist-am-bett":"Die Katze ist am Bett.","sb-der-hund-ist-im-bett":"Der Hund ist im Bett.","sb-der-ball-ist-im-tor":"Der Ball ist im Tor.","sb-der-ball-ist-am-tor":"Der Ball ist am Tor.","sb-max-ist-im-tor":"Max ist im Tor.","sb-mil-ist-am-turm":"Mil ist am Turm.","sb-mil-ist-im-turm":"Mil ist im Turm.","sb-mia-ist-am-turm":"Mia ist am Turm.","sb-mila-ist-im-apfel":"Mila ist im Apfel.","sb-mila-ist-am-apfel":"Mila ist am Apfel.","sb-die-maus-ist-im-apfel":"Die Maus ist im Apfel.","sb-der-hund-ist-am-haus":"Der Hund ist am Haus.","sb-der-hund-ist-im-haus":"Der Hund ist im Haus.","sb-die-katze-ist-am-haus":"Die Katze ist am Haus.","sb-der-tiger-ist-am-bett":"Der Tiger ist am Bett.","sb-der-tiger-ist-im-bett":"Der Tiger ist im Bett.","sb-der-elefant-ist-am-bett":"Der Elefant ist am Bett.","sb-die-ente-ist-im-topf":"Die Ente ist im Topf.","sb-die-ente-ist-am-topf":"Die Ente ist am Topf.","sb-die-maus-ist-im-topf":"Die Maus ist im Topf.","sb-max-ist-im-bett":"Max ist im Bett.","sb-max-ist-am-bett":"Max ist am Bett.","sb-mila-ist-im-bett":"Mila ist im Bett.","sb-der-elefant-ist-am-auto":"Der Elefant ist am Auto.","sb-der-elefant-ist-im-auto":"Der Elefant ist im Auto.","sb-der-tiger-ist-am-auto":"Der Tiger ist am Auto.","sb-mia-ist-am-tor":"Mia ist am Tor.","sb-mia-ist-im-tor":"Mia ist im Tor.","sb-max-ist-am-tor":"Max ist am Tor.","sb-die-maus-ist-im-haus":"Die Maus ist im Haus.","sb-die-maus-ist-am-haus":"Die Maus ist am Haus.","sb-die-ente-ist-im-haus":"Die Ente ist im Haus.","sb-intro":"Welcher Satz passt zum Bild? Lies die Sätze. Wenn du willst, tipp auf das Ohr, dann lese ich vor.","sb-im":"Im heißt: drin.","sb-am":"Am heißt: daneben.","sb-wer":"Schau genau: Wer ist auf dem Bild?","sb-ort":"Schau genau: Ist es drin oder daneben?","sb-ja":"Ja! Der Satz passt zum Bild!","sb-nein":"Hm, passt das? Lies noch einmal genau.","sil-ba":"Ba","sil-bi":"Bi","sil-bu":"Bu","sil-pa":"Pa","sil-pu":"Pu","sil-da":"Da","sil-de":"De","sil-di":"Di","sil-do":"Do","sil-du":"Du","sil-ga":"Ga","sil-go":"Go","sil-gu":"Gu","sil-ka":"Ka","sil-ki":"Ki","sil-ku":"Ku","sil-ti":"Ti","sil-tu":"Tu","sil-ma":"Ma","sil-mi":"Mi","sil-na":"Na","sil-ni":"Ni","sil-no":"No","sil-nu":"Nu","sil-la":"La","sil-li":"Li","sil-lo":"Lo","sil-lu":"Lu","sil-wa":"Wa","sil-wi":"Wi","sil-wo":"Wo","sil-sa":"Sa","sil-si":"Si","sil-so":"So","sil-su":"Su","sil-ha":"Ha","sil-intro":"Hör gut zu! Welche Silbe sage ich? Tipp auf die richtige Karte.","sil-anl":"Hör gut zu! Mit welchem Laut fängt das Wort an?","sil-hint-b":"Beim B brummen die Lippen ganz weich.","sil-hint-p":"Beim P pusten die Lippen. Halte die Hand davor, dann spürst du die Luft!","sil-hint-d":"Beim D tippt die Zunge oben an die Zähne.","sil-nochmal":"Hör noch einmal genau hin.","door-woerter":"Wörter!","door-lesen":"Lesen und Laute!","door-welt":"Meine Welt!","door-laute":"Laute hören!","hm-hallo":"Heute mit Mila! Drei Schritte, dann gibt es einen Schatz.","hm-weiter":"Super! Weiter geht's!","hm-schatz":"Alles geschafft! Mach die Schatzkiste auf!","hm-fertig":"Juhu! Drei Blätter für Mila! Bis morgen!","hm-schon":"Heute hast du schon alles geschafft. Du darfst noch weiter spielen!","gl-danke":"Mmm, lecker! Danke für die Blätter!","stk-weihnachten-weihnachtsmann":"der Weihnachtsmann","stk-weihnachten-schneemann":"der Schneemann","stk-weihnachten-engel":"der Engel","stk-weihnachten-eisbaer":"der Eisbär","stk-weihnachten-muetze":"die Mütze","stk-weihnachten-kugel":"die Kugel","stk-weihnachten-mandarine":"die Mandarine","stk-weihnachten-schaukelpferd":"das Schaukelpferd","stk-weihnachten-lebkuchenherz":"das Lebkuchenherz","sl-lippen":"Das war ein S wie eine Schlange. Mach die Lippen rund wie ein Kuss, dann wird es ein Schhh!","sl-fertig":"Tschu tschu! Die Schhh-Lok ist angekommen. Super gemacht!","sm-schlange":"Erst üben wir! Mach wie die Schlange: Sss!","sm-lok":"Und jetzt wie die Lok: Schhh!","sm-nochmal":"Noch mal, ganz lange und laut!","sm-kenne":"Super! Jetzt kenne ich dein Schhh und dein Sss.","sm-du":"Jetzt du!","sm-gut":"Ja! Das war ein schönes Schhh!","wr-gross-t":"Das ist das große T. T wie Tanne!","wr-klein-t":"Und das ist das kleine t.","lh-wo-t":"Wo hörst du das T?","lh-wo-sch":"Wo hörst du das Schhh?","adv-1":"Türchen eins!","adv-2":"Türchen zwei!","adv-3":"Türchen drei!","adv-4":"Türchen vier!","adv-5":"Türchen fünf!","adv-6":"Türchen sechs!","adv-7":"Türchen sieben!","adv-8":"Türchen acht!","adv-9":"Türchen neun!","adv-10":"Türchen zehn!","adv-11":"Türchen elf!","adv-12":"Türchen zwölf!","adv-13":"Türchen dreizehn!","adv-14":"Türchen vierzehn!","adv-15":"Türchen fünfzehn!","adv-16":"Türchen sechzehn!","adv-17":"Türchen siebzehn!","adv-18":"Türchen achtzehn!","adv-19":"Türchen neunzehn!","adv-20":"Türchen zwanzig!","adv-21":"Türchen einundzwanzig!","adv-22":"Türchen zweiundzwanzig!","adv-23":"Türchen dreiundzwanzig!","adv-24":"Türchen vierundzwanzig!","o-kugel-rot":"Eine rote Kugel!","o-kugel-blau":"Eine blaue Kugel!","o-kugel-gold":"Eine goldene Kugel!","o-kugel-lila":"Eine lila Kugel!","o-stern":"Ein Stern!","o-glocke":"Eine Glocke!","o-zuckerstange":"Eine Zuckerstange!","o-lebkuchenmann":"Ein Lebkuchenmann!","o-engel":"Ein Engel!","o-schneeflocke":"Eine Schneeflocke!","o-tannenzapfen":"Ein Tannenzapfen!","o-herz":"Ein Herz!","stk-weihnachten-tannenbaum":"der Tannenbaum","stk-weihnachten-stern":"der Stern","stk-weihnachten-schlitten":"der Schlitten","stk-weihnachten-nussknacker":"der Nussknacker","stk-weihnachten-kerze":"die Kerze","stk-weihnachten-glocke":"die Glocke","stk-weihnachten-zuckerstange":"die Zuckerstange","stk-weihnachten-schneeflocke":"die Schneeflocke","stk-weihnachten-geschenk":"das Geschenk","stk-weihnachten-rentier":"das Rentier","stk-weihnachten-plaetzchen":"das Plätzchen","stk-weihnachten-lebkuchenhaus":"das Lebkuchenhaus","stk-laden-schneekugel":"die Schneekugel","stk-laden-eisbahn":"die Eisbahn","stk-laden-weihnachtsmarkt":"der Weihnachtsmarkt","stk-laden-rentierschlitten":"der Rentierschlitten","lw-xm":"Ho ho ho! Ich bin der Weihnachts-Löwe! Frohe Weihnachten!","lw-baum":"Schau gleich an deinem Weihnachtsbaum nach!","ld-lichterkette":"Die Lichterkette kostet hundertfünfzig Sterne. Möchtest du sie kaufen?","ld-schneekonfetti":"Das Schneeflocken-Konfetti kostet zweihundertvierzig Sterne. Möchtest du es kaufen?","ld-eisbahn":"Die Eisbahn kostet zweihundertsiebzig Sterne. Möchtest du sie kaufen?","ld-rentierschlitten":"Der Rentierschlitten kostet vierhundertzwanzig Sterne. Möchtest du ihn kaufen?","la-xm":"Hallo! Ich bin ein kleiner Weihnachtsengel! Frohe Weihnachten!","ld-schmuckkiste":"Die Schmuckkiste kostet sechzig Sterne. Da sind drei Sachen für deinen Baum drin!","ld-baumspitze":"Die Baumspitze kostet hundertachtzig Sterne. Möchtest du sie kaufen?","ld-schneekugel":"Die Schneekugel kostet hundertachtzig Sterne. Möchtest du sie kaufen?","ld-winterwunder":"Das Winterwunder kostet dreihundert Sterne. Dann ist bei dir immer Weihnachten!","ld-weihnachtsmarkt":"Der Weihnachtsmarkt kostet dreihundertneunzig Sterne. Möchtest du ihn kaufen?"};
+  "f-mission-weihnachten":"Neue Mission: Weihnachten! Sammle alle Weihnachts-Sticker!","o-gewonnen":"Juhu! Du hast Schmuck für deinen Baum gewonnen!","xb-hallo":"Schau mal, dein Weihnachtsbaum! Zieh den Schmuck aus der Kiste an den Baum!","xb-schoen":"Oh, wie schön dein Baum glitzert!","xb-leer":"Die Schmuckkiste ist leer. Spiel eine Runde, dann gibt es neuen Schmuck!","xb-tipp":"Zieh den Schmuck an einen grünen Zweig!","adv-hallo":"Der Adventskalender! Welches Türchen ist heute dran?","adv-heute":"Mach das Türchen von heute auf!","adv-morgen":"Toll! Morgen wartet das nächste Türchen auf dich.","adv-bald":"Am ersten Dezember geht es los. Dann gibt es jeden Tag ein Türchen!","adv-warte":"Psst! Dieses Türchen ist noch zu. Ein bisschen warten!","adv-baum":"Komm, wir hängen es an den Baum!","adv-sticker":"Ein neuer Sticker für dich!","adv-nikolaus":"Heute ist Nikolaus! Ein Sticker für dich!","adv-lichter":"Eine Lichterkette für deinen Baum! Jetzt leuchtet er!","adv-spitze":"Frohe Weihnachten! Der goldene Stern für die Spitze von deinem Baum!","adv-sterne-20":"Zwanzig Sterne für dich!","adv-sterne-30":"Dreißig Sterne für dich!","adv-sterne-40":"Vierzig Sterne für dich!","adv-sterne-50":"Fünfzig Sterne für dich!","sl-intro":"Tschu tschu! Das ist die Schhh-Lok. Sie fährt nur mit Schhh!","sl-frage":"Hörst du Schhh oder Sss?","sl-sch":"Ja, Schhh!","sl-s":"Ja, Sss!","sl-nein":"Hör noch mal genau.","sl-sag":"Mach die Lippen rund wie ein Kuss und sag es mit mir:","sl-puste":"Jetzt schieb die Lok an! Sag ganz lange Schhhhh!","sl-stsp":"Hör mal genau: Hier klingt das S am Anfang wie Schhh!","ld-intro":"Du bist jetzt Lautdetektiv! Ich sage dir Wörter. Hörst du unseren Laut, tipp auf die Lupe. Hörst du ihn nicht, tipp auf Nein.","ld-m":"Wir suchen das M!","ld-i":"Wir suchen das I, wie Igel!","ld-l":"Wir suchen das L!","ld-a":"Wir suchen das A!","ld-t":"Wir suchen das T!","ld-sch":"Wir suchen das Schhh!","ld-jaes":"Ja! Da ist es!","ld-keins-gut":"Richtig! Da ist keins.","ld-doch":"Hör noch mal genau. Da ist es doch!","ld-keins":"Hör noch mal genau. Da ist keins.","cz-intro":"Hör genau hin! Welches Bild klingt so wie dein Wort?","cz-frage":"Wie klingt dieses Wort?","cz-katze":"Ja! Wie bei Milch.","cz-drache":"Ja! Wie bei Buch.","cz-fuchs":"Ja! So wie bei Fuchs.","cz-nein":"Hör noch mal genau.","cz-sag":"Jetzt du! Sag es ganz deutlich.","cz-ich-tipp":"Lächle breit und lass die Luft ganz leise zischen. So: ich.","cz-ach-tipp":"Mach den Mund weit auf, und lass es hinten im Hals kratzen. So: ach.","cz-gut":"Super! Genau so!","cz-fertig":"Super gehört und super gesagt!","mw-intro":"Neue Wörter! Schau gut hin und hör gut zu.","mw-los":"Jetzt kennst du sie. Los geht es!","ec-intro":"Echo! Ich sage ein Wort, und du sagst es mir nach. Wir werden immer schneller!","ec-schneller":"Und jetzt schneller!","ec-fertig":"Was für ein tolles Echo! Super gemacht!","ec-nochmal":"Sag es noch mal mit mir.","mk-intro":"Das ist deine Insel-Karte! Jeder Laut, den du lernst, macht einen neuen Ort auf.","mk-zu":"Dieser Ort ist noch zu. Lern zuerst seinen Laut, dann geht er auf!","mk-neu":"Juhu! Ein neuer Ort ist offen!","mk-m":"Die Mühle! M wie Mühle.","mk-i":"Das Iglu! I wie Iglu.","mk-l":"Der Leuchtturm! L wie Leuchtturm.","mk-a":"Der Apfelbaum! A, wie Apfel.","mk-t":"Der Tannenwald! T wie Tanne.","mk-sch":"Der Bahnhof! Hier wohnt die Schhh-Lok.","mk-st":"Der Sternturm! Hör mal: Stern.","mk-sp":"Der Spinnengarten! Hör mal: Spinne.","mk-ch":"Der Zoo! Hier hörst du weich wie ich und rau wie Buch.","bk-wer":"Wer ist in deinem Buch? Tipp auf einen!","bk-was":"Was wird gemalt? Such drei Sachen aus!","bk-lies":"Jetzt lies du! Ich lese es dir danach vor.","bk-fertig":"Dein Buch ist fertig! Es steht jetzt in deinem Regal.","bk-ende":"Ende! Das war ein schönes Buch.","sl-sag-s":"Lächle wie eine Schlange, die Zähne zusammen, und sag es mit mir:","sm-gut-s":"Ja! Super gezischt, wie eine Schlange!","sl-zaehne":"Das war ein Schhh. Für das Sss lächle breit und mach die Zähne zusammen, wie eine Schlange!","sb-mia-ist-im-auto":"Mia ist im Auto.","sb-mia-ist-am-auto":"Mia ist am Auto.","sb-mil-ist-im-auto":"Mil ist im Auto.","sb-die-katze-ist-im-bett":"Die Katze ist im Bett.","sb-die-katze-ist-am-bett":"Die Katze ist am Bett.","sb-der-hund-ist-im-bett":"Der Hund ist im Bett.","sb-der-ball-ist-im-tor":"Der Ball ist im Tor.","sb-der-ball-ist-am-tor":"Der Ball ist am Tor.","sb-max-ist-im-tor":"Max ist im Tor.","sb-mil-ist-am-turm":"Mil ist am Turm.","sb-mil-ist-im-turm":"Mil ist im Turm.","sb-mia-ist-am-turm":"Mia ist am Turm.","sb-mila-ist-im-apfel":"Mila ist im Apfel.","sb-mila-ist-am-apfel":"Mila ist am Apfel.","sb-die-maus-ist-im-apfel":"Die Maus ist im Apfel.","sb-der-hund-ist-am-haus":"Der Hund ist am Haus.","sb-der-hund-ist-im-haus":"Der Hund ist im Haus.","sb-die-katze-ist-am-haus":"Die Katze ist am Haus.","sb-der-tiger-ist-am-bett":"Der Tiger ist am Bett.","sb-der-tiger-ist-im-bett":"Der Tiger ist im Bett.","sb-der-elefant-ist-am-bett":"Der Elefant ist am Bett.","sb-die-ente-ist-im-topf":"Die Ente ist im Topf.","sb-die-ente-ist-am-topf":"Die Ente ist am Topf.","sb-die-maus-ist-im-topf":"Die Maus ist im Topf.","sb-max-ist-im-bett":"Max ist im Bett.","sb-max-ist-am-bett":"Max ist am Bett.","sb-mila-ist-im-bett":"Mila ist im Bett.","sb-der-elefant-ist-am-auto":"Der Elefant ist am Auto.","sb-der-elefant-ist-im-auto":"Der Elefant ist im Auto.","sb-der-tiger-ist-am-auto":"Der Tiger ist am Auto.","sb-mia-ist-am-tor":"Mia ist am Tor.","sb-mia-ist-im-tor":"Mia ist im Tor.","sb-max-ist-am-tor":"Max ist am Tor.","sb-die-maus-ist-im-haus":"Die Maus ist im Haus.","sb-die-maus-ist-am-haus":"Die Maus ist am Haus.","sb-die-ente-ist-im-haus":"Die Ente ist im Haus.","sb-intro":"Welcher Satz passt zum Bild? Lies die Sätze. Wenn du willst, tipp auf das Ohr, dann lese ich vor.","sb-im":"Im heißt: drin.","sb-am":"Am heißt: daneben.","sb-wer":"Schau genau: Wer ist auf dem Bild?","sb-ort":"Schau genau: Ist es drin oder daneben?","sb-ja":"Ja! Der Satz passt zum Bild!","sb-nein":"Hm, passt das? Lies noch einmal genau.","sil-ba":"Ba","sil-bi":"Bi","sil-bu":"Bu","sil-pa":"Pa","sil-pu":"Pu","sil-da":"Da","sil-de":"De","sil-di":"Di","sil-do":"Do","sil-du":"Du","sil-ga":"Ga","sil-go":"Go","sil-gu":"Gu","sil-ka":"Ka","sil-ki":"Ki","sil-ku":"Ku","sil-ti":"Ti","sil-tu":"Tu","sil-ma":"Ma","sil-mi":"Mi","sil-na":"Na","sil-ni":"Ni","sil-no":"No","sil-nu":"Nu","sil-la":"La","sil-li":"Li","sil-lo":"Lo","sil-lu":"Lu","sil-wa":"Wa","sil-wi":"Wi","sil-wo":"Wo","sil-sa":"Sa","sil-si":"Si","sil-so":"So","sil-su":"Su","sil-ha":"Ha","sil-intro":"Hör gut zu! Welche Silbe sage ich? Tipp auf die richtige Karte.","sil-anl":"Hör gut zu! Mit welchem Laut fängt das Wort an?","sil-hint-b":"Beim B brummen die Lippen ganz weich.","sil-hint-p":"Beim P pusten die Lippen. Halte die Hand davor, dann spürst du die Luft!","sil-hint-d":"Beim D tippt die Zunge oben an die Zähne.","sil-nochmal":"Hör noch einmal genau hin.","door-woerter":"Wörter!","door-lesen":"Lesen und Laute!","door-welt":"Meine Welt!","door-laute":"Laute hören!","hm-hallo":"Heute mit Mila! Drei Schritte, dann gibt es einen Schatz.","hm-weiter":"Super! Weiter geht's!","hm-schatz":"Alles geschafft! Mach die Schatzkiste auf!","hm-fertig":"Juhu! Drei Blätter für Mila! Bis morgen!","hm-schon":"Heute hast du schon alles geschafft. Du darfst noch weiter spielen!","gl-danke":"Mmm, lecker! Danke für die Blätter!","stk-weihnachten-weihnachtsmann":"der Weihnachtsmann","stk-weihnachten-schneemann":"der Schneemann","stk-weihnachten-engel":"der Engel","stk-weihnachten-eisbaer":"der Eisbär","stk-weihnachten-muetze":"die Mütze","stk-weihnachten-kugel":"die Kugel","stk-weihnachten-mandarine":"die Mandarine","stk-weihnachten-schaukelpferd":"das Schaukelpferd","stk-weihnachten-lebkuchenherz":"das Lebkuchenherz","rd-bau":"Bau das Wort! Tipp die Silben der Reihe nach.","rd-lies":"Lies das Wort. Welches Bild passt? Wenn du Hilfe brauchst, tipp auf das Ohr.","rd-ww":"Wort-Werkstatt! Hör gut zu und bau das Wort aus den Lauten.","rd-pl":"Eins oder viele? Hör gut zu und tipp auf das richtige Bild.","pl-ente":"die Enten","pl-tomate":"die Tomaten","pl-tulpe":"die Tulpen","pl-tasse":"die Tassen","pl-hut":"die Hüte","pl-auto":"die Autos","pl-topf":"die Töpfe","pl-tiger":"die Tiger","pl-elefant":"die Elefanten","pl-teller":"die Teller","pl-tisch":"die Tische","pl-turm":"die Türme","sb-profi":"Profi-Modus! Jetzt liest du die Sätze ganz allein.","mem-lesen":"Finde das Bild und das passende Wort!","bl-schnell":"Schnell-Modus! Jetzt wird es schnell!","bl-wechsel":"Achtung, wechseln!","q-mia-der":"Mia wünscht sich drei der-Sticker!","q-mia-die":"Mia wünscht sich drei die-Sticker!","q-mia-das":"Mia wünscht sich drei das-Sticker!","q-mil-der":"Mil wünscht sich drei der-Sticker!","q-mil-die":"Mil wünscht sich drei die-Sticker!","q-mil-das":"Mil wünscht sich drei das-Sticker!","q-max-der":"Max wünscht sich drei der-Sticker!","q-max-die":"Max wünscht sich drei die-Sticker!","q-max-das":"Max wünscht sich drei das-Sticker!","q-danke":"Danke! Dafür glitzert jetzt ein Sticker!","gl-neu":"Glitzer! Ein Sticker glitzert jetzt!","f-mission-weltraum":"Neue Mission: der Weltraum! Sammle alle Sticker aus dem Weltraum!","f-mission-dino":"Neue Mission: die Dinosaurier! Sammle alle Sticker von der Dino-Insel!","f-mission-safari":"Neue Mission: die Safari! Sammle alle Tiere von der Safari!","stk-weltraum-astronaut":"der Astronaut","stk-weltraum-planet":"der Planet","stk-weltraum-mond":"der Mond","stk-weltraum-komet":"der Komet","stk-weltraum-rakete":"die Rakete","stk-weltraum-sonne":"die Sonne","stk-weltraum-erde":"die Erde","stk-weltraum-sternschnuppe":"die Sternschnuppe","stk-weltraum-ufo":"das Ufo","stk-weltraum-teleskop":"das Teleskop","stk-weltraum-alien":"das Alien","stk-weltraum-mondauto":"das Mondauto","stk-dino-vulkan":"der Vulkan","stk-dino-knochen":"der Knochen","stk-dino-dinosaurier":"der Dinosaurier","stk-dino-flugsaurier":"der Flugsaurier","stk-dino-hoehle":"die Höhle","stk-dino-palme":"die Palme","stk-dino-fussspur":"die Fußspur","stk-dino-libelle":"die Libelle","stk-dino-ei":"das Ei","stk-dino-fossil":"das Fossil","stk-dino-nest":"das Nest","stk-dino-mammut":"das Mammut","stk-safari-loewe":"der Löwe","stk-safari-affe":"der Affe","stk-safari-elefant":"der Elefant","stk-safari-papagei":"der Papagei","stk-safari-giraffe":"die Giraffe","stk-safari-schlange":"die Schlange","stk-safari-gazelle":"die Gazelle","stk-safari-kokosnuss":"die Kokosnuss","stk-safari-zebra":"das Zebra","stk-safari-nashorn":"das Nashorn","stk-safari-nilpferd":"das Nilpferd","stk-safari-krokodil":"das Krokodil","wr-gross-b":"Das ist das große B. B wie Birne!","wr-klein-b":"Und das ist das kleine b.","wr-gross-p":"Das ist das große P. P wie Pinsel!","wr-klein-p":"Und das ist das kleine p.","wr-gross-d":"Das ist das große D. D wie Dackel!","wr-klein-d":"Und das ist das kleine d.","st-selbst":"Jetzt liest du selbst! Tipp auf ein Wort, dann sage ich es. Tipp auf mich, dann lese ich die ganze Seite.","mb-dran":"Jetzt du! Lies die Seite vor. Tipp auf das Mikrofon.","mb-toll":"Toll vorgelesen!","mem-ja":"Richtig, das passt!","sl-lippen":"Das war ein S wie eine Schlange. Mach die Lippen rund wie ein Kuss, dann wird es ein Schhh!","sl-fertig":"Tschu tschu! Die Schhh-Lok ist angekommen. Super gemacht!","sm-schlange":"Erst üben wir! Mach wie die Schlange: Sss!","sm-lok":"Und jetzt wie die Lok: Schhh!","sm-nochmal":"Noch mal, ganz lange und laut!","sm-kenne":"Super! Jetzt kenne ich dein Schhh und dein Sss.","sm-du":"Jetzt du!","sm-gut":"Ja! Das war ein schönes Schhh!","wr-gross-t":"Das ist das große T. T wie Tanne!","wr-klein-t":"Und das ist das kleine t.","lh-wo-t":"Wo hörst du das T?","lh-wo-sch":"Wo hörst du das Schhh?","adv-1":"Türchen eins!","adv-2":"Türchen zwei!","adv-3":"Türchen drei!","adv-4":"Türchen vier!","adv-5":"Türchen fünf!","adv-6":"Türchen sechs!","adv-7":"Türchen sieben!","adv-8":"Türchen acht!","adv-9":"Türchen neun!","adv-10":"Türchen zehn!","adv-11":"Türchen elf!","adv-12":"Türchen zwölf!","adv-13":"Türchen dreizehn!","adv-14":"Türchen vierzehn!","adv-15":"Türchen fünfzehn!","adv-16":"Türchen sechzehn!","adv-17":"Türchen siebzehn!","adv-18":"Türchen achtzehn!","adv-19":"Türchen neunzehn!","adv-20":"Türchen zwanzig!","adv-21":"Türchen einundzwanzig!","adv-22":"Türchen zweiundzwanzig!","adv-23":"Türchen dreiundzwanzig!","adv-24":"Türchen vierundzwanzig!","o-kugel-rot":"Eine rote Kugel!","o-kugel-blau":"Eine blaue Kugel!","o-kugel-gold":"Eine goldene Kugel!","o-kugel-lila":"Eine lila Kugel!","o-stern":"Ein Stern!","o-glocke":"Eine Glocke!","o-zuckerstange":"Eine Zuckerstange!","o-lebkuchenmann":"Ein Lebkuchenmann!","o-engel":"Ein Engel!","o-schneeflocke":"Eine Schneeflocke!","o-tannenzapfen":"Ein Tannenzapfen!","o-herz":"Ein Herz!","stk-weihnachten-tannenbaum":"der Tannenbaum","stk-weihnachten-stern":"der Stern","stk-weihnachten-schlitten":"der Schlitten","stk-weihnachten-nussknacker":"der Nussknacker","stk-weihnachten-kerze":"die Kerze","stk-weihnachten-glocke":"die Glocke","stk-weihnachten-zuckerstange":"die Zuckerstange","stk-weihnachten-schneeflocke":"die Schneeflocke","stk-weihnachten-geschenk":"das Geschenk","stk-weihnachten-rentier":"das Rentier","stk-weihnachten-plaetzchen":"das Plätzchen","stk-weihnachten-lebkuchenhaus":"das Lebkuchenhaus","stk-laden-schneekugel":"die Schneekugel","stk-laden-eisbahn":"die Eisbahn","stk-laden-weihnachtsmarkt":"der Weihnachtsmarkt","stk-laden-rentierschlitten":"der Rentierschlitten","lw-xm":"Ho ho ho! Ich bin der Weihnachts-Löwe! Frohe Weihnachten!","lw-baum":"Schau gleich an deinem Weihnachtsbaum nach!","ld-lichterkette":"Die Lichterkette kostet hundertfünfzig Sterne. Möchtest du sie kaufen?","ld-schneekonfetti":"Das Schneeflocken-Konfetti kostet zweihundertvierzig Sterne. Möchtest du es kaufen?","ld-eisbahn":"Die Eisbahn kostet zweihundertsiebzig Sterne. Möchtest du sie kaufen?","ld-rentierschlitten":"Der Rentierschlitten kostet vierhundertzwanzig Sterne. Möchtest du ihn kaufen?","la-xm":"Hallo! Ich bin ein kleiner Weihnachtsengel! Frohe Weihnachten!","ld-schmuckkiste":"Die Schmuckkiste kostet sechzig Sterne. Da sind drei Sachen für deinen Baum drin!","ld-baumspitze":"Die Baumspitze kostet hundertachtzig Sterne. Möchtest du sie kaufen?","ld-schneekugel":"Die Schneekugel kostet hundertachtzig Sterne. Möchtest du sie kaufen?","ld-winterwunder":"Das Winterwunder kostet dreihundert Sterne. Dann ist bei dir immer Weihnachten!","ld-weihnachtsmarkt":"Der Weihnachtsmarkt kostet dreihundertneunzig Sterne. Möchtest du ihn kaufen?"};
 const PRAISE = ["p-super","p-richtig","p-toll","p-prima","p-genau","p-klasse"];
 const CLIPS = new Set([...Object.keys(CLIP_TEXT), ...Object.keys(DEFAULT_ART).flatMap(id => ["w-" + id, ...ARTS.map(a => "q-" + id + "-" + a)])]);
 const C = (key) => ({ key, text: CLIP_TEXT[key] });
 // Newer stories keep all their clips in one file: clip key -> [file, start, length] (seconds).
 const SPRITE = {};
 // Groups of short clips packed into one file each, so the page stays under its file limit: file -> { clip key: [start, length] }.
-const PACKS = /*PACKS*/{"pk-stk":{"stk-hof-ente":[0.3,1.01],"stk-hof-esel":[1.61,1.07],"stk-hof-hahn":[2.98,0.94],"stk-hof-huhn":[4.22,0.98],"stk-hof-kueken":[5.5,1.009],"stk-hof-kuh":[6.809,0.86],"stk-hof-pferd":[7.969,1.1],"stk-hof-schaf":[9.369,1.03],"stk-hof-scheune":[10.699,0.97],"stk-hof-schwein":[11.969,1.19],"stk-hof-traktor":[13.459,1.17],"stk-hof-ziege":[14.929,1.07],"stk-meer-delfin":[16.299,1.05],"stk-meer-fisch":[17.649,0.99],"stk-meer-krabbe":[18.939,0.87],"stk-meer-moewe":[20.109,0.99],"stk-meer-qualle":[21.399,1.03],"stk-meer-robbe":[22.729,0.93],"stk-meer-schiff":[23.959,1.05],"stk-meer-schildkroete":[25.309,1.32],"stk-meer-seepferdchen":[26.929,1.42],"stk-meer-seestern":[28.649,1.2],"stk-meer-wal":[30.149,1.0],"stk-meer-walross":[31.449,1.221],"stk-wald-drache":[32.97,0.95],"stk-wald-einhorn":[34.22,1.14],"stk-wald-eule":[35.66,0.91],"stk-wald-fee":[36.87,0.8],"stk-wald-fuchs":[37.97,1.03],"stk-wald-gluehwuermchen":[39.3,1.35],"stk-wald-kutsche":[40.95,0.95],"stk-wald-pilz":[42.2,1.02],"stk-wald-prinzessin":[43.52,1.18],"stk-wald-schloss":[45.0,1.11],"stk-wald-zauberbuch":[46.41,1.4],"stk-wald-zauberstab":[48.11,1.314]},"pw-igel":{"w-igel":[0.3,1.11],"n-igel":[1.71,0.77],"q-igel-der":[2.78,1.11],"q-igel-die":[4.19,1.13],"q-igel-das":[5.62,1.03],"x-max-igel-der":[6.95,1.0],"x-max-igel-die":[8.25,1.04],"st-den-igel":[9.59,1.05]},"pw-taxi":{"w-taxi":[0.3,1.08],"n-taxi":[1.68,0.86],"q-taxi-der":[2.84,1.15],"q-taxi-die":[4.29,1.04],"q-taxi-das":[5.63,1.11],"x-max-taxi-das":[7.04,1.05],"x-max-taxi-der":[8.39,1.25]},"pw-insel":{"w-insel":[0.3,0.97],"n-insel":[1.57,0.83],"q-insel-der":[2.7,1.01],"q-insel-die":[4.01,1.05],"q-insel-das":[5.36,1.04],"x-max-insel-die":[6.7,1.19],"x-max-insel-das":[8.19,1.1]},"pw-indianer":{"w-indianer":[0.3,1.24],"n-indianer":[1.84,1.01],"q-indianer-der":[3.15,1.18],"q-indianer-die":[4.63,1.08],"q-indianer-das":[6.01,1.17],"x-max-indianer-der":[7.48,1.36],"x-max-indianer-die":[9.14,1.51],"st-den-indianer":[10.95,1.17]},"pw-kiste":{"w-kiste":[0.3,1.03],"n-kiste":[1.63,0.89],"q-kiste-der":[2.82,1.03],"q-kiste-die":[4.15,1.0],"q-kiste-das":[5.45,1.12],"x-max-kiste-die":[6.87,1.09],"x-max-kiste-der":[8.26,1.1]},"pw-birne":{"w-birne":[0.3,1.03],"n-birne":[1.63,0.84],"q-birne-der":[2.77,0.89],"q-birne-die":[3.96,1.03],"q-birne-das":[5.29,1.03],"x-max-birne-die":[6.62,1.53],"x-max-birne-das":[8.45,1.07]},"pw-brille":{"w-brille":[0.3,0.97],"n-brille":[1.57,0.73],"q-brille-der":[2.6,0.91],"q-brille-die":[3.81,0.88],"q-brille-das":[4.99,1.11],"x-max-brille-die":[6.4,1.0],"x-max-brille-der":[7.7,1.03]},"pw-radio":{"w-radio":[0.3,1.12],"n-radio":[1.72,0.92],"q-radio-der":[2.94,1.12],"q-radio-die":[4.36,1.17],"q-radio-das":[5.83,1.12],"x-max-radio-das":[7.25,1.17],"x-max-radio-die":[8.72,1.02]},"pw-teppich":{"w-teppich":[0.3,1.12],"n-teppich":[1.72,0.896],"q-teppich-der":[2.916,1.14],"q-teppich-die":[4.356,0.952],"q-teppich-das":[5.608,1.1],"x-max-teppich-der":[7.008,1.12],"x-max-teppich-das":[8.428,1.33],"st-den-teppich":[10.058,1.13]},"pw-pinsel":{"w-pinsel":[0.3,0.98],"n-pinsel":[1.58,0.87],"q-pinsel-der":[2.75,1.06],"q-pinsel-die":[4.11,1.06],"q-pinsel-das":[5.47,1.1],"x-max-pinsel-der":[6.87,1.09],"x-max-pinsel-die":[8.26,1.09],"st-den-pinsel":[9.65,1.22]},"pw-lineal":{"w-lineal":[0.3,1.241],"n-lineal":[1.841,1.04],"q-lineal-der":[3.181,1.17],"q-lineal-die":[4.651,1.23],"q-lineal-das":[6.181,1.19],"x-max-lineal-das":[7.671,1.56],"x-max-lineal-der":[9.531,1.12]},"pw-polizist":{"w-polizist":[0.3,1.221],"n-polizist":[1.821,1.05],"q-polizist-der":[3.171,1.2],"q-polizist-die":[4.671,1.29],"q-polizist-das":[6.261,1.36],"x-max-polizist-der":[7.921,1.28],"x-max-polizist-das":[9.501,1.09],"st-den-polizist":[10.891,1.31]},"pw-iglu":{"w-iglu":[0.3,1.06],"n-iglu":[1.66,0.84],"q-iglu-der":[2.8,1.1],"q-iglu-die":[4.2,1.03],"q-iglu-das":[5.53,0.98],"x-max-iglu-das":[6.81,1.174],"x-max-iglu-die":[8.284,1.36]},"pw-laden":{"w-laden":[0.3,0.93],"n-laden":[1.53,0.74],"q-laden-der":[2.57,0.86],"q-laden-die":[3.73,0.86],"q-laden-das":[4.89,0.84],"st-den-laden":[6.03,0.94]},"pw-limonade":{"w-limonade":[0.3,1.12],"n-limonade":[1.72,0.99],"q-limonade-der":[3.01,1.17],"q-limonade-die":[4.48,1.01],"q-limonade-das":[5.79,1.03]},"pw-lupe":{"w-lupe":[0.3,0.93],"n-lupe":[1.53,0.83],"q-lupe-der":[2.66,0.77],"q-lupe-die":[3.73,1.03],"q-lupe-das":[5.06,0.9]},"pw-lehrerin":{"w-lehrerin":[0.3,0.94],"n-lehrerin":[1.54,1.13],"q-lehrerin-der":[2.97,1.04],"q-lehrerin-die":[4.31,0.99],"q-lehrerin-das":[5.6,0.97]},"pw-loewe":{"w-loewe":[0.3,0.84],"n-loewe":[1.44,0.66],"q-loewe-der":[2.4,0.86],"q-loewe-die":[3.56,0.85],"q-loewe-das":[4.71,0.72]},"pw-lama":{"w-lama":[0.3,0.94],"n-lama":[1.54,0.71],"q-lama-der":[2.55,0.89],"q-lama-die":[3.74,0.93],"q-lama-das":[4.97,0.97]},"pw-leiter":{"w-leiter":[0.3,0.9],"n-leiter":[1.5,0.69],"q-leiter-der":[2.49,0.89],"q-leiter-die":[3.68,0.83],"q-leiter-das":[4.81,0.82]},"pw-lampe":{"w-lampe":[0.3,0.92],"n-lampe":[1.52,0.66],"q-lampe-der":[2.48,0.93],"q-lampe-die":[3.71,0.88],"q-lampe-das":[4.89,0.9]},"pw-loeffel":{"w-loeffel":[0.3,0.91],"n-loeffel":[1.51,0.66],"q-loeffel-der":[2.47,0.85],"q-loeffel-die":[3.62,0.91],"q-loeffel-das":[4.83,0.91],"st-den-loeffel":[6.04,0.96]},"pw-seil":{"w-seil":[0.3,1.01],"n-seil":[1.61,0.62],"q-seil-der":[2.53,0.8],"q-seil-die":[3.63,0.75],"q-seil-das":[4.68,0.909]},"pw-salami":{"w-salami":[0.3,1.07],"n-salami":[1.67,0.97],"q-salami-der":[2.94,0.95],"q-salami-die":[4.19,0.92],"q-salami-das":[5.41,1.0]},"pw-bleistift":{"w-bleistift":[0.3,1.09],"n-bleistift":[1.69,1.05],"q-bleistift-der":[3.04,1.06],"q-bleistift-die":[4.4,1.09],"q-bleistift-das":[5.79,1.06],"st-den-bleistift":[7.15,1.3]},"pw-schaukel":{"w-schaukel":[0.3,0.95],"n-schaukel":[1.55,0.89],"q-schaukel-der":[2.74,0.94],"q-schaukel-die":[3.98,0.93],"q-schaukel-das":[5.21,0.98]},"pw-ball":{"n-ball":[0.3,0.64],"st-den-ball":[1.24,1.06]},"pw-blume":{"n-blume":[0.3,0.69]},"pk-sk7":{"sk7-1b":[0.3,0.63],"sk7-2a":[1.23,0.94],"sk7-4a":[2.47,1.78],"sk7-5a":[4.55,0.61],"sk7-7a":[5.46,0.96],"sk7-8a":[6.72,1.53],"sk7-9b":[8.55,0.71]},"pk-sk8":{"sk8-2a":[0.3,1.51],"sk8-3a":[2.11,0.79],"sk8-4a":[3.2,1.106],"sk8-6a":[4.606,0.91],"sk8-7a":[5.816,0.74],"sk8-9a":[6.856,0.39],"sk8-9b":[7.546,0.71]},"pk-xmax-l":{"x-max-laden-der":[0.3,0.63],"x-max-laden-das":[1.23,0.7],"x-max-limonade-die":[2.23,1.81],"x-max-limonade-der":[4.34,1.19],"x-max-lupe-die":[5.83,0.66],"x-max-lupe-das":[6.79,0.91],"x-max-lehrerin-die":[8.0,0.92],"x-max-lehrerin-der":[9.22,0.81],"x-max-loewe-der":[10.33,0.98],"x-max-loewe-die":[11.61,0.72],"x-max-lama-das":[12.63,1.03],"x-max-lama-die":[13.96,0.85],"x-max-leiter-die":[15.11,0.98],"x-max-leiter-der":[16.39,0.78],"x-max-lampe-die":[17.47,0.68],"x-max-lampe-das":[18.45,0.77],"x-max-loeffel-der":[19.52,0.67],"x-max-loeffel-die":[20.49,0.86],"x-max-ball-der":[21.65,0.63],"x-max-ball-das":[22.58,0.78],"x-max-seil-das":[23.66,0.74],"x-max-seil-der":[24.7,0.76],"x-max-blume-die":[25.76,0.95],"x-max-blume-der":[27.01,0.85],"x-max-salami-die":[28.16,0.81],"x-max-salami-das":[29.27,0.75],"x-max-bleistift-der":[30.32,0.94],"x-max-bleistift-die":[31.56,0.89],"x-max-schaukel-die":[32.75,0.92],"x-max-schaukel-der":[33.97,0.88]},"pk-stk-first":{"stk-balloon":[0.3,0.85],"stk-bracelet":[1.45,1.17],"stk-camera":[2.92,0.93],"stk-costume":[4.15,0.9],"stk-craft":[5.35,0.92],"stk-cupcake":[6.57,0.94],"stk-doll":[7.81,0.82],"stk-dollhouse":[8.93,1.21],"stk-dumptruck":[10.44,1.05],"stk-firetruck":[11.79,1.36],"stk-flamingo":[13.45,1.12],"stk-goggles":[14.87,1.07],"stk-lolly":[16.24,0.88],"stk-palette":[17.42,1.24],"stk-plane":[18.96,1.17],"stk-rainbow":[20.43,1.21],"stk-suitcase":[21.94,0.89],"stk-tiara":[23.13,0.92],"stk-train":[24.35,0.87],"stk-wings":[25.52,1.2]},"pk-sk9":{"sk9-1b":[0.3,1.16],"sk9-2a":[1.76,1.41],"sk9-4a":[3.47,1.56],"sk9-5a":[5.33,1.27],"sk9-7a":[6.9,0.76],"sk9-9a":[7.96,2.108],"sk9-10b":[10.368,1.14]},"pk-life":{"k-mia-tschuess":[0.3,1.85],"k-mia-ei":[2.45,2.46],"k-mia-hallomila":[5.21,1.93]},"pk-sk10":{"sk10-1b":[0.3,1.162],"sk10-2a":[1.762,1.31],"sk10-4a":[3.372,1.6],"sk10-5a":[5.272,0.92],"sk10-7a":[6.492,1.12],"sk10-8a":[7.912,1.28],"sk10-9b":[9.492,0.84],"sk10-10b":[10.632,1.664]},"pk-laden":{"lw-hallo":[0.3,3.08],"lw-tap1":[3.68,3.52],"lw-tap2":[7.5,2.82],"lw-tap3":[10.62,3.3],"lw-danke":[14.22,2.64],"lw-insel":[17.16,4.13],"lw-tschuess":[21.59,1.93],"la-hallo":[23.82,2.85],"la-tap1":[26.97,4.12],"la-tap2":[31.39,4.04],"la-tap3":[35.73,3.9],"la-mehr":[39.93,5.19],"la-juhu":[45.42,2.66],"la-hast":[48.38,2.49],"la-farbe":[51.17,3.88],"la-konfetti":[55.35,2.82],"ld-brunnen":[58.47,4.95],"ld-schneemann":[63.72,5.34],"ld-schatzkiste":[69.36,5.53],"ld-baumhaus":[75.19,5.68],"ld-rakete":[81.17,5.47],"ld-karussell":[86.94,4.75],"ld-leuchtturm":[91.99,5.5],"ld-riesenrad":[97.79,4.48],"ld-sterne":[102.57,7.21],"ld-herzen":[110.08,7.65],"ld-nacht":[118.03,4.94],"ld-meer":[123.27,5.47],"ld-sonne":[129.04,5.23],"ld-zucker":[134.57,7.46],"stk-laden-brunnen":[142.33,1.01],"stk-laden-schneemann":[143.64,1.27],"stk-laden-schatzkiste":[145.21,1.36],"stk-laden-baumhaus":[146.87,1.35],"stk-laden-rakete":[148.52,1.045],"stk-laden-karussell":[149.865,1.24],"stk-laden-leuchtturm":[151.405,1.01],"stk-laden-riesenrad":[152.715,1.26]},"pk-pos":{"lp-frage":[0.3,2.47],"lp-tipp":[3.07,2.14],"lp-anfang":[5.51,0.97],"lp-mitte":[6.78,1.08],"lp-ende":[8.16,1.04]},"pk-laut":{"lh-welcher":[0.3,1.76],"lh-wo-m":[2.36,1.417],"lh-wo-i":[4.077,1.51],"lh-wo-l":[5.887,1.31],"lh-tipp":[7.497,4.24],"lh-nochmal":[12.037,1.483]},"pk-sk11":{"sk11-3a":[0.3,1.554],"sk11-4a":[2.154,1.574],"sk11-5a":[4.028,1.54],"sk11-7a":[5.868,1.28],"sk11-8a":[7.448,0.774],"sk11-9a":[8.522,0.624]},"pk-hw":{"stk-halloween-kuerbis":[0.3,1.13],"stk-halloween-geist":[1.73,1.13],"stk-halloween-besen":[3.16,1.0],"stk-halloween-kessel":[4.46,1.03],"stk-halloween-fledermaus":[5.79,1.231],"stk-halloween-hexe":[7.321,1.02],"stk-halloween-spinne":[8.641,0.97],"stk-halloween-laterne":[9.911,1.09],"stk-halloween-bonbon":[11.301,1.07],"stk-halloween-spinnennetz":[12.671,1.43],"stk-halloween-monster":[14.401,1.15],"stk-halloween-skelett":[15.851,1.01],"f-mission-halloween":[17.161,4.71],"stk-laden-spukhaus":[22.171,1.29],"stk-laden-kuerbiskutsche":[23.761,1.34],"lw-hw":[25.401,4.37],"la-hw":[30.071,3.81],"ld-spukhaus":[34.181,4.55],"ld-kuerbiskutsche":[39.031,5.55],"ld-hwkonfetti":[44.881,9.37],"ld-kuerbisnacht":[54.551,7.1]},"pk-billig":{"ld-kuchen":[0.3,4.276],"ld-regenschirm":[4.876,4.603],"ld-teddy":[9.779,4.801],"ld-drachen":[14.879,4.571],"ld-schaukel":[19.75,4.818],"ld-zelt":[24.868,4.266],"ld-regenbogen":[29.434,8.581],"ld-rutsche":[38.315,4.488],"ld-rosa":[43.103,6.82],"ld-trampolin":[50.224,4.125],"stk-laden-kuchen":[54.649,0.708],"stk-laden-regenschirm":[55.657,1.041],"stk-laden-teddy":[56.998,0.939],"stk-laden-drachen":[58.236,0.738],"stk-laden-zelt":[59.274,0.776],"stk-laden-rutsche":[60.35,0.797],"stk-laden-trampolin":[61.448,0.991]},"pw-affe":{"w-affe":[0.3,0.94],"n-affe":[1.54,0.62],"q-affe-der":[2.46,0.94],"q-affe-die":[3.7,0.88],"q-affe-das":[4.88,1.04]},"pw-ast":{"w-ast":[0.3,1.03],"n-ast":[1.63,0.58],"q-ast-der":[2.51,0.99],"q-ast-die":[3.8,0.86],"q-ast-das":[4.96,0.97],"st-den-ast":[6.23,0.89]},"pw-arm":{"w-arm":[0.3,0.8],"n-arm":[1.4,0.5],"q-arm-der":[2.2,0.79],"q-arm-die":[3.29,0.73],"q-arm-das":[4.32,0.94],"st-den-arm":[5.56,0.78]},"pw-dackel":{"w-dackel":[0.3,0.75],"n-dackel":[1.35,0.56],"q-dackel-der":[2.21,0.7],"q-dackel-die":[3.21,0.71],"q-dackel-das":[4.22,0.92],"st-den-dackel":[5.44,0.86]},"pw-hand":{"w-hand":[0.3,0.65],"n-hand":[1.25,0.61],"q-hand-der":[2.16,0.77],"q-hand-die":[3.23,0.69],"q-hand-das":[4.22,0.78]},"pw-lamm":{"w-lamm":[0.3,0.78],"n-lamm":[1.38,0.49],"q-lamm-der":[2.17,0.71],"q-lamm-die":[3.18,0.75],"q-lamm-das":[4.23,0.8]},"pw-arzt":{"w-arzt":[0.3,0.98],"n-arzt":[1.58,0.68],"q-arzt-der":[2.56,1.06],"q-arzt-die":[3.92,0.99],"q-arzt-das":[5.21,1.12],"st-den-arzt":[6.63,1.1]},"pw-gras":{"w-gras":[0.3,1.38],"n-gras":[1.98,1.14],"q-gras-der":[3.42,1.36],"q-gras-die":[5.08,1.24],"q-gras-das":[6.62,1.34]},"pw-apfel":{"n-apfel":[0.3,0.79],"st-den-apfel":[1.39,1.02]},"pw-banane":{"n-banane":[0.3,0.93]},"pk-a":{"lh-wo-a":[0.3,1.57],"wr-gross-a":[2.17,3.22],"wr-klein-a":[5.69,2.98]},"pk-xmax-a":{"x-max-apfel-der":[0.3,1.051],"x-max-apfel-die":[1.651,0.824],"x-max-affe-der":[2.775,0.836],"x-max-affe-das":[3.912,0.723],"x-max-ast-der":[4.935,0.483],"x-max-ast-die":[5.718,0.441],"x-max-arm-der":[6.459,0.536],"x-max-arm-das":[7.295,0.557],"x-max-dackel-der":[8.153,0.745],"x-max-dackel-die":[9.198,0.723],"x-max-hand-die":[10.221,0.507],"x-max-hand-der":[11.028,0.7],"x-max-lamm-das":[12.028,0.548],"x-max-lamm-die":[12.876,0.676],"x-max-gras-das":[13.852,1.0],"x-max-gras-der":[15.152,0.55],"x-max-banane-die":[16.002,0.714],"x-max-banane-das":[17.016,0.755]},"pk-sk12":{"sk12-1a":[0.3,0.584],"sk12-3a":[1.184,0.973],"sk12-4a":[2.457,1.258],"sk12-7a":[4.015,0.601],"sk12-8a":[4.916,0.645],"sk12-9a":[5.861,0.62]},"pk-xm":{"f-mission-weihnachten":[0.3,4.95],"o-gewonnen":[5.55,4.36],"xb-hallo":[10.21,5.62],"xb-schoen":[16.13,2.29],"xb-leer":[18.72,5.9],"xb-tipp":[24.92,2.75],"adv-hallo":[27.97,4.31],"adv-heute":[32.58,2.57],"adv-morgen":[35.45,4.11],"adv-bald":[39.86,5.81],"adv-warte":[45.97,4.7],"adv-baum":[50.97,2.35],"adv-sticker":[53.62,1.91],"adv-nikolaus":[55.83,3.9],"adv-lichter":[60.03,4.37],"adv-spitze":[64.7,6.03],"adv-sterne-20":[71.03,2.3],"adv-sterne-30":[73.63,2.17],"adv-sterne-40":[76.1,2.17],"adv-sterne-50":[78.57,2.3],"sl-intro":[81.17,5.7],"sl-frage":[87.17,2.52],"sl-sch":[89.99,1.12],"sl-s":[91.41,1.1],"sl-nein":[92.81,1.34],"sl-sag":[94.45,4.23],"sl-puste":[98.98,7.721],"sl-lippen":[107.001,7.04],"sl-fertig":[114.341,5.46],"wr-gross-t":[120.101,3.72],"wr-klein-t":[124.121,1.92],"lh-wo-t":[126.341,2.15],"lh-wo-sch":[128.791,2.21],"adv-1":[131.301,1.55],"adv-2":[133.151,1.45],"adv-3":[134.901,1.41],"adv-4":[136.611,1.39],"adv-5":[138.301,1.38],"adv-6":[139.981,1.46],"adv-7":[141.741,1.55],"adv-8":[143.591,1.64],"adv-9":[145.531,1.47],"adv-10":[147.301,1.61],"adv-11":[149.211,1.61],"adv-12":[151.121,1.81],"adv-13":[153.231,1.3],"adv-14":[154.831,1.18],"adv-15":[156.311,1.31],"adv-16":[157.921,1.26],"adv-17":[159.481,1.33],"adv-18":[161.111,1.24],"adv-19":[162.651,1.28],"adv-20":[164.231,1.44],"adv-21":[165.971,1.78],"adv-22":[168.051,1.89],"adv-23":[170.241,1.83],"adv-24":[172.371,1.81],"o-kugel-rot":[174.481,1.4],"o-kugel-blau":[176.181,1.39],"o-kugel-gold":[177.871,1.6],"o-kugel-lila":[179.771,1.68],"o-stern":[181.751,0.99],"o-glocke":[183.041,0.97],"o-zuckerstange":[184.311,1.48],"o-lebkuchenmann":[186.091,1.33],"o-engel":[187.721,0.85],"o-schneeflocke":[188.871,1.18],"o-tannenzapfen":[190.351,1.4],"o-herz":[192.051,1.02],"stk-weihnachten-tannenbaum":[193.371,1.13],"stk-weihnachten-stern":[194.801,0.98],"stk-weihnachten-schlitten":[196.081,1.01],"stk-weihnachten-nussknacker":[197.391,1.17],"stk-weihnachten-kerze":[198.861,1.07],"stk-weihnachten-glocke":[200.231,0.95],"stk-weihnachten-zuckerstange":[201.481,1.1],"stk-weihnachten-schneeflocke":[202.881,1.08],"stk-weihnachten-geschenk":[204.261,0.89],"stk-weihnachten-rentier":[205.451,1.0],"stk-weihnachten-plaetzchen":[206.751,0.96],"stk-weihnachten-lebkuchenhaus":[208.011,1.39],"stk-laden-schneekugel":[209.701,1.06],"stk-laden-eisbahn":[211.061,0.9],"stk-laden-weihnachtsmarkt":[212.261,1.23],"stk-laden-rentierschlitten":[213.791,1.32],"lw-xm":[215.411,5.49],"lw-baum":[221.201,2.72],"ld-lichterkette":[224.221,5.06],"ld-schneekonfetti":[229.581,5.81],"ld-eisbahn":[235.691,4.94],"ld-rentierschlitten":[240.931,5.01],"la-xm":[246.241,4.66],"ld-schmuckkiste":[251.201,5.81],"ld-baumspitze":[257.311,6.57],"ld-schneekugel":[264.181,6.77],"ld-winterwunder":[271.251,7.7],"ld-weihnachtsmarkt":[279.251,6.85]},"pk-xw":{"w-tanne":[0.3,0.72],"w-tasse":[1.32,0.78],"w-tisch":[2.4,0.75],"w-tuer":[3.45,0.72],"w-hut":[4.47,0.72],"w-schal":[5.49,0.81],"w-schuh":[6.6,0.7],"w-schlitten":[7.6,0.89],"w-schokolade":[8.79,1.08],"w-schneemann":[10.17,0.91],"w-tasche":[11.38,0.69],"w-flasche":[12.37,0.79],"w-geschenk":[13.46,0.97],"w-fisch":[14.73,1.01],"w-frosch":[16.04,1.06],"w-sonne":[17.4,0.79],"w-sofa":[18.49,0.98],"w-socke":[19.77,0.88],"w-suppe":[20.95,0.85],"n-tanne":[22.1,0.65],"n-tasse":[23.05,0.6],"n-tisch":[23.95,0.55],"n-tuer":[24.8,0.54],"n-hut":[25.64,0.59],"n-schal":[26.53,0.61],"n-schuh":[27.44,0.58],"n-schlitten":[28.32,0.65],"n-schokolade":[29.27,0.93],"n-schneemann":[30.5,0.71],"n-tasche":[31.51,0.61],"n-flasche":[32.42,0.65],"n-geschenk":[33.37,0.69],"n-fisch":[34.36,0.55],"n-frosch":[35.21,0.71],"n-sonne":[36.22,0.54],"n-sofa":[37.06,0.63],"n-socke":[37.99,0.6],"n-suppe":[38.89,0.56]},"pk-sk14":{"sk14-2a":[0.3,1.14],"sk14-3a":[1.74,1.05],"sk14-5a":[3.09,0.844],"sk14-7a":[4.234,0.95],"sk14-9a":[5.484,1.21],"sk15-2a":[6.994,0.66],"sk15-3a":[7.954,0.56],"sk15-5a":[8.814,0.8],"sk15-6a":[9.914,0.58],"sk15-8a":[10.794,0.98],"sk15-9a":[12.074,0.49],"sk16-2a":[12.864,1.14],"sk16-3a":[14.304,1.338],"sk16-5a":[15.942,0.66],"sk16-6a":[16.902,1.39],"sk16-8a":[18.592,0.78],"sk16-10a":[19.672,1.0]},"pk-schm":{"sm-schlange":[0.3,3.752],"sm-lok":[4.352,2.593],"sm-nochmal":[7.245,2.003],"sm-kenne":[9.548,3.841],"sm-du":[13.689,0.74],"sm-gut":[14.729,2.836]},"pk-st":{"w-stern":[0.3,0.816],"w-stuhl":[1.416,0.877],"w-stiefel":[2.594,0.903],"w-stift":[3.797,0.798],"w-spinne":[4.895,0.716],"w-spiegel":[5.911,0.864],"w-spaten":[7.075,0.868],"w-spatz":[8.243,0.784],"n-stern":[9.327,0.657],"n-stuhl":[10.284,0.672],"n-stiefel":[11.256,0.763],"n-stift":[12.319,0.723],"n-spinne":[13.342,0.75],"n-spiegel":[14.392,0.835],"n-spaten":[15.527,0.827],"n-spatz":[16.654,0.75],"sl-stsp":[17.704,3.529]},"pk-det":{"ld-intro":[0.3,8.415],"ld-m":[9.015,1.152],"ld-i":[10.467,1.785],"ld-l":[12.551,1.278],"ld-a":[14.13,1.221],"ld-t":[15.651,1.108],"ld-sch":[17.059,1.739],"ld-jaes":[19.097,0.96],"ld-keins-gut":[20.357,1.525],"ld-doch":[22.182,2.092],"ld-keins":[24.574,2.26]},"pk-zoo":{"w-licht":[0.3,0.851],"w-becher":[1.451,0.847],"w-broetchen":[2.598,0.95],"w-kirche":[3.848,0.925],"w-maedchen":[5.072,1.06],"w-buch":[6.432,0.901],"w-dach":[7.633,0.638],"w-bauch":[8.572,0.712],"w-kuchen":[9.583,0.92],"w-koch":[10.803,0.8],"w-drache":[11.903,0.94],"w-fuchs":[13.144,0.784],"w-dachs":[14.228,0.936],"w-ochse":[15.464,0.877],"n-licht":[16.64,0.708],"n-becher":[17.648,0.627],"n-broetchen":[18.575,0.803],"n-kirche":[19.678,0.661],"n-maedchen":[20.64,0.846],"n-buch":[21.786,0.487],"n-dach":[22.572,0.531],"n-bauch":[23.404,0.498],"n-kuchen":[24.202,0.654],"n-koch":[25.156,0.533],"n-drache":[25.989,0.648],"n-fuchs":[26.937,0.624],"n-dachs":[27.86,0.621],"n-ochse":[28.781,0.593],"cz-intro":[29.675,10.504],"cz-frage":[40.479,1.497],"cz-katze":[42.276,3.472],"cz-drache":[46.047,3.072],"cz-fuchs":[49.419,3.345],"cz-nein":[53.064,0.946],"cz-sag":[54.31,2.566],"cz-ich-tipp":[57.176,5.08],"cz-ach-tipp":[62.556,5.458],"cz-gut":[68.314,1.345],"cz-fertig":[69.96,2.511]},"pk-mw":{"mw-intro":[0.3,3.232],"mw-los":[3.832,2.022]},"pk-ec":{"ec-intro":[0.3,5.49],"ec-schneller":[6.09,1.243],"ec-fertig":[7.632,2.412],"ec-nochmal":[10.344,1.33]},"pk-mk":{"mk-intro":[0.3,5.298],"mk-zu":[5.898,4.349],"mk-neu":[10.547,2.26],"mk-m":[13.108,1.777],"mk-i":[15.185,1.996],"mk-l":[17.481,2.212],"mk-a":[19.993,2.116],"mk-t":[22.409,2.407],"mk-sch":[25.115,2.455],"mk-st":[27.87,2.021],"mk-sp":[30.191,2.845],"mk-ch":[33.337,4.247]},"pk-bk":{"bk-wer":[0.3,2.404],"bk-was":[3.004,2.432],"bk-lies":[5.737,2.666],"bk-fertig":[8.703,3.338],"bk-ende":[12.342,1.943]},"pk-zoo2":{"cz-intro":[0.3,3.26],"cz-frage":[3.86,1.564],"cz-katze":[5.724,1.227],"cz-drache":[7.251,1.465],"cz-fuchs":[9.016,2.036],"cz-ich-tipp":[11.352,4.331],"cz-ach-tipp":[15.984,4.274],"cz-fertig":[20.558,2.049],"mk-ch":[22.907,3.985]},"pk-sss":{"sl-sag-s":[0.3,3.638],"sm-gut-s":[4.238,2.124],"sl-zaehne":[6.663,6.529]},"pk-sb":{"sb-mia-ist-im-auto":[0.3,1.174],"sb-mia-ist-am-auto":[1.774,1.377],"sb-mil-ist-im-auto":[3.452,1.181],"sb-die-katze-ist-im-bett":[4.932,1.224],"sb-die-katze-ist-am-bett":[6.456,1.221],"sb-der-hund-ist-im-bett":[7.977,1.315],"sb-der-ball-ist-im-tor":[9.592,1.467],"sb-der-ball-ist-am-tor":[11.359,1.297],"sb-max-ist-im-tor":[12.956,1.244],"sb-mil-ist-am-turm":[14.5,1.059],"sb-mil-ist-im-turm":[15.859,1.064],"sb-mia-ist-am-turm":[17.223,1.265],"sb-mila-ist-im-apfel":[18.789,1.209],"sb-mila-ist-am-apfel":[20.298,1.293],"sb-die-maus-ist-im-apfel":[21.891,1.485],"sb-der-hund-ist-am-haus":[23.676,1.18],"sb-der-hund-ist-im-haus":[25.156,1.322],"sb-die-katze-ist-am-haus":[26.778,1.379],"sb-der-tiger-ist-am-bett":[28.457,1.567],"sb-der-tiger-ist-im-bett":[30.324,1.593],"sb-der-elefant-ist-am-bett":[32.217,1.406],"sb-die-ente-ist-im-topf":[33.923,1.394],"sb-die-ente-ist-am-topf":[35.617,1.313],"sb-die-maus-ist-im-topf":[37.231,1.293],"sb-max-ist-im-bett":[38.824,1.175],"sb-max-ist-am-bett":[40.299,1.105],"sb-mila-ist-im-bett":[41.704,1.082],"sb-der-elefant-ist-am-auto":[43.087,1.533],"sb-der-elefant-ist-im-auto":[44.92,1.544],"sb-der-tiger-ist-am-auto":[46.763,1.636],"sb-mia-ist-am-tor":[48.699,1.024],"sb-mia-ist-im-tor":[50.023,1.241],"sb-max-ist-am-tor":[51.565,1.089],"sb-die-maus-ist-im-haus":[52.954,1.408],"sb-die-maus-ist-am-haus":[54.662,1.347],"sb-die-ente-ist-im-haus":[56.309,1.463],"sb-intro":[58.072,6.432],"sb-im":[64.804,1.274],"sb-am":[66.378,1.161],"sb-wer":[67.839,2.214],"sb-ort":[70.353,2.533],"sb-ja":[73.186,2.145],"sb-nein":[75.631,2.587]},"pk-sil":{"sil-ba":[0.3,0.403],"sil-bi":[1.003,0.31],"sil-bu":[1.613,0.548],"sil-pa":[2.462,0.352],"sil-pu":[3.113,0.479],"sil-da":[3.893,0.441],"sil-de":[4.634,0.929],"sil-di":[5.863,0.51],"sil-do":[6.672,0.473],"sil-du":[7.446,0.495],"sil-ga":[8.241,0.455],"sil-go":[8.996,0.519],"sil-gu":[9.814,0.45],"sil-ka":[10.565,0.483],"sil-ki":[11.348,0.49],"sil-ku":[12.138,0.429],"sil-ti":[12.866,0.436],"sil-tu":[13.602,0.455],"sil-ma":[14.357,0.61],"sil-mi":[15.267,0.577],"sil-na":[16.144,0.632],"sil-ni":[17.075,0.433],"sil-no":[17.809,0.614],"sil-nu":[18.722,0.421],"sil-la":[19.443,0.738],"sil-li":[20.481,0.528],"sil-lo":[21.309,0.464],"sil-lu":[22.073,0.743],"sil-wa":[23.117,0.574],"sil-wi":[23.99,0.56],"sil-wo":[24.851,0.418],"sil-sa":[25.569,0.367],"sil-si":[26.236,0.447],"sil-so":[26.983,0.583],"sil-su":[27.866,0.506],"sil-ha":[28.672,0.53],"sil-intro":[29.502,4.855],"sil-anl":[34.657,2.696],"sil-hint-b":[37.653,2.473],"sil-hint-p":[40.426,4.78],"sil-hint-d":[45.506,2.507],"sil-nochmal":[48.313,1.451]},"pw-tafel":{"w-tafel":[0.3,0.891],"n-tafel":[1.491,0.592],"q-tafel-der":[2.383,0.786],"q-tafel-die":[3.47,0.798],"q-tafel-das":[4.568,0.976]},"pw-auto":{"w-auto":[0.3,0.857],"n-auto":[1.457,0.623],"q-auto-der":[2.38,0.808],"q-auto-die":[3.488,0.825],"q-auto-das":[4.612,0.936]},"pw-elefant":{"w-elefant":[0.3,1.182],"n-elefant":[1.782,0.978],"q-elefant-der":[3.06,1.049],"q-elefant-die":[4.409,0.995],"q-elefant-das":[5.704,0.941],"st-den-elefant":[6.945,1.149]},"pw-turm":{"w-turm":[0.3,0.785],"n-turm":[1.385,0.534],"q-turm-der":[2.219,0.761],"q-turm-die":[3.281,0.821],"q-turm-das":[4.401,0.872],"st-den-turm":[5.573,0.788]},"pw-hut":{"w-hut":[0.3,0.821],"n-hut":[1.421,0.571],"q-hut-der":[2.292,0.746],"q-hut-die":[3.337,0.759],"q-hut-das":[4.396,0.674],"st-den-hut":[5.371,0.719]},"pw-bett":{"w-bett":[0.3,0.686],"n-bett":[1.286,0.582],"q-bett-der":[2.168,0.699],"q-bett-die":[3.166,0.643],"q-bett-das":[4.109,0.666]},"pw-tuer":{"w-tuer":[0.3,0.692],"n-tuer":[1.292,0.515],"q-tuer-der":[2.107,0.657],"q-tuer-die":[3.064,0.673],"q-tuer-das":[4.037,0.672]},"pw-telefon":{"w-telefon":[0.3,1.06],"n-telefon":[1.66,0.851],"q-telefon-der":[2.811,0.911],"q-telefon-die":[4.022,0.882],"q-telefon-das":[5.204,0.901]},"pw-tor":{"w-tor":[0.3,0.869],"n-tor":[1.469,0.521],"q-tor-der":[2.289,0.744],"q-tor-die":[3.333,0.634],"q-tor-das":[4.268,0.739]},"pw-tinte":{"w-tinte":[0.3,0.866],"n-tinte":[1.466,0.596],"q-tinte-der":[2.362,0.729],"q-tinte-die":[3.391,0.963],"q-tinte-das":[4.654,0.825]},"pw-tiger":{"w-tiger":[0.3,0.873],"n-tiger":[1.473,0.659],"q-tiger-der":[2.432,0.659],"q-tiger-die":[3.391,0.782],"q-tiger-das":[4.473,0.836],"st-den-tiger":[5.609,0.856]},"pw-tisch":{"w-tisch":[0.3,0.691],"n-tisch":[1.291,0.565],"q-tisch-der":[2.155,0.785],"q-tisch-die":[3.241,0.712],"q-tisch-das":[4.253,0.917],"st-den-tisch":[5.47,0.865]},"pw-topf":{"w-topf":[0.3,0.812],"n-topf":[1.412,0.586],"q-topf-der":[2.298,0.689],"q-topf-die":[3.287,0.686],"q-topf-das":[4.273,0.756],"st-den-topf":[5.329,0.81]},"pw-teller":{"w-teller":[0.3,0.754],"n-teller":[1.354,0.558],"q-teller-der":[2.212,0.809],"q-teller-die":[3.321,0.747],"q-teller-das":[4.368,0.925],"st-den-teller":[5.593,0.808]},"pw-tomate":{"w-tomate":[0.3,1.148],"n-tomate":[1.748,0.855],"q-tomate-der":[2.902,0.865],"q-tomate-die":[4.067,0.909],"q-tomate-das":[5.276,0.894]},"pw-tasse":{"w-tasse":[0.3,0.709],"n-tasse":[1.309,0.63],"q-tasse-der":[2.239,0.641],"q-tasse-die":[3.18,0.8],"q-tasse-das":[4.28,1.09]},"pw-tee":{"w-tee":[0.3,0.673],"n-tee":[1.273,0.46],"q-tee-der":[2.033,0.677],"q-tee-die":[3.011,0.634],"q-tee-das":[3.945,0.653],"st-den-tee":[4.898,0.667]},"pw-treppe":{"w-treppe":[0.3,0.821],"n-treppe":[1.421,0.71],"q-treppe-der":[2.431,0.907],"q-treppe-die":[3.638,0.77],"q-treppe-das":[4.708,0.878]},"pw-ente":{"w-ente":[0.3,0.753],"n-ente":[1.353,0.634],"q-ente-der":[2.287,0.752],"q-ente-die":[3.339,0.742],"q-ente-das":[4.381,0.768]},"pw-tulpe":{"w-tulpe":[0.3,0.791],"n-tulpe":[1.391,0.698],"q-tulpe-der":[2.39,0.882],"q-tulpe-die":[3.572,0.786],"q-tulpe-das":[4.658,0.859]},"pk-home":{"door-woerter":[0.3,0.75],"door-lesen":[1.35,1.255],"door-welt":[2.905,0.958],"door-laute":[4.163,0.982],"hm-hallo":[5.445,4.261],"hm-weiter":[10.006,1.828],"hm-schatz":[12.134,2.548],"hm-fertig":[14.982,2.763],"hm-schon":[18.045,3.987],"gl-danke":[22.332,2.122]},"pk-sk17":{"sk17-2a":[0.3,2.221],"sk17-3a":[2.821,2.08],"sk17-5a":[5.201,1.625],"sk17-6a":[7.126,1.624],"sk17-8a":[9.051,0.805],"sk17-9a":[10.155,1.956]},"pk-sk18":{"sk18-1a":[0.3,0.617],"sk18-2a":[1.217,2.718],"sk18-4a":[4.234,2.444],"sk18-6a":[6.979,0.518],"sk18-7a":[7.796,2.78],"sk18-9a":[10.876,0.866]},"pk-st18b":{"story18-1b":[0.3,2.656]},"pk-ldp":{"ld-regenschirm":[0.3,3.698],"ld-teddy":[4.298,3.807],"ld-drachen":[8.405,3.93],"ld-schaukel":[12.635,4.038],"ld-zelt":[16.973,3.944],"ld-regenbogen":[21.217,6.425],"ld-rutsche":[27.942,3.889],"ld-rosa":[32.131,5.314],"ld-trampolin":[37.745,3.934],"ld-brunnen":[41.979,3.906],"ld-schneemann":[46.185,3.889],"ld-schatzkiste":[50.374,4.617],"ld-hwkonfetti":[55.291,6.981],"ld-sterne":[62.572,6.832],"ld-herzen":[69.704,6.121],"ld-baumhaus":[76.125,4.547],"ld-meer":[80.972,4.894],"ld-sonne":[86.167,4.783],"ld-nacht":[91.249,4.989],"ld-kuerbisnacht":[96.538,5.33],"ld-rakete":[102.168,4.161],"ld-karussell":[106.629,4.511],"ld-kuerbiskutsche":[111.44,5.205],"ld-leuchtturm":[116.945,4.849],"ld-spukhaus":[122.094,4.492],"ld-riesenrad":[126.886,4.772],"ld-zucker":[131.958,6.031],"ld-lichterkette":[138.289,4.929],"ld-baumspitze":[143.518,4.197],"ld-schneekugel":[148.014,4.455],"ld-schneekonfetti":[152.769,5.548],"ld-eisbahn":[158.617,4.376],"ld-winterwunder":[163.294,5.255],"ld-weihnachtsmarkt":[168.849,4.959],"ld-rentierschlitten":[174.108,4.521]},"pk-xm2":{"stk-weihnachten-weihnachtsmann":[0.3,1.18],"stk-weihnachten-schneemann":[1.78,0.986],"stk-weihnachten-engel":[3.066,0.798],"stk-weihnachten-eisbaer":[4.164,0.897],"stk-weihnachten-muetze":[5.361,0.79],"stk-weihnachten-kugel":[6.451,1.066],"stk-weihnachten-mandarine":[7.817,0.98],"stk-weihnachten-schaukelpferd":[9.097,1.4],"stk-weihnachten-lebkuchenherz":[10.798,1.361]}}/*END*/;
+const PACKS = /*PACKS*/{"pk-stk":{"stk-hof-ente":[0.3,1.01],"stk-hof-esel":[1.61,1.07],"stk-hof-hahn":[2.98,0.94],"stk-hof-huhn":[4.22,0.98],"stk-hof-kueken":[5.5,1.009],"stk-hof-kuh":[6.809,0.86],"stk-hof-pferd":[7.969,1.1],"stk-hof-schaf":[9.369,1.03],"stk-hof-scheune":[10.699,0.97],"stk-hof-schwein":[11.969,1.19],"stk-hof-traktor":[13.459,1.17],"stk-hof-ziege":[14.929,1.07],"stk-meer-delfin":[16.299,1.05],"stk-meer-fisch":[17.649,0.99],"stk-meer-krabbe":[18.939,0.87],"stk-meer-moewe":[20.109,0.99],"stk-meer-qualle":[21.399,1.03],"stk-meer-robbe":[22.729,0.93],"stk-meer-schiff":[23.959,1.05],"stk-meer-schildkroete":[25.309,1.32],"stk-meer-seepferdchen":[26.929,1.42],"stk-meer-seestern":[28.649,1.2],"stk-meer-wal":[30.149,1.0],"stk-meer-walross":[31.449,1.221],"stk-wald-drache":[32.97,0.95],"stk-wald-einhorn":[34.22,1.14],"stk-wald-eule":[35.66,0.91],"stk-wald-fee":[36.87,0.8],"stk-wald-fuchs":[37.97,1.03],"stk-wald-gluehwuermchen":[39.3,1.35],"stk-wald-kutsche":[40.95,0.95],"stk-wald-pilz":[42.2,1.02],"stk-wald-prinzessin":[43.52,1.18],"stk-wald-schloss":[45.0,1.11],"stk-wald-zauberbuch":[46.41,1.4],"stk-wald-zauberstab":[48.11,1.314]},"pw-igel":{"w-igel":[0.3,1.11],"n-igel":[1.71,0.77],"q-igel-der":[2.78,1.11],"q-igel-die":[4.19,1.13],"q-igel-das":[5.62,1.03],"x-max-igel-der":[6.95,1.0],"x-max-igel-die":[8.25,1.04],"st-den-igel":[9.59,1.05]},"pw-taxi":{"w-taxi":[0.3,1.08],"n-taxi":[1.68,0.86],"q-taxi-der":[2.84,1.15],"q-taxi-die":[4.29,1.04],"q-taxi-das":[5.63,1.11],"x-max-taxi-das":[7.04,1.05],"x-max-taxi-der":[8.39,1.25]},"pw-insel":{"w-insel":[0.3,0.97],"n-insel":[1.57,0.83],"q-insel-der":[2.7,1.01],"q-insel-die":[4.01,1.05],"q-insel-das":[5.36,1.04],"x-max-insel-die":[6.7,1.19],"x-max-insel-das":[8.19,1.1]},"pw-indianer":{"w-indianer":[0.3,1.24],"n-indianer":[1.84,1.01],"q-indianer-der":[3.15,1.18],"q-indianer-die":[4.63,1.08],"q-indianer-das":[6.01,1.17],"x-max-indianer-der":[7.48,1.36],"x-max-indianer-die":[9.14,1.51],"st-den-indianer":[10.95,1.17]},"pw-kiste":{"w-kiste":[0.3,1.03],"n-kiste":[1.63,0.89],"q-kiste-der":[2.82,1.03],"q-kiste-die":[4.15,1.0],"q-kiste-das":[5.45,1.12],"x-max-kiste-die":[6.87,1.09],"x-max-kiste-der":[8.26,1.1]},"pw-birne":{"w-birne":[0.3,1.03],"n-birne":[1.63,0.84],"q-birne-der":[2.77,0.89],"q-birne-die":[3.96,1.03],"q-birne-das":[5.29,1.03],"x-max-birne-die":[6.62,1.53],"x-max-birne-das":[8.45,1.07]},"pw-brille":{"w-brille":[0.3,0.97],"n-brille":[1.57,0.73],"q-brille-der":[2.6,0.91],"q-brille-die":[3.81,0.88],"q-brille-das":[4.99,1.11],"x-max-brille-die":[6.4,1.0],"x-max-brille-der":[7.7,1.03]},"pw-radio":{"w-radio":[0.3,1.12],"n-radio":[1.72,0.92],"q-radio-der":[2.94,1.12],"q-radio-die":[4.36,1.17],"q-radio-das":[5.83,1.12],"x-max-radio-das":[7.25,1.17],"x-max-radio-die":[8.72,1.02]},"pw-teppich":{"w-teppich":[0.3,1.12],"n-teppich":[1.72,0.896],"q-teppich-der":[2.916,1.14],"q-teppich-die":[4.356,0.952],"q-teppich-das":[5.608,1.1],"x-max-teppich-der":[7.008,1.12],"x-max-teppich-das":[8.428,1.33],"st-den-teppich":[10.058,1.13]},"pw-pinsel":{"w-pinsel":[0.3,0.98],"n-pinsel":[1.58,0.87],"q-pinsel-der":[2.75,1.06],"q-pinsel-die":[4.11,1.06],"q-pinsel-das":[5.47,1.1],"x-max-pinsel-der":[6.87,1.09],"x-max-pinsel-die":[8.26,1.09],"st-den-pinsel":[9.65,1.22]},"pw-lineal":{"w-lineal":[0.3,1.241],"n-lineal":[1.841,1.04],"q-lineal-der":[3.181,1.17],"q-lineal-die":[4.651,1.23],"q-lineal-das":[6.181,1.19],"x-max-lineal-das":[7.671,1.56],"x-max-lineal-der":[9.531,1.12]},"pw-polizist":{"w-polizist":[0.3,1.221],"n-polizist":[1.821,1.05],"q-polizist-der":[3.171,1.2],"q-polizist-die":[4.671,1.29],"q-polizist-das":[6.261,1.36],"x-max-polizist-der":[7.921,1.28],"x-max-polizist-das":[9.501,1.09],"st-den-polizist":[10.891,1.31]},"pw-iglu":{"w-iglu":[0.3,1.06],"n-iglu":[1.66,0.84],"q-iglu-der":[2.8,1.1],"q-iglu-die":[4.2,1.03],"q-iglu-das":[5.53,0.98],"x-max-iglu-das":[6.81,1.174],"x-max-iglu-die":[8.284,1.36]},"pw-laden":{"w-laden":[0.3,0.93],"n-laden":[1.53,0.74],"q-laden-der":[2.57,0.86],"q-laden-die":[3.73,0.86],"q-laden-das":[4.89,0.84],"st-den-laden":[6.03,0.94]},"pw-limonade":{"w-limonade":[0.3,1.12],"n-limonade":[1.72,0.99],"q-limonade-der":[3.01,1.17],"q-limonade-die":[4.48,1.01],"q-limonade-das":[5.79,1.03]},"pw-lupe":{"w-lupe":[0.3,0.93],"n-lupe":[1.53,0.83],"q-lupe-der":[2.66,0.77],"q-lupe-die":[3.73,1.03],"q-lupe-das":[5.06,0.9]},"pw-lehrerin":{"w-lehrerin":[0.3,0.94],"n-lehrerin":[1.54,1.13],"q-lehrerin-der":[2.97,1.04],"q-lehrerin-die":[4.31,0.99],"q-lehrerin-das":[5.6,0.97]},"pw-loewe":{"w-loewe":[0.3,0.84],"n-loewe":[1.44,0.66],"q-loewe-der":[2.4,0.86],"q-loewe-die":[3.56,0.85],"q-loewe-das":[4.71,0.72]},"pw-lama":{"w-lama":[0.3,0.94],"n-lama":[1.54,0.71],"q-lama-der":[2.55,0.89],"q-lama-die":[3.74,0.93],"q-lama-das":[4.97,0.97]},"pw-leiter":{"w-leiter":[0.3,0.9],"n-leiter":[1.5,0.69],"q-leiter-der":[2.49,0.89],"q-leiter-die":[3.68,0.83],"q-leiter-das":[4.81,0.82]},"pw-lampe":{"w-lampe":[0.3,0.92],"n-lampe":[1.52,0.66],"q-lampe-der":[2.48,0.93],"q-lampe-die":[3.71,0.88],"q-lampe-das":[4.89,0.9]},"pw-loeffel":{"w-loeffel":[0.3,0.91],"n-loeffel":[1.51,0.66],"q-loeffel-der":[2.47,0.85],"q-loeffel-die":[3.62,0.91],"q-loeffel-das":[4.83,0.91],"st-den-loeffel":[6.04,0.96]},"pw-seil":{"w-seil":[0.3,1.01],"n-seil":[1.61,0.62],"q-seil-der":[2.53,0.8],"q-seil-die":[3.63,0.75],"q-seil-das":[4.68,0.909]},"pw-salami":{"w-salami":[0.3,1.07],"n-salami":[1.67,0.97],"q-salami-der":[2.94,0.95],"q-salami-die":[4.19,0.92],"q-salami-das":[5.41,1.0]},"pw-bleistift":{"w-bleistift":[0.3,1.09],"n-bleistift":[1.69,1.05],"q-bleistift-der":[3.04,1.06],"q-bleistift-die":[4.4,1.09],"q-bleistift-das":[5.79,1.06],"st-den-bleistift":[7.15,1.3]},"pw-schaukel":{"w-schaukel":[0.3,0.95],"n-schaukel":[1.55,0.89],"q-schaukel-der":[2.74,0.94],"q-schaukel-die":[3.98,0.93],"q-schaukel-das":[5.21,0.98]},"pw-ball":{"n-ball":[0.3,0.64],"st-den-ball":[1.24,1.06]},"pw-blume":{"n-blume":[0.3,0.69]},"pk-sk7":{"sk7-1b":[0.3,0.63],"sk7-2a":[1.23,0.94],"sk7-4a":[2.47,1.78],"sk7-5a":[4.55,0.61],"sk7-7a":[5.46,0.96],"sk7-8a":[6.72,1.53],"sk7-9b":[8.55,0.71]},"pk-sk8":{"sk8-2a":[0.3,1.51],"sk8-3a":[2.11,0.79],"sk8-4a":[3.2,1.106],"sk8-6a":[4.606,0.91],"sk8-7a":[5.816,0.74],"sk8-9a":[6.856,0.39],"sk8-9b":[7.546,0.71]},"pk-xmax-l":{"x-max-laden-der":[0.3,0.63],"x-max-laden-das":[1.23,0.7],"x-max-limonade-die":[2.23,1.81],"x-max-limonade-der":[4.34,1.19],"x-max-lupe-die":[5.83,0.66],"x-max-lupe-das":[6.79,0.91],"x-max-lehrerin-die":[8.0,0.92],"x-max-lehrerin-der":[9.22,0.81],"x-max-loewe-der":[10.33,0.98],"x-max-loewe-die":[11.61,0.72],"x-max-lama-das":[12.63,1.03],"x-max-lama-die":[13.96,0.85],"x-max-leiter-die":[15.11,0.98],"x-max-leiter-der":[16.39,0.78],"x-max-lampe-die":[17.47,0.68],"x-max-lampe-das":[18.45,0.77],"x-max-loeffel-der":[19.52,0.67],"x-max-loeffel-die":[20.49,0.86],"x-max-ball-der":[21.65,0.63],"x-max-ball-das":[22.58,0.78],"x-max-seil-das":[23.66,0.74],"x-max-seil-der":[24.7,0.76],"x-max-blume-die":[25.76,0.95],"x-max-blume-der":[27.01,0.85],"x-max-salami-die":[28.16,0.81],"x-max-salami-das":[29.27,0.75],"x-max-bleistift-der":[30.32,0.94],"x-max-bleistift-die":[31.56,0.89],"x-max-schaukel-die":[32.75,0.92],"x-max-schaukel-der":[33.97,0.88]},"pk-stk-first":{"stk-balloon":[0.3,0.85],"stk-bracelet":[1.45,1.17],"stk-camera":[2.92,0.93],"stk-costume":[4.15,0.9],"stk-craft":[5.35,0.92],"stk-cupcake":[6.57,0.94],"stk-doll":[7.81,0.82],"stk-dollhouse":[8.93,1.21],"stk-dumptruck":[10.44,1.05],"stk-firetruck":[11.79,1.36],"stk-flamingo":[13.45,1.12],"stk-goggles":[14.87,1.07],"stk-lolly":[16.24,0.88],"stk-palette":[17.42,1.24],"stk-plane":[18.96,1.17],"stk-rainbow":[20.43,1.21],"stk-suitcase":[21.94,0.89],"stk-tiara":[23.13,0.92],"stk-train":[24.35,0.87],"stk-wings":[25.52,1.2]},"pk-sk9":{"sk9-1b":[0.3,1.16],"sk9-2a":[1.76,1.41],"sk9-4a":[3.47,1.56],"sk9-5a":[5.33,1.27],"sk9-7a":[6.9,0.76],"sk9-9a":[7.96,2.108],"sk9-10b":[10.368,1.14]},"pk-life":{"k-mia-tschuess":[0.3,1.85],"k-mia-ei":[2.45,2.46],"k-mia-hallomila":[5.21,1.93]},"pk-sk10":{"sk10-1b":[0.3,1.162],"sk10-2a":[1.762,1.31],"sk10-4a":[3.372,1.6],"sk10-5a":[5.272,0.92],"sk10-7a":[6.492,1.12],"sk10-8a":[7.912,1.28],"sk10-9b":[9.492,0.84],"sk10-10b":[10.632,1.664]},"pk-laden":{"lw-hallo":[0.3,3.08],"lw-tap1":[3.68,3.52],"lw-tap2":[7.5,2.82],"lw-tap3":[10.62,3.3],"lw-danke":[14.22,2.64],"lw-insel":[17.16,4.13],"lw-tschuess":[21.59,1.93],"la-hallo":[23.82,2.85],"la-tap1":[26.97,4.12],"la-tap2":[31.39,4.04],"la-tap3":[35.73,3.9],"la-mehr":[39.93,5.19],"la-juhu":[45.42,2.66],"la-hast":[48.38,2.49],"la-farbe":[51.17,3.88],"la-konfetti":[55.35,2.82],"ld-brunnen":[58.47,4.95],"ld-schneemann":[63.72,5.34],"ld-schatzkiste":[69.36,5.53],"ld-baumhaus":[75.19,5.68],"ld-rakete":[81.17,5.47],"ld-karussell":[86.94,4.75],"ld-leuchtturm":[91.99,5.5],"ld-riesenrad":[97.79,4.48],"ld-sterne":[102.57,7.21],"ld-herzen":[110.08,7.65],"ld-nacht":[118.03,4.94],"ld-meer":[123.27,5.47],"ld-sonne":[129.04,5.23],"ld-zucker":[134.57,7.46],"stk-laden-brunnen":[142.33,1.01],"stk-laden-schneemann":[143.64,1.27],"stk-laden-schatzkiste":[145.21,1.36],"stk-laden-baumhaus":[146.87,1.35],"stk-laden-rakete":[148.52,1.045],"stk-laden-karussell":[149.865,1.24],"stk-laden-leuchtturm":[151.405,1.01],"stk-laden-riesenrad":[152.715,1.26]},"pk-pos":{"lp-frage":[0.3,2.47],"lp-tipp":[3.07,2.14],"lp-anfang":[5.51,0.97],"lp-mitte":[6.78,1.08],"lp-ende":[8.16,1.04]},"pk-laut":{"lh-welcher":[0.3,1.76],"lh-wo-m":[2.36,1.417],"lh-wo-i":[4.077,1.51],"lh-wo-l":[5.887,1.31],"lh-tipp":[7.497,4.24],"lh-nochmal":[12.037,1.483]},"pk-sk11":{"sk11-3a":[0.3,1.554],"sk11-4a":[2.154,1.574],"sk11-5a":[4.028,1.54],"sk11-7a":[5.868,1.28],"sk11-8a":[7.448,0.774],"sk11-9a":[8.522,0.624]},"pk-hw":{"stk-halloween-kuerbis":[0.3,1.13],"stk-halloween-geist":[1.73,1.13],"stk-halloween-besen":[3.16,1.0],"stk-halloween-kessel":[4.46,1.03],"stk-halloween-fledermaus":[5.79,1.231],"stk-halloween-hexe":[7.321,1.02],"stk-halloween-spinne":[8.641,0.97],"stk-halloween-laterne":[9.911,1.09],"stk-halloween-bonbon":[11.301,1.07],"stk-halloween-spinnennetz":[12.671,1.43],"stk-halloween-monster":[14.401,1.15],"stk-halloween-skelett":[15.851,1.01],"f-mission-halloween":[17.161,4.71],"stk-laden-spukhaus":[22.171,1.29],"stk-laden-kuerbiskutsche":[23.761,1.34],"lw-hw":[25.401,4.37],"la-hw":[30.071,3.81],"ld-spukhaus":[34.181,4.55],"ld-kuerbiskutsche":[39.031,5.55],"ld-hwkonfetti":[44.881,9.37],"ld-kuerbisnacht":[54.551,7.1]},"pk-billig":{"ld-kuchen":[0.3,4.276],"ld-regenschirm":[4.876,4.603],"ld-teddy":[9.779,4.801],"ld-drachen":[14.879,4.571],"ld-schaukel":[19.75,4.818],"ld-zelt":[24.868,4.266],"ld-regenbogen":[29.434,8.581],"ld-rutsche":[38.315,4.488],"ld-rosa":[43.103,6.82],"ld-trampolin":[50.224,4.125],"stk-laden-kuchen":[54.649,0.708],"stk-laden-regenschirm":[55.657,1.041],"stk-laden-teddy":[56.998,0.939],"stk-laden-drachen":[58.236,0.738],"stk-laden-zelt":[59.274,0.776],"stk-laden-rutsche":[60.35,0.797],"stk-laden-trampolin":[61.448,0.991]},"pw-affe":{"w-affe":[0.3,0.94],"n-affe":[1.54,0.62],"q-affe-der":[2.46,0.94],"q-affe-die":[3.7,0.88],"q-affe-das":[4.88,1.04]},"pw-ast":{"w-ast":[0.3,1.03],"n-ast":[1.63,0.58],"q-ast-der":[2.51,0.99],"q-ast-die":[3.8,0.86],"q-ast-das":[4.96,0.97],"st-den-ast":[6.23,0.89]},"pw-arm":{"w-arm":[0.3,0.8],"n-arm":[1.4,0.5],"q-arm-der":[2.2,0.79],"q-arm-die":[3.29,0.73],"q-arm-das":[4.32,0.94],"st-den-arm":[5.56,0.78]},"pw-dackel":{"w-dackel":[0.3,0.75],"n-dackel":[1.35,0.56],"q-dackel-der":[2.21,0.7],"q-dackel-die":[3.21,0.71],"q-dackel-das":[4.22,0.92],"st-den-dackel":[5.44,0.86]},"pw-hand":{"w-hand":[0.3,0.65],"n-hand":[1.25,0.61],"q-hand-der":[2.16,0.77],"q-hand-die":[3.23,0.69],"q-hand-das":[4.22,0.78]},"pw-lamm":{"w-lamm":[0.3,0.78],"n-lamm":[1.38,0.49],"q-lamm-der":[2.17,0.71],"q-lamm-die":[3.18,0.75],"q-lamm-das":[4.23,0.8]},"pw-arzt":{"w-arzt":[0.3,0.98],"n-arzt":[1.58,0.68],"q-arzt-der":[2.56,1.06],"q-arzt-die":[3.92,0.99],"q-arzt-das":[5.21,1.12],"st-den-arzt":[6.63,1.1]},"pw-gras":{"w-gras":[0.3,1.38],"n-gras":[1.98,1.14],"q-gras-der":[3.42,1.36],"q-gras-die":[5.08,1.24],"q-gras-das":[6.62,1.34]},"pw-apfel":{"n-apfel":[0.3,0.79],"st-den-apfel":[1.39,1.02]},"pw-banane":{"n-banane":[0.3,0.93]},"pk-a":{"lh-wo-a":[0.3,1.57],"wr-gross-a":[2.17,3.22],"wr-klein-a":[5.69,2.98]},"pk-xmax-a":{"x-max-apfel-der":[0.3,1.051],"x-max-apfel-die":[1.651,0.824],"x-max-affe-der":[2.775,0.836],"x-max-affe-das":[3.912,0.723],"x-max-ast-der":[4.935,0.483],"x-max-ast-die":[5.718,0.441],"x-max-arm-der":[6.459,0.536],"x-max-arm-das":[7.295,0.557],"x-max-dackel-der":[8.153,0.745],"x-max-dackel-die":[9.198,0.723],"x-max-hand-die":[10.221,0.507],"x-max-hand-der":[11.028,0.7],"x-max-lamm-das":[12.028,0.548],"x-max-lamm-die":[12.876,0.676],"x-max-gras-das":[13.852,1.0],"x-max-gras-der":[15.152,0.55],"x-max-banane-die":[16.002,0.714],"x-max-banane-das":[17.016,0.755]},"pk-sk12":{"sk12-1a":[0.3,0.584],"sk12-3a":[1.184,0.973],"sk12-4a":[2.457,1.258],"sk12-7a":[4.015,0.601],"sk12-8a":[4.916,0.645],"sk12-9a":[5.861,0.62]},"pk-xm":{"f-mission-weihnachten":[0.3,4.95],"o-gewonnen":[5.55,4.36],"xb-hallo":[10.21,5.62],"xb-schoen":[16.13,2.29],"xb-leer":[18.72,5.9],"xb-tipp":[24.92,2.75],"adv-hallo":[27.97,4.31],"adv-heute":[32.58,2.57],"adv-morgen":[35.45,4.11],"adv-bald":[39.86,5.81],"adv-warte":[45.97,4.7],"adv-baum":[50.97,2.35],"adv-sticker":[53.62,1.91],"adv-nikolaus":[55.83,3.9],"adv-lichter":[60.03,4.37],"adv-spitze":[64.7,6.03],"adv-sterne-20":[71.03,2.3],"adv-sterne-30":[73.63,2.17],"adv-sterne-40":[76.1,2.17],"adv-sterne-50":[78.57,2.3],"sl-intro":[81.17,5.7],"sl-frage":[87.17,2.52],"sl-sch":[89.99,1.12],"sl-s":[91.41,1.1],"sl-nein":[92.81,1.34],"sl-sag":[94.45,4.23],"sl-puste":[98.98,7.721],"sl-lippen":[107.001,7.04],"sl-fertig":[114.341,5.46],"wr-gross-t":[120.101,3.72],"wr-klein-t":[124.121,1.92],"lh-wo-t":[126.341,2.15],"lh-wo-sch":[128.791,2.21],"adv-1":[131.301,1.55],"adv-2":[133.151,1.45],"adv-3":[134.901,1.41],"adv-4":[136.611,1.39],"adv-5":[138.301,1.38],"adv-6":[139.981,1.46],"adv-7":[141.741,1.55],"adv-8":[143.591,1.64],"adv-9":[145.531,1.47],"adv-10":[147.301,1.61],"adv-11":[149.211,1.61],"adv-12":[151.121,1.81],"adv-13":[153.231,1.3],"adv-14":[154.831,1.18],"adv-15":[156.311,1.31],"adv-16":[157.921,1.26],"adv-17":[159.481,1.33],"adv-18":[161.111,1.24],"adv-19":[162.651,1.28],"adv-20":[164.231,1.44],"adv-21":[165.971,1.78],"adv-22":[168.051,1.89],"adv-23":[170.241,1.83],"adv-24":[172.371,1.81],"o-kugel-rot":[174.481,1.4],"o-kugel-blau":[176.181,1.39],"o-kugel-gold":[177.871,1.6],"o-kugel-lila":[179.771,1.68],"o-stern":[181.751,0.99],"o-glocke":[183.041,0.97],"o-zuckerstange":[184.311,1.48],"o-lebkuchenmann":[186.091,1.33],"o-engel":[187.721,0.85],"o-schneeflocke":[188.871,1.18],"o-tannenzapfen":[190.351,1.4],"o-herz":[192.051,1.02],"stk-weihnachten-tannenbaum":[193.371,1.13],"stk-weihnachten-stern":[194.801,0.98],"stk-weihnachten-schlitten":[196.081,1.01],"stk-weihnachten-nussknacker":[197.391,1.17],"stk-weihnachten-kerze":[198.861,1.07],"stk-weihnachten-glocke":[200.231,0.95],"stk-weihnachten-zuckerstange":[201.481,1.1],"stk-weihnachten-schneeflocke":[202.881,1.08],"stk-weihnachten-geschenk":[204.261,0.89],"stk-weihnachten-rentier":[205.451,1.0],"stk-weihnachten-plaetzchen":[206.751,0.96],"stk-weihnachten-lebkuchenhaus":[208.011,1.39],"stk-laden-schneekugel":[209.701,1.06],"stk-laden-eisbahn":[211.061,0.9],"stk-laden-weihnachtsmarkt":[212.261,1.23],"stk-laden-rentierschlitten":[213.791,1.32],"lw-xm":[215.411,5.49],"lw-baum":[221.201,2.72],"ld-lichterkette":[224.221,5.06],"ld-schneekonfetti":[229.581,5.81],"ld-eisbahn":[235.691,4.94],"ld-rentierschlitten":[240.931,5.01],"la-xm":[246.241,4.66],"ld-schmuckkiste":[251.201,5.81],"ld-baumspitze":[257.311,6.57],"ld-schneekugel":[264.181,6.77],"ld-winterwunder":[271.251,7.7],"ld-weihnachtsmarkt":[279.251,6.85]},"pk-xw":{"w-tanne":[0.3,0.72],"w-tasse":[1.32,0.78],"w-tisch":[2.4,0.75],"w-tuer":[3.45,0.72],"w-hut":[4.47,0.72],"w-schal":[5.49,0.81],"w-schuh":[6.6,0.7],"w-schlitten":[7.6,0.89],"w-schokolade":[8.79,1.08],"w-schneemann":[10.17,0.91],"w-tasche":[11.38,0.69],"w-flasche":[12.37,0.79],"w-geschenk":[13.46,0.97],"w-fisch":[14.73,1.01],"w-frosch":[16.04,1.06],"w-sonne":[17.4,0.79],"w-sofa":[18.49,0.98],"w-socke":[19.77,0.88],"w-suppe":[20.95,0.85],"n-tanne":[22.1,0.65],"n-tasse":[23.05,0.6],"n-tisch":[23.95,0.55],"n-tuer":[24.8,0.54],"n-hut":[25.64,0.59],"n-schal":[26.53,0.61],"n-schuh":[27.44,0.58],"n-schlitten":[28.32,0.65],"n-schokolade":[29.27,0.93],"n-schneemann":[30.5,0.71],"n-tasche":[31.51,0.61],"n-flasche":[32.42,0.65],"n-geschenk":[33.37,0.69],"n-fisch":[34.36,0.55],"n-frosch":[35.21,0.71],"n-sonne":[36.22,0.54],"n-sofa":[37.06,0.63],"n-socke":[37.99,0.6],"n-suppe":[38.89,0.56]},"pk-sk14":{"sk14-2a":[0.3,1.14],"sk14-3a":[1.74,1.05],"sk14-5a":[3.09,0.844],"sk14-7a":[4.234,0.95],"sk14-9a":[5.484,1.21],"sk15-2a":[6.994,0.66],"sk15-3a":[7.954,0.56],"sk15-5a":[8.814,0.8],"sk15-6a":[9.914,0.58],"sk15-8a":[10.794,0.98],"sk15-9a":[12.074,0.49],"sk16-2a":[12.864,1.14],"sk16-3a":[14.304,1.338],"sk16-5a":[15.942,0.66],"sk16-6a":[16.902,1.39],"sk16-8a":[18.592,0.78],"sk16-10a":[19.672,1.0]},"pk-schm":{"sm-schlange":[0.3,3.752],"sm-lok":[4.352,2.593],"sm-nochmal":[7.245,2.003],"sm-kenne":[9.548,3.841],"sm-du":[13.689,0.74],"sm-gut":[14.729,2.836]},"pk-st":{"w-stern":[0.3,0.816],"w-stuhl":[1.416,0.877],"w-stiefel":[2.594,0.903],"w-stift":[3.797,0.798],"w-spinne":[4.895,0.716],"w-spiegel":[5.911,0.864],"w-spaten":[7.075,0.868],"w-spatz":[8.243,0.784],"n-stern":[9.327,0.657],"n-stuhl":[10.284,0.672],"n-stiefel":[11.256,0.763],"n-stift":[12.319,0.723],"n-spinne":[13.342,0.75],"n-spiegel":[14.392,0.835],"n-spaten":[15.527,0.827],"n-spatz":[16.654,0.75],"sl-stsp":[17.704,3.529]},"pk-det":{"ld-intro":[0.3,8.415],"ld-m":[9.015,1.152],"ld-i":[10.467,1.785],"ld-l":[12.551,1.278],"ld-a":[14.13,1.221],"ld-t":[15.651,1.108],"ld-sch":[17.059,1.739],"ld-jaes":[19.097,0.96],"ld-keins-gut":[20.357,1.525],"ld-doch":[22.182,2.092],"ld-keins":[24.574,2.26]},"pk-zoo":{"w-licht":[0.3,0.851],"w-becher":[1.451,0.847],"w-broetchen":[2.598,0.95],"w-kirche":[3.848,0.925],"w-maedchen":[5.072,1.06],"w-buch":[6.432,0.901],"w-dach":[7.633,0.638],"w-bauch":[8.572,0.712],"w-kuchen":[9.583,0.92],"w-koch":[10.803,0.8],"w-drache":[11.903,0.94],"w-fuchs":[13.144,0.784],"w-dachs":[14.228,0.936],"w-ochse":[15.464,0.877],"n-licht":[16.64,0.708],"n-becher":[17.648,0.627],"n-broetchen":[18.575,0.803],"n-kirche":[19.678,0.661],"n-maedchen":[20.64,0.846],"n-buch":[21.786,0.487],"n-dach":[22.572,0.531],"n-bauch":[23.404,0.498],"n-kuchen":[24.202,0.654],"n-koch":[25.156,0.533],"n-drache":[25.989,0.648],"n-fuchs":[26.937,0.624],"n-dachs":[27.86,0.621],"n-ochse":[28.781,0.593],"cz-intro":[29.675,10.504],"cz-frage":[40.479,1.497],"cz-katze":[42.276,3.472],"cz-drache":[46.047,3.072],"cz-fuchs":[49.419,3.345],"cz-nein":[53.064,0.946],"cz-sag":[54.31,2.566],"cz-ich-tipp":[57.176,5.08],"cz-ach-tipp":[62.556,5.458],"cz-gut":[68.314,1.345],"cz-fertig":[69.96,2.511]},"pk-mw":{"mw-intro":[0.3,3.232],"mw-los":[3.832,2.022]},"pk-ec":{"ec-intro":[0.3,5.49],"ec-schneller":[6.09,1.243],"ec-fertig":[7.632,2.412],"ec-nochmal":[10.344,1.33]},"pk-mk":{"mk-intro":[0.3,5.298],"mk-zu":[5.898,4.349],"mk-neu":[10.547,2.26],"mk-m":[13.108,1.777],"mk-i":[15.185,1.996],"mk-l":[17.481,2.212],"mk-a":[19.993,2.116],"mk-t":[22.409,2.407],"mk-sch":[25.115,2.455],"mk-st":[27.87,2.021],"mk-sp":[30.191,2.845],"mk-ch":[33.337,4.247]},"pk-bk":{"bk-wer":[0.3,2.404],"bk-was":[3.004,2.432],"bk-lies":[5.737,2.666],"bk-fertig":[8.703,3.338],"bk-ende":[12.342,1.943]},"pk-zoo2":{"cz-intro":[0.3,3.26],"cz-frage":[3.86,1.564],"cz-katze":[5.724,1.227],"cz-drache":[7.251,1.465],"cz-fuchs":[9.016,2.036],"cz-ich-tipp":[11.352,4.331],"cz-ach-tipp":[15.984,4.274],"cz-fertig":[20.558,2.049],"mk-ch":[22.907,3.985]},"pk-sss":{"sl-sag-s":[0.3,3.638],"sm-gut-s":[4.238,2.124],"sl-zaehne":[6.663,6.529]},"pk-sb":{"sb-mia-ist-im-auto":[0.3,1.174],"sb-mia-ist-am-auto":[1.774,1.377],"sb-mil-ist-im-auto":[3.452,1.181],"sb-die-katze-ist-im-bett":[4.932,1.224],"sb-die-katze-ist-am-bett":[6.456,1.221],"sb-der-hund-ist-im-bett":[7.977,1.315],"sb-der-ball-ist-im-tor":[9.592,1.467],"sb-der-ball-ist-am-tor":[11.359,1.297],"sb-max-ist-im-tor":[12.956,1.244],"sb-mil-ist-am-turm":[14.5,1.059],"sb-mil-ist-im-turm":[15.859,1.064],"sb-mia-ist-am-turm":[17.223,1.265],"sb-mila-ist-im-apfel":[18.789,1.209],"sb-mila-ist-am-apfel":[20.298,1.293],"sb-die-maus-ist-im-apfel":[21.891,1.485],"sb-der-hund-ist-am-haus":[23.676,1.18],"sb-der-hund-ist-im-haus":[25.156,1.322],"sb-die-katze-ist-am-haus":[26.778,1.379],"sb-der-tiger-ist-am-bett":[28.457,1.567],"sb-der-tiger-ist-im-bett":[30.324,1.593],"sb-der-elefant-ist-am-bett":[32.217,1.406],"sb-die-ente-ist-im-topf":[33.923,1.394],"sb-die-ente-ist-am-topf":[35.617,1.313],"sb-die-maus-ist-im-topf":[37.231,1.293],"sb-max-ist-im-bett":[38.824,1.175],"sb-max-ist-am-bett":[40.299,1.105],"sb-mila-ist-im-bett":[41.704,1.082],"sb-der-elefant-ist-am-auto":[43.087,1.533],"sb-der-elefant-ist-im-auto":[44.92,1.544],"sb-der-tiger-ist-am-auto":[46.763,1.636],"sb-mia-ist-am-tor":[48.699,1.024],"sb-mia-ist-im-tor":[50.023,1.241],"sb-max-ist-am-tor":[51.565,1.089],"sb-die-maus-ist-im-haus":[52.954,1.408],"sb-die-maus-ist-am-haus":[54.662,1.347],"sb-die-ente-ist-im-haus":[56.309,1.463],"sb-intro":[58.072,6.432],"sb-im":[64.804,1.274],"sb-am":[66.378,1.161],"sb-wer":[67.839,2.214],"sb-ort":[70.353,2.533],"sb-ja":[73.186,2.145],"sb-nein":[75.631,2.587]},"pk-sil":{"sil-ba":[0.3,0.403],"sil-bi":[1.003,0.31],"sil-bu":[1.613,0.548],"sil-pa":[2.462,0.352],"sil-pu":[3.113,0.479],"sil-da":[3.893,0.441],"sil-de":[4.634,0.929],"sil-di":[5.863,0.51],"sil-do":[6.672,0.473],"sil-du":[7.446,0.495],"sil-ga":[8.241,0.455],"sil-go":[8.996,0.519],"sil-gu":[9.814,0.45],"sil-ka":[10.565,0.483],"sil-ki":[11.348,0.49],"sil-ku":[12.138,0.429],"sil-ti":[12.866,0.436],"sil-tu":[13.602,0.455],"sil-ma":[14.357,0.61],"sil-mi":[15.267,0.577],"sil-na":[16.144,0.632],"sil-ni":[17.075,0.433],"sil-no":[17.809,0.614],"sil-nu":[18.722,0.421],"sil-la":[19.443,0.738],"sil-li":[20.481,0.528],"sil-lo":[21.309,0.464],"sil-lu":[22.073,0.743],"sil-wa":[23.117,0.574],"sil-wi":[23.99,0.56],"sil-wo":[24.851,0.418],"sil-sa":[25.569,0.367],"sil-si":[26.236,0.447],"sil-so":[26.983,0.583],"sil-su":[27.866,0.506],"sil-ha":[28.672,0.53],"sil-intro":[29.502,4.855],"sil-anl":[34.657,2.696],"sil-hint-b":[37.653,2.473],"sil-hint-p":[40.426,4.78],"sil-hint-d":[45.506,2.507],"sil-nochmal":[48.313,1.451]},"pw-tafel":{"w-tafel":[0.3,0.891],"n-tafel":[1.491,0.592],"q-tafel-der":[2.383,0.786],"q-tafel-die":[3.47,0.798],"q-tafel-das":[4.568,0.976]},"pw-auto":{"w-auto":[0.3,0.857],"n-auto":[1.457,0.623],"q-auto-der":[2.38,0.808],"q-auto-die":[3.488,0.825],"q-auto-das":[4.612,0.936]},"pw-elefant":{"w-elefant":[0.3,1.182],"n-elefant":[1.782,0.978],"q-elefant-der":[3.06,1.049],"q-elefant-die":[4.409,0.995],"q-elefant-das":[5.704,0.941],"st-den-elefant":[6.945,1.149]},"pw-turm":{"w-turm":[0.3,0.785],"n-turm":[1.385,0.534],"q-turm-der":[2.219,0.761],"q-turm-die":[3.281,0.821],"q-turm-das":[4.401,0.872],"st-den-turm":[5.573,0.788]},"pw-hut":{"w-hut":[0.3,0.821],"n-hut":[1.421,0.571],"q-hut-der":[2.292,0.746],"q-hut-die":[3.337,0.759],"q-hut-das":[4.396,0.674],"st-den-hut":[5.371,0.719]},"pw-bett":{"w-bett":[0.3,0.686],"n-bett":[1.286,0.582],"q-bett-der":[2.168,0.699],"q-bett-die":[3.166,0.643],"q-bett-das":[4.109,0.666]},"pw-tuer":{"w-tuer":[0.3,0.692],"n-tuer":[1.292,0.515],"q-tuer-der":[2.107,0.657],"q-tuer-die":[3.064,0.673],"q-tuer-das":[4.037,0.672]},"pw-telefon":{"w-telefon":[0.3,1.06],"n-telefon":[1.66,0.851],"q-telefon-der":[2.811,0.911],"q-telefon-die":[4.022,0.882],"q-telefon-das":[5.204,0.901]},"pw-tor":{"w-tor":[0.3,0.869],"n-tor":[1.469,0.521],"q-tor-der":[2.289,0.744],"q-tor-die":[3.333,0.634],"q-tor-das":[4.268,0.739]},"pw-tinte":{"w-tinte":[0.3,0.866],"n-tinte":[1.466,0.596],"q-tinte-der":[2.362,0.729],"q-tinte-die":[3.391,0.963],"q-tinte-das":[4.654,0.825]},"pw-tiger":{"w-tiger":[0.3,0.873],"n-tiger":[1.473,0.659],"q-tiger-der":[2.432,0.659],"q-tiger-die":[3.391,0.782],"q-tiger-das":[4.473,0.836],"st-den-tiger":[5.609,0.856]},"pw-tisch":{"w-tisch":[0.3,0.691],"n-tisch":[1.291,0.565],"q-tisch-der":[2.155,0.785],"q-tisch-die":[3.241,0.712],"q-tisch-das":[4.253,0.917],"st-den-tisch":[5.47,0.865]},"pw-topf":{"w-topf":[0.3,0.812],"n-topf":[1.412,0.586],"q-topf-der":[2.298,0.689],"q-topf-die":[3.287,0.686],"q-topf-das":[4.273,0.756],"st-den-topf":[5.329,0.81]},"pw-teller":{"w-teller":[0.3,0.754],"n-teller":[1.354,0.558],"q-teller-der":[2.212,0.809],"q-teller-die":[3.321,0.747],"q-teller-das":[4.368,0.925],"st-den-teller":[5.593,0.808]},"pw-tomate":{"w-tomate":[0.3,1.148],"n-tomate":[1.748,0.855],"q-tomate-der":[2.902,0.865],"q-tomate-die":[4.067,0.909],"q-tomate-das":[5.276,0.894]},"pw-tasse":{"w-tasse":[0.3,0.709],"n-tasse":[1.309,0.63],"q-tasse-der":[2.239,0.641],"q-tasse-die":[3.18,0.8],"q-tasse-das":[4.28,1.09]},"pw-tee":{"w-tee":[0.3,0.673],"n-tee":[1.273,0.46],"q-tee-der":[2.033,0.677],"q-tee-die":[3.011,0.634],"q-tee-das":[3.945,0.653],"st-den-tee":[4.898,0.667]},"pw-treppe":{"w-treppe":[0.3,0.821],"n-treppe":[1.421,0.71],"q-treppe-der":[2.431,0.907],"q-treppe-die":[3.638,0.77],"q-treppe-das":[4.708,0.878]},"pw-ente":{"w-ente":[0.3,0.753],"n-ente":[1.353,0.634],"q-ente-der":[2.287,0.752],"q-ente-die":[3.339,0.742],"q-ente-das":[4.381,0.768]},"pw-tulpe":{"w-tulpe":[0.3,0.791],"n-tulpe":[1.391,0.698],"q-tulpe-der":[2.39,0.882],"q-tulpe-die":[3.572,0.786],"q-tulpe-das":[4.658,0.859]},"pk-home":{"door-woerter":[0.3,0.75],"door-lesen":[1.35,1.255],"door-welt":[2.905,0.958],"door-laute":[4.163,0.982],"hm-hallo":[5.445,4.261],"hm-weiter":[10.006,1.828],"hm-schatz":[12.134,2.548],"hm-fertig":[14.982,2.763],"hm-schon":[18.045,3.987],"gl-danke":[22.332,2.122]},"pk-sk17":{"sk17-2a":[0.3,2.221],"sk17-3a":[2.821,2.08],"sk17-5a":[5.201,1.625],"sk17-6a":[7.126,1.624],"sk17-8a":[9.051,0.805],"sk17-9a":[10.155,1.956]},"pk-sk18":{"sk18-1a":[0.3,0.617],"sk18-2a":[1.217,2.718],"sk18-4a":[4.234,2.444],"sk18-6a":[6.979,0.518],"sk18-7a":[7.796,2.78],"sk18-9a":[10.876,0.866]},"pk-st18b":{"story18-1b":[0.3,2.656]},"pk-ldp":{"ld-regenschirm":[0.3,3.698],"ld-teddy":[4.298,3.807],"ld-drachen":[8.405,3.93],"ld-schaukel":[12.635,4.038],"ld-zelt":[16.973,3.944],"ld-regenbogen":[21.217,6.425],"ld-rutsche":[27.942,3.889],"ld-rosa":[32.131,5.314],"ld-trampolin":[37.745,3.934],"ld-brunnen":[41.979,3.906],"ld-schneemann":[46.185,3.889],"ld-schatzkiste":[50.374,4.617],"ld-hwkonfetti":[55.291,6.981],"ld-sterne":[62.572,6.832],"ld-herzen":[69.704,6.121],"ld-baumhaus":[76.125,4.547],"ld-meer":[80.972,4.894],"ld-sonne":[86.167,4.783],"ld-nacht":[91.249,4.989],"ld-kuerbisnacht":[96.538,5.33],"ld-rakete":[102.168,4.161],"ld-karussell":[106.629,4.511],"ld-kuerbiskutsche":[111.44,5.205],"ld-leuchtturm":[116.945,4.849],"ld-spukhaus":[122.094,4.492],"ld-riesenrad":[126.886,4.772],"ld-zucker":[131.958,6.031],"ld-lichterkette":[138.289,4.929],"ld-baumspitze":[143.518,4.197],"ld-schneekugel":[148.014,4.455],"ld-schneekonfetti":[152.769,5.548],"ld-eisbahn":[158.617,4.376],"ld-winterwunder":[163.294,5.255],"ld-weihnachtsmarkt":[168.849,4.959],"ld-rentierschlitten":[174.108,4.521]},"pk-xm2":{"stk-weihnachten-weihnachtsmann":[0.3,1.18],"stk-weihnachten-schneemann":[1.78,0.986],"stk-weihnachten-engel":[3.066,0.798],"stk-weihnachten-eisbaer":[4.164,0.897],"stk-weihnachten-muetze":[5.361,0.79],"stk-weihnachten-kugel":[6.451,1.066],"stk-weihnachten-mandarine":[7.817,0.98],"stk-weihnachten-schaukelpferd":[9.097,1.4],"stk-weihnachten-lebkuchenherz":[10.798,1.361]},"pk-r2":{"rd-bau":[0.3,3.051],"rd-lies":[3.651,6.378],"rd-ww":[10.329,4.226],"rd-pl":[14.856,3.9],"pl-ente":[19.056,0.935],"pl-tomate":[20.29,1.071],"pl-tulpe":[21.662,1.067],"pl-tasse":[23.028,0.922],"pl-hut":[24.25,0.808],"pl-auto":[25.359,0.934],"pl-topf":[26.593,0.806],"pl-tiger":[27.699,0.74],"pl-elefant":[28.739,1.127],"pl-teller":[30.166,0.753],"pl-tisch":[31.219,0.817],"pl-turm":[32.336,0.804],"sb-profi":[33.44,3.101],"mem-lesen":[36.841,2.515],"bl-schnell":[39.656,2.28],"bl-wechsel":[42.236,1.295],"q-mia-der":[43.831,1.801],"q-mia-die":[45.932,1.844],"q-mia-das":[48.076,1.904],"q-mil-der":[50.281,2.096],"q-mil-die":[52.676,1.911],"q-mil-das":[54.888,2.129],"q-max-der":[57.316,1.836],"q-max-die":[59.452,1.856],"q-max-das":[61.608,1.855],"q-danke":[63.763,2.605],"gl-neu":[66.668,2.3],"f-mission-weltraum":[69.268,4.798],"f-mission-dino":[74.366,5.481],"f-mission-safari":[80.147,4.72],"stk-weltraum-astronaut":[85.166,1.291],"stk-weltraum-planet":[86.757,0.988],"stk-weltraum-mond":[88.045,0.831],"stk-weltraum-komet":[89.175,1.052],"stk-weltraum-rakete":[90.527,1.022],"stk-weltraum-sonne":[91.85,0.77],"stk-weltraum-erde":[92.92,0.941],"stk-weltraum-sternschnuppe":[94.161,1.341],"stk-weltraum-ufo":[95.802,0.761],"stk-weltraum-teleskop":[96.863,1.092],"stk-weltraum-alien":[98.255,0.916],"stk-weltraum-mondauto":[99.471,1.271],"stk-dino-vulkan":[101.043,0.932],"stk-dino-knochen":[102.275,0.938],"stk-dino-dinosaurier":[103.513,1.198],"stk-dino-flugsaurier":[105.011,1.256],"stk-dino-hoehle":[106.567,0.939],"stk-dino-palme":[107.806,0.846],"stk-dino-fussspur":[108.952,1.05],"stk-dino-libelle":[110.302,0.961],"stk-dino-ei":[111.563,0.613],"stk-dino-fossil":[112.476,1.065],"stk-dino-nest":[113.841,0.839],"stk-dino-mammut":[114.98,0.807],"stk-safari-loewe":[116.087,0.846],"stk-safari-affe":[117.233,0.772],"stk-safari-elefant":[118.305,0.99],"stk-safari-papagei":[119.595,0.795],"stk-safari-giraffe":[120.69,0.935],"stk-safari-schlange":[121.926,0.929],"stk-safari-gazelle":[123.155,0.977],"stk-safari-kokosnuss":[124.432,1.124],"stk-safari-zebra":[125.856,1.006],"stk-safari-nashorn":[127.162,0.971],"stk-safari-nilpferd":[128.433,1.165],"stk-safari-krokodil":[129.898,1.01],"wr-gross-b":[131.208,2.136],"wr-klein-b":[133.645,1.769],"wr-gross-p":[135.713,1.925],"wr-klein-p":[137.938,1.501],"wr-gross-d":[139.739,1.903],"wr-klein-d":[141.942,1.648],"st-selbst":[143.889,6.67],"mb-dran":[150.86,3.559],"mb-toll":[154.719,1.035],"mem-ja":[156.053,1.273]},"pk-r2b":{"q-max-das":[0.3,1.855]}}/*END*/;
 for (const f in PACKS) for (const k in PACKS[f]) SPRITE[k] = [f, ...PACKS[f][k]];
 for (const k in SPRITE) CLIPS.delete(k);
 // The word alone (no article), for the listening and moving games.
@@ -1057,7 +1064,9 @@ function nextCard() {
   if (!S.queue.length) return finishSession();
   const id = S.queue.shift();
   const w = S.words.find(x => x.id === id);
-  const hinted = state.settings.sayFirst !== "new" || prog(w.id).box < MASTERED;
+  // smart (Neon round 2): Mila says the article only while the word is new; after that she says just the word
+  const sf = state.settings.sayFirst, bx = prog(w.id).box || 0;
+  const hinted = sf === "smart" ? bx === 0 : sf !== "new" || bx < MASTERED;
   S.card = { w, attempts: 0, locked: false, hinted, listening: true };
   setPicture($("cardPic"), $("emoji"), w);
   preload(S.words.find(x => x.id === S.queue[0]));
@@ -1071,7 +1080,7 @@ function nextCard() {
   // Say it the right way first; taps are held until she has heard it.
   $("choices").classList.add("wait");
   const card = S.card;
-  sleep(350).then(() => say(hinted ? [W(w)] : [C("f-wieheisst")], 0.75)).then(() => {
+  sleep(350).then(() => say(hinted ? [W(w)] : sf === "smart" && N(w).key ? [N(w)] : [C("f-wieheisst")], 0.75)).then(() => {
     if (S && S.card === card) { card.listening = false; $("choices").classList.remove("wait"); feedReady("play"); }
   });
 }
@@ -1115,6 +1124,7 @@ function addStars(n = 1) {
   state.progress.stars += n; state.progress.points += n; logDay("st", n);
   const f = awardStickers();
   if (f.length) { roundFresh.push(...f); saveProgress(); stickerToast(f[0]); }
+  if (glitzerFresh.length) { const g = glitzerFresh.pop(); glitzerFresh = []; saveProgress(); glitzerToast(g); }
   renderStars();
 }
 // Stickers won during a round are kept here so the end screen can still reveal them.
@@ -1289,6 +1299,7 @@ function finishQuiz() {
   saveProgress();
   const rows = Q.words.map(w => ({ w, mark: Q.res[w.id] ? "ok" : "miss" }));
   const earned = Q.earned;
+  if (Q.words.length && Q.words.every(w => Q.res[w.id])) { const g = glitzerUp(); if (g) { saveProgress(); setTimeout(() => glitzerToast(g), 1800); } }
   Q = null; lastActivity = "quiz";
   showDone(earned, rows, fresh, false, grew);
 }
@@ -1296,19 +1307,23 @@ function finishQuiz() {
 /* ---------- stickers ---------- */
 // For the games and the story: hand out any stickers that are due and save.
 function stickersNow() { const f = takeFresh(); saveProgress(); return f; }
+let glitzerFresh = [];
 function awardStickers() {
   // Count only points gathered since the last sticker, so changing the setting never takes one away.
   const due = state.progress.stickers.length + Math.floor((state.progress.points - (state.progress.pointsUsed || 0)) / perSticker());
   const fresh = [];
   while (state.progress.stickers.length < due) {
     const next = nextStickerId();
-    if (!next) break;
+    if (!next) {   // nothing left to win: a sticker of a finished set turns gold
+      const g = glitzerUp(); if (!g) break;
+      state.progress.pointsUsed = (state.progress.pointsUsed || 0) + perSticker(); glitzerFresh.push(g); continue;
+    }
     state.progress.stickers.push(next); fresh.push(next); state.progress.nextStk = "";
     state.progress.pointsUsed = (state.progress.pointsUsed || 0) + perSticker();
   }
   return fresh;
 }
-const stickerImg = (id) => '<img class="pic" src="img/stk-' + id + '.webp" alt="" data-sticker="1">';
+const stickerImg = (id) => '<img class="pic' + (isGlitzer(id) ? " glz" : "") + '" src="img/stk-' + id + '.webp" alt="" data-sticker="1">';
 const stickerSay = (id) => { const i = stickerInfo(id); return i ? { key: i.clip || "stk-" + id, text: i.art + " " + i.noun } : null; };
 // A themed set that this batch of fresh stickers just completed (for the big celebration).
 const setJustDone = (fresh) => themedSets().find(t => fresh.some(id => t.ids.includes(id)) && t.ids.every(id => state.progress.stickers.includes(id))) || null;
@@ -1335,7 +1350,7 @@ function renderBook() {
   $("bookGrid").innerHTML = t.ids.map((id, i) => {
     const info = stickerInfo(id);
     const label = info ? '<span class="slabel"><span class="' + info.art + '">' + info.art + "</span> " + esc(info.noun) + "</span>" : "";
-    if (got.includes(id)) return '<button class="slot got' + (lastFresh.includes(id) ? " new" : "") + '" data-stk="' + id + '" style="animation-delay:' + (i * 0.03) + 's">' + stickerImg(id) + label + "</button>";
+    if (got.includes(id)) return '<button class="slot got' + (lastFresh.includes(id) ? " new" : "") + (isGlitzer(id) ? " glitzer" : "") + '" data-stk="' + id + '" style="animation-delay:' + (i * 0.03) + 's">' + stickerImg(id) + label + "</button>";
     // themed sets show a faded picture of what is still to find: that is the mission
     return themed ? '<div class="slot hunt"><img class="pic" src="img/stk-' + id + '.webp" alt=""><span class="q">?</span></div>' : '<div class="slot empty">?</div>';
   }).join("");
@@ -1860,15 +1875,21 @@ const ISLANDS = [
     houses: { der: [34, 47], die: [50, 44], das: [66, 47] }, sky: "linear-gradient(180deg,#BDBCE4,#CFC5E1 25%,#EBC2D5 50%,#F6CBCD 75%,#F3CECB)" },
   { id: "hof", set: "hof", name: "Bauernhof", icon: "img/cut-hof-kuh.webp", img: "img/island-hof.webp", fx: "petal",
     houses: { der: [38, 44], die: [52, 41], das: [66, 44] }, sky: "linear-gradient(180deg,#BDDBE2,#CCDEDC 25%,#E0DED4 50%,#F1D9C1 75%,#F4D6B8)" },
+  { id: "weltraum", set: "weltraum", name: "Weltraum", icon: "img/cut-weltraum-rakete.webp", img: "img/island-weltraum.webp", fx: "ffly",
+    houses: { der: [36, 40], die: [50, 37], das: [64, 40] }, sky: "linear-gradient(180deg,#BEBEE6,#DBBDDE 25%,#FCBDC9 50%,#F7D6D0 75%,#F7D8CA)" },
+  { id: "dino", set: "dino", name: "Dino-Insel", icon: "img/cut-dino-dinosaurier.webp", img: "img/island-dino.webp", fx: "petal",
+    houses: { der: [36, 40], die: [50, 37], das: [64, 40] }, sky: "linear-gradient(180deg,#BCBEE6,#DDC0DC 25%,#FCBAC6 50%,#F6D6D2 75%,#F6D5CB)" },
+  { id: "safari", set: "safari", name: "Safari", icon: "img/cut-safari-giraffe.webp", img: "img/island-safari.webp", fx: "petal",
+    houses: { der: [36, 40], die: [50, 37], das: [64, 40] }, sky: "linear-gradient(180deg,#E9A88D,#F1B88E 25%,#F9BD7E 50%,#F3BF85 75%,#F2B67E)" },
   { id: "zucker", shop: "insel-zucker", name: "Zuckerinsel", icon: "img/zucker-icon.webp", img: "img/island-zucker.webp", fx: "petal",
     houses: { der: [36, 40], die: [50, 37], das: [64, 40] }, sky: "linear-gradient(180deg,#D9C6F0,#E8C8E8 25%,#F6CCDD 50%,#FBD3D6 75%,#FCDCD3)" }
 ];
 // How a sticker moves when it stands on an island (all others breathe).
 const STK_MOVE = {
-  swim: ["halloween-geist", "meer-wal", "meer-delfin", "meer-fisch", "meer-qualle", "meer-seepferdchen", "meer-schildkroete", "meer-robbe", "meer-walross", "meer-krabbe", "flamingo"],
-  fly: ["laden-rentierschlitten", "weihnachten-schneeflocke", "weihnachten-stern", "laden-drachen", "laden-fledermaus", "halloween-fledermaus", "halloween-hexe", "halloween-besen", "laden-rakete", "meer-moewe", "wald-fee", "wald-eule", "wald-gluehwuermchen", "wald-drache", "wald-zauberstab", "wings", "balloon", "plane"],
-  rock: ["weihnachten-schlitten", "laden-schneekugel", "laden-schaukel", "laden-kuerbiskutsche", "meer-schiff", "hof-traktor", "wald-kutsche", "firetruck", "dumptruck", "train"],
-  still: ["laden-weihnachtsmarkt", "laden-eisbahn", "weihnachten-lebkuchenhaus", "laden-zelt", "laden-rutsche", "laden-trampolin", "laden-spukhaus", "laden-leuchtturm", "laden-baumhaus", "laden-riesenrad", "laden-karussell", "wald-schloss", "hof-scheune", "dollhouse", "rainbow"] };
+  swim: ["safari-krokodil", "safari-nilpferd", "halloween-geist", "meer-wal", "meer-delfin", "meer-fisch", "meer-qualle", "meer-seepferdchen", "meer-schildkroete", "meer-robbe", "meer-walross", "meer-krabbe", "flamingo"],
+  fly: ["weltraum-rakete", "weltraum-ufo", "weltraum-komet", "weltraum-sternschnuppe", "weltraum-astronaut", "dino-flugsaurier", "dino-libelle", "safari-papagei", "laden-rentierschlitten", "weihnachten-schneeflocke", "weihnachten-stern", "laden-drachen", "laden-fledermaus", "halloween-fledermaus", "halloween-hexe", "halloween-besen", "laden-rakete", "meer-moewe", "wald-fee", "wald-eule", "wald-gluehwuermchen", "wald-drache", "wald-zauberstab", "wings", "balloon", "plane"],
+  rock: ["weltraum-mondauto", "weihnachten-schlitten", "laden-schneekugel", "laden-schaukel", "laden-kuerbiskutsche", "meer-schiff", "hof-traktor", "wald-kutsche", "firetruck", "dumptruck", "train"],
+  still: ["dino-vulkan", "dino-hoehle", "dino-nest", "weltraum-teleskop", "laden-weihnachtsmarkt", "laden-eisbahn", "weihnachten-lebkuchenhaus", "laden-zelt", "laden-rutsche", "laden-trampolin", "laden-spukhaus", "laden-leuchtturm", "laden-baumhaus", "laden-riesenrad", "laden-karussell", "wald-schloss", "hof-scheune", "dollhouse", "rainbow"] };
 const moveOf = (id) => Object.keys(STK_MOVE).find(k => STK_MOVE[k].includes(id)) || "breathe";
 let curIsland = "garten", night = false, wd = null, paradeToken = 0;
 const islandById = (id) => ISLANDS.find(i => i.id === id) || ISLANDS[0];
@@ -1969,7 +1990,7 @@ function renderIsland(isl) {
 const stkStyle = (q) => "left:" + q.x + "%;top:" + q.y + "%;z-index:" + Math.round(q.y) + ";--z:" + Math.round(10 + q.y * .6) + "px;--d:" + (0.7 + 0.5 * q.y / 100).toFixed(3);
 function stkHTML(id, q) {
   const mv = moveOf(id);
-  return '<button class="stk wdrag' + (mv === "fly" ? " flies" : "") + '" data-id="' + id + '" aria-label="' + esc((stickerSay(id) || {}).text || "") + '" style="' + stkStyle(q) + '">' +
+  return '<button class="stk wdrag' + (mv === "fly" ? " flies" : "") + (isGlitzer(id) ? " glitzer" : "") + '" data-id="' + id + '" aria-label="' + esc((stickerSay(id) || {}).text || "") + '" style="' + stkStyle(q) + '">' +
     '<span class="in"><img class="mv-' + mv + '" src="img/cut-' + id + '.webp" alt="" draggable="false" style="animation-delay:' + (-Math.random() * 4).toFixed(2) + 's"></span></button>';
 }
 function fxHTML(isl) {
@@ -2229,7 +2250,9 @@ function startVisit() {
   const isl = islandById(curIsland), fl = $("island")?.querySelector(".floaty");
   if (!isl.set || !fl || $("gardenScreen").hidden || V) return;
   if (wd || $("garden").classList.contains("design")) { visitT = setTimeout(startVisit, 4000); return; }   // she is busy: a bit later
-  const wants = visitWants(isl); if (!wants.length) return;
+  // from the second friend on, once a day, a friend may wish for three stickers with the same article (Neon round 2)
+  const quest = visitN >= 1 && state.progress.questDay !== today() && Math.random() < .6 ? questFor(isl) : null;
+  const wants = quest ? [""] : visitWants(isl); if (!wants.length) return;
   const kid = pick(VISITORS.filter(k => k !== lastKid)), want = pick(wants), left = Math.random() < .5;
   const sp = (VISIT_SPOTS[isl.id] || [[24, 58], [76, 58]])[left ? 0 : 1];
   lastKid = kid; visitN++;
@@ -2239,18 +2262,18 @@ function startVisit() {
   el.setAttribute("aria-label", kid);
   el.setAttribute("style", stkStyle(q));
   el.innerHTML = '<span class="vin"><img src="img/kid-' + kid + '.webp" alt="" draggable="false"></span>' +
-    '<span class="vwant"><img src="img/cut-' + want + '.webp" alt="" draggable="false"></span>';
+    (quest ? '<span class="vwant quest"><span class="qart ' + quest + '">' + quest + '</span><b class="qn">3</b></span>' : '<span class="vwant"><img src="img/cut-' + want + '.webp" alt="" draggable="false"></span>');
   fl.appendChild(el);
-  V = { el, kid, want, q, bored: 0 };
+  V = { el, kid, want, q, bored: 0, quest, got: [] };
   pop();
   // they hop in, then ask
   setTimeout(() => { if (V && V.el === el) { el.classList.add("asking"); askVisit(); } }, 1300);
-  V.bored = setTimeout(() => leaveVisit(false), 45000);
+  V.bored = setTimeout(() => leaveVisit(false), quest ? 90000 : 45000);
 }
 function askVisit() {
   if (!V || $("gardenScreen").hidden) return;
   retrigger(V.el.querySelector(".vwant"), "wiggle", 600);
-  say([C("k-" + V.kid + "-hilf"), stickerSay(V.want)]);
+  say(V.quest ? [C("k-" + V.kid + "-hilf"), C("q-" + V.kid + "-" + V.quest)] : [C("k-" + V.kid + "-hilf"), stickerSay(V.want)]);
 }
 function leaveVisit() {
   if (!V) return;
@@ -2269,8 +2292,8 @@ const visitAt = (e) => {
 // She dropped a sticker on the friend. The right one: it stands next to them and they say thank you.
 // Another one: it hops a bit away, the friend shakes their head, Mila names it and they ask again.
 function giveVisit(id, fromTray, el) {
-  const v = V, right = id === v.want, s = v.q.x < 50 ? 1 : -1;
-  const q = round1({ x: Math.max(3, Math.min(97, v.q.x + s * (right ? 11 : 19))), y: Math.min(yMax(islandRect()), v.q.y + (right ? 1.5 : 4)) });
+  const v = V, right = v.quest ? (stickerInfo(id) || {}).art === v.quest && !v.got.includes(id) : id === v.want, s = v.q.x < 50 ? 1 : -1;
+  const q = round1({ x: Math.max(3, Math.min(97, v.q.x + s * (right ? 11 + 8 * v.got.length : 19))), y: Math.min(yMax(islandRect()), v.q.y + (right ? 1.5 : 4)) });
   v.el.classList.remove("target");
   islandData(curIsland).s[id] = q;
   if (fromTray) {
@@ -2284,6 +2307,21 @@ function giveVisit(id, fromTray, el) {
   if (!right) {
     retrigger(v.el.querySelector(".vin"), "nope", 550);
     say([stickerSay(id)]).then(() => sleep(300)).then(() => { if (V === v) askVisit(); });
+    return;
+  }
+  if (v.quest) {
+    v.got.push(id); react(el, 0); chime();
+    const left = 3 - v.got.length, qn = v.el.querySelector(".qn"); if (qn) { qn.textContent = String(left); retrigger(qn, "wiggle", 600); }
+    if (left > 0) { say([stickerSay(id)]); return; }
+    // the wish is done: thank you, two stars, and one of her three stickers turns gold
+    clearTimeout(v.bored); state.progress.questDay = today();
+    v.el.classList.remove("asking"); v.el.classList.add("thanks");
+    retrigger(v.el.querySelector(".vin"), "happy", 1300); sparkle(v.el, 18); confetti();
+    const g = glitzerUp(v.got); if (g) $("island").querySelector('.stk[data-id="' + g + '"]')?.classList.add("glitzer");
+    const had2 = state.progress.stickers.length;
+    addStars(2); renderStars(); saveProgress();
+    if (state.progress.stickers.length > had2) { roundFresh = []; renderTray(); renderWorldBar(islandById(curIsland)); }
+    say([C("k-" + v.kid + "-danke"), C("q-danke")]).then(() => sleep(500)).then(() => { if (V === v) leaveVisit(); });
     return;
   }
   clearTimeout(v.bored);
@@ -2307,6 +2345,8 @@ $("gardenScreen").addEventListener("pointercancel", (e) => endWorldDrag(e, true)
 /* ---------- memory: find two pictures that live in the same house ---------- */
 const MEM_PAIRS = 8;
 function startMemory() {
+  const mn = state.progress.memN = (state.progress.memN || 0) + 1;
+  if (mn >= 4 && mn % 2 === 0 && startMemory2()) return;
   const pool = mixWords(Math.max(12, state.words.length), 4);
   const by = {}; for (const a of ARTS) by[a] = shuffle(pool.filter(w => w.article === a));
   // up to 8 pairs (16 cards); each article gets pairs in proportion to its words, at least one if it has any
@@ -2337,15 +2377,16 @@ $("mgrid").addEventListener("click", (e) => {
   const b = e.target.closest(".mcard"); if (!b || !M || M.lock) return;
   const i = Number(b.dataset.i);
   if (M.matched.has(i) || M.open.includes(i)) return;
-  const w = M.cards[i];
+  const cw = (k) => M.lv2 ? M.cards[k].w : M.cards[k], w = cw(i);
   b.classList.add("up"); pop();
-  say([W(w)]);
+  if (!M.lv2) say([W(w)]); else if (M.cards[i].kind === "pic") say([N(w)]);
   M.open.push(i);
   if (M.open.length < 2) return;
   M.lock = true;
-  const [x, y] = M.open, wx = M.cards[x], wy = M.cards[y];
+  const [x, y] = M.open, wx = cw(x), wy = cw(y);
   const cx = $("mgrid").children[x], cy = $("mgrid").children[y];
-  if (wx.article === wy.article) {
+  if (M.lv2 ? wx.id === wy.id && M.cards[x].kind !== M.cards[y].kind : wx.article === wy.article) {
+    if (M.lv2) say([W(wx)]);
     setTimeout(() => {
       M.matched.add(x); M.matched.add(y); M.open = []; M.found++; M.earned++;
       cx.classList.add("matched"); cy.classList.add("matched");
@@ -2362,7 +2403,7 @@ $("mgrid").addEventListener("click", (e) => {
 function finishMemory() {
   if (!M) return;
   const seen = new Set(), rows = [];
-  for (const w of M.cards) if (!seen.has(w.id)) { seen.add(w.id); rows.push({ w, mark: "" }); }
+  for (const c of M.cards) { const w = M.lv2 ? c.w : c; if (!seen.has(w.id)) { seen.add(w.id); rows.push({ w, mark: "" }); } }
   const earned = M.earned, grew = markDay(); logDay("g");
   M = null; lastActivity = "memory";
   state.progress.lastPlayed = today(); saveProgress();
@@ -2626,19 +2667,23 @@ function startBubbles() {
   // this week's words and her tricky older ones, with at least three words for every article
   const pool = mixWords(16, 6, (w) => ARTS.includes(w.article));
   for (const a of ARTS) { const have = pool.filter(w => w.article === a).length; if (have < 3) pool.push(...shuffle(bubbleWords().filter(w => w.article === a && !pool.includes(w))).slice(0, 3 - have)); }
-  B = { pool, rounds: shuffle([...ARTS]).filter(a => pool.some(w => w.article === a)), r: -1, got: 0, hits: 0, streak: 0, earned: 0,
+  // Schnell-Modus (Neon round 2): after she once popped five right in a row, every other game is fast, and halfway through a round
+  // the friend switches to another article; it gives two bonus stars at the end
+  const bn = state.progress.bubN = (state.progress.bubN || 0) + 1, fast = !!state.progress.bubFast && bn % 2 === 0;
+  B = { fast, pool, rounds: shuffle([...ARTS]).filter(a => pool.some(w => w.article === a)), r: -1, got: 0, hits: 0, streak: 0, earned: 0,
     popped: [], bubs: [], last: 0, next: 0, live: false, scored: new Set() };
   $("bfield").innerHTML = ""; $("bfriend").className = "bfriend intro";
   renderStars(); show("bubbles");
   const my = B; requestAnimationFrame(t => bubLoop(my, t));
-  say([C("f-hoer")]).then(() => { if (B === my) nextBubRound(); });
+  $("bubbles").classList.toggle("fast", fast);
+  say([C(fast ? "bl-schnell" : "f-hoer")]).then(() => { if (B === my) nextBubRound(); });
 }
 function renderBDots() {
   const a = B.rounds[B.r] || "";
   $("bdots").innerHTML = Array.from({ length: BUB_GOAL }, (_, i) => '<span class="dot' + (i < B.got ? " " + a : "") + (i === B.got ? " now" : "") + '"></span>').join("");
 }
 function nextBubRound() {
-  const b = B; b.r++; b.got = 0; b.live = false;
+  const b = B; b.r++; b.got = 0; b.live = false; b.sw = false;
   if (b.r >= b.rounds.length) return finishBubbles();
   const a = b.rounds[b.r], fr = $("bfriend");
   fr.querySelector(".orb").className = "orb " + a;
@@ -2663,7 +2708,7 @@ function spawnBubble(b, W, H) {
   // spread them out: start away from the bubbles that are still low on the screen
   let x = 0;
   for (let k = 0; k < 6; k++) { x = size / 2 + 10 + Math.random() * (W - size - 20); if (!live.some(o => o.y > H * .55 && Math.abs(o.x - x) < size)) break; }
-  const bb = { w, el, s: size, x, y: H + size / 2, vy: H / (7 - b.r * 1.3) * (0.9 + Math.random() * .2), amp: 10 + Math.random() * 16, f: 1 + Math.random(), ph: Math.random() * 6, done: false };
+  const bb = { w, el, s: size, x, y: H + size / 2, vy: H / (7 - b.r * 1.3) * (0.9 + Math.random() * .2) * (b.fast ? 1.35 : 1), amp: 10 + Math.random() * 16, f: 1 + Math.random(), ph: Math.random() * 6, done: false };
   el.style.translate = (x - size / 2) + "px " + (bb.y - size / 2) + "px";
   $("bfield").appendChild(el); b.bubs.push(bb);
 }
@@ -2671,8 +2716,8 @@ function bubLoop(b, t) {
   if (B !== b) return;
   const dt = b.last ? Math.min(.05, (t - b.last) / 1000) : 0; b.last = t;
   const F = $("bfield"), W = F.clientWidth, H = F.clientHeight;
-  if (b.live && t >= b.next && b.bubs.filter(x => !x.done).length < 3 + b.r) {
-    spawnBubble(b, W, H); b.next = t + (1250 - b.r * 220) * (0.8 + Math.random() * .4);
+  if (b.live && t >= b.next && b.bubs.filter(x => !x.done).length < 3 + b.r + (b.fast ? 1 : 0)) {
+    spawnBubble(b, W, H); b.next = t + (1250 - b.r * 220) * (0.8 + Math.random() * .4) * (b.fast ? .75 : 1);
   }
   for (const x of b.bubs) {
     if (x.done) continue;
@@ -2706,7 +2751,16 @@ $("bfield").addEventListener("pointerdown", (e) => {
     setTimeout(() => el.remove(), 320);
     say([W(bb.w)]);
     if (b.hits % 3 === 0) { addStars(); b.earned++; }
-    if (b.streak > 0 && b.streak % 5 === 0) { const c = $("bcombo"); c.textContent = "★ " + b.streak; restart(c, "show"); confetti(); }
+    if (b.streak > 0 && b.streak % 5 === 0) { const c = $("bcombo"); c.textContent = "★ " + b.streak; restart(c, "show"); confetti(); if (!state.progress.bubFast) { state.progress.bubFast = true; saveProgress(); } }
+    if (b.fast && !b.sw && b.got === 3 && b.got < BUB_GOAL) {   // switch: the friend now wants another article
+      const other = pick(ARTS.filter(x => x !== a && b.pool.some(w => w.article === x)));
+      if (other) {
+        b.sw = true; b.rounds[b.r] = other; b.live = false;
+        fr.querySelector(".orb").className = "orb " + other; $("blabel").className = "blabel " + other; $("blabel").textContent = other;
+        retrigger(fr, "nope", 400); sparkle(fr, 10);
+        say([C("bl-wechsel"), ART(other)]).then(() => { if (B === b) b.live = true; });
+      }
+    }
     renderBDots();
     if (b.got >= BUB_GOAL) {
       b.live = false;
@@ -2726,6 +2780,8 @@ function finishBubbles() {
   const b = B; if (!b) return;
   b.bubs.forEach(x => x.el.remove());
   const rows = b.popped.slice(0, 12).map(w => ({ w, mark: "ok" }));
+  if (b.fast) { addStars(2); b.earned += 2; }
+  $("bubbles").classList.remove("fast");
   const earned = b.earned, grew = markDay(); logDay("g");
   B = null; lastActivity = "bubbles";
   state.progress.lastPlayed = today(); saveProgress();
@@ -2926,8 +2982,10 @@ async function nextSent(first) {
   $("tpick").hidden = true; $("tNext").hidden = true;
   renderSentRow(); renderTDots(); restart($("trow"), "enter");
   if (first) { await say([C("f-saetze")]); if (T !== my) return; await sleep(300); }
-  await readAlong(false); if (T !== my) return;
-  await sleep(600); if (T !== my) return;
+  if ((state.progress.sentRounds || 0) < 2) {   // after two rounds she reads it herself (Mila's button still reads it)
+    await readAlong(false); if (T !== my) return;
+    await sleep(600); if (T !== my) return;
+  }
   // now the circles are empty: which colour goes here?
   T.phase = "fill"; T.filled = [!t.s.art, false];
   renderSentRow(); showPick();
@@ -2986,6 +3044,7 @@ $("trow").addEventListener("click", (e) => {
   else if (i === 1 || i === 4) { const part = i === 1 ? t.s : t.o; say([part.w ? N(part.w) : part.say]); }
 });
 function finishSent() {
+  state.progress.sentRounds = (state.progress.sentRounds || 0) + 1;
   const rows = T.list.map((t, i) => ({ w: t.o.w, mark: T.res[i] ? "ok" : "miss" }));
   const earned = T.earned, grew = markDay(); logDay("g");
   T = null; lastActivity = "sent";
@@ -3011,6 +3070,13 @@ const GLYPHS = {
   a: { w: 30, strokes: [[...arcPts(15, 75, 15, 25, Math.PI / 6, Math.PI / 6 + 2 * Math.PI, 28), [30, 50], [30, 100]]] },   // round the belly, then straight down on the right
   T: { w: 50, strokes: [[[25, 0], [25, 100]], [[0, 0], [50, 0]]] },   // down first, then the roof from left to right
   t: { w: 24, strokes: [[[6, 18], [6, 88], ...arcPts(16, 88, 10, 12, Math.PI, 1.5 * Math.PI, 8)], [[0, 50], [22, 50]]] },   // down with a little curl, then across
+  // b, p and d (Neon round 2, she mixes them up): the stick first, then the round part (B, P, D and b), or the belly first (d)
+  B: { w: 50, strokes: [[[0, 0], [0, 100]], [[0, 0], [24, 0], ...arcPts(24, 25, 20, 25, Math.PI / 2, -Math.PI / 2), [0, 50], [26, 50], ...arcPts(26, 75, 24, 25, Math.PI / 2, -Math.PI / 2), [0, 100]]] },
+  b: { w: 32, strokes: [[[0, 0], [0, 100]], [...arcPts(16, 75, 16, 25, Math.PI, -Math.PI, 28)]] },
+  P: { w: 46, strokes: [[[0, 0], [0, 100]], [[0, 0], [24, 0], ...arcPts(24, 25, 22, 25, Math.PI / 2, -Math.PI / 2), [0, 50]]] },
+  p: { w: 32, strokes: [[[0, 50], [0, 150]], [...arcPts(16, 75, 16, 25, Math.PI, -Math.PI, 28)]] },
+  D: { w: 54, strokes: [[[0, 0], [0, 100]], [[0, 0], [16, 0], ...arcPts(16, 50, 38, 50, Math.PI / 2, -Math.PI / 2, 20), [0, 100]]] },
+  d: { w: 32, strokes: [[...arcPts(16, 75, 16, 25, Math.PI / 6, Math.PI / 6 + 2 * Math.PI, 28)], [[32, 0], [32, 100]]] },
 };
 // Like at school, a letter ends right ON the line and never pokes over it: the strokes are drawn W_HALF thick on
 // each side, so the centre of every stroke is moved in by W_HALF from the top line, the middle line and the base line
@@ -3025,6 +3091,9 @@ const LETTERS = [
   { id: "l", up: "L", low: "l", word: "loewe" },
   { id: "a", up: "A", low: "a", word: "apfel" },
   { id: "t", up: "T", low: "t", word: "tanne" },
+  { id: "b", up: "B", low: "b", word: "birne" },
+  { id: "p", up: "P", low: "p", word: "pinsel" },
+  { id: "d", up: "D", low: "d", word: "dackel" },
 ];
 // sounds that are only in the letter games (not written in Schreiben)
 const LAUT_ONLY = [{ id: "sch", up: "Sch", low: "sch", word: "schal" }];
@@ -3576,7 +3645,7 @@ function openStories() {
 $("shelfList").addEventListener("click", (e) => {
   const b = e.target.closest(".scard"); if (!b) return;
   if (b.dataset.mk) { pop(); return startBook(); }
-  if (b.dataset.bk != null) { const bk = (state.progress.books || [])[Number(b.dataset.bk)]; if (bk) { pop(); show("mybookScreen"); renderStars(); bookRead(bk.h, bk.o, true); } return; }
+  if (b.dataset.bk != null) { const bk = (state.progress.books || [])[Number(b.dataset.bk)]; if (bk) { pop(); show("mybookScreen"); renderStars(); bookRead(bk.h, bk.o, true, bk.d); } return; }
   const st = state.stories.find(x => x.id === b.dataset.id); if (!st) return;
   pop(); bump(b); sparkle(b, 10);
   const go = () => { if (!$("shelf").hidden) startStory(st); };
@@ -3586,10 +3655,12 @@ function startStory(pick) {
   const st = pick || state.stories[state.stories.length - 1];
   if (!st) return;
   lastStoryId = st.id;
+  const seen = storyDone(st);   // "Ich lese selbst" is for stories she has heard before
   // The "!" on the story button means "a story she hasn't opened yet": opening it is enough, she doesn't have to finish it.
   if (!storyDone(st)) { (state.progress.storiesSeen || (state.progress.storiesSeen = [])).push(st.id); state.progress.storySeen = st.id; saveProgress(); }
   if (st.sprite) loadClip(st.sprite.file, true);
-  ST = { st, i: 0, done: {}, step: null };
+  ST = { st, i: 0, done: {}, step: null, self: false };
+  $("sSelf").hidden = !seen; $("sSelf").classList.remove("on"); $("sSelf").setAttribute("aria-pressed", "false");
   renderStars(); show("story"); showPage();
 }
 // A page: Mila reads, then the kids say their own lines, then (sometimes) something to do:
@@ -3608,6 +3679,8 @@ function showPage() {
   $("sPrev").disabled = ST.i === 0;
   ST.step = null;
   $("squiz").hidden = true; $("snav").hidden = false;
+  $("stext").classList.toggle("self", !!ST.self);
+  if (ST.self) { sylDots($("stext").querySelector(".snarr")); return; }   // she reads; Mila waits to be tapped
   const my = ST, idx = ST.i, here = () => ST === my && ST.i === idx;
   readPage().then(async () => {
     for (const s of STEPS) {
@@ -4568,7 +4641,7 @@ async function startSch() {
   stopAudio(); slMicStop(); show("schScreen"); renderStars();
   phonStart();
   // St and Sp words are new: one of each may be met today (within the daily two), then only the ones she knows play
-  const fresh = [...canMeet(shuffle(ST_WORDS), 1), ...canMeet(shuffle(SP_WORDS), 1)].slice(0, NEW_PER_DAY - newToday());
+  const fresh = [...canMeet(shuffle(ST_WORDS), 1), ...canMeet(shuffle(SP_WORDS), 1)].slice(0, newPerDay() - newToday());
   if (fresh.length) await meetWords(fresh);
   const pick = (ids, n, kind) => shuffle(ids.filter(isKnown)).slice(0, n).map(id => ({ id, sch: kind !== "s", kind }));
   const st = pick(ST_WORDS, 2, "st"), sp = pick(SP_WORDS, 2, "sp");
@@ -5001,15 +5074,17 @@ const SB_SCENES = [
 ];
 const sbKey = (t) => "sb-" + norm(t.replace(/ /g, "-").replace(/\./g, ""));
 const sbWho = (t) => t.split(" ist ")[0];
-function sbHTML(t) {
-  return t.replace(/\.$/, "").split(" ").map(x => {
+function sbHTML(t, pro) {
+  return t.replace(/\.$/, "").split(" ").map((x, i, arr) => {
+    if (SB_PLACE[x] && pro) return '<span class="reb word">' + esc(x) + (i === arr.length - 1 ? "." : "") + "</span>";
     if (SB_PLACE[x]) { const w = findWord(SB_PLACE[x]); return '<span class="reb" aria-label="' + esc(x) + '">' + (w ? faceHTML(w) : esc(x)) + "</span>"; }
     return SB_NAMES.includes(x) ? '<span class="nm">' + esc(x) + "</span>" : "<span>" + esc(x) + "</span>";
-  }).join("") + "<span>.</span>";
+  }).join("") + (pro && SB_PLACE[t.replace(/\.$/, "").split(" ").pop()] ? "" : "<span>.</span>");
 }
 function startSb() {
   stopAudio(); show("sbScreen"); renderStars(); bumpPlayed("sb");
-  SB = { list: shuffle(SB_SCENES).slice(0, 6), i: 0, res: {}, earned: 0, phase: "" };
+  // Profi-Modus (Neon round 2): after a round with 5 of 6 right, the places are written words and the ears wait for a miss
+  SB = { list: shuffle(SB_SCENES).slice(0, 6), i: 0, res: {}, earned: 0, phase: "", pro: !!state.progress.sbPro };
   sbNext(true);
 }
 function sbDotsDraw() { $("sbDots").innerHTML = SB.list.map((_, i) => '<span class="dot ' + (i in SB.res ? (SB.res[i] ? "ok" : "miss") : "") + (i === SB.i ? " now" : "") + '"></span>').join(""); }
@@ -5019,10 +5094,11 @@ function sbNext(first) {
   SB.tries = 0; SB.phase = "ask";
   SB.rows = shuffle([right, ...wrong]);
   $("sbPic").innerHTML = '<img src="img/sb-' + id + '.webp" alt="" draggable="false">'; restart($("sbPic"), "enter");
-  $("sbRows").innerHTML = SB.rows.map((t, k) => '<div class="sbrow enter" style="--d:' + (k * 0.08) + 's" data-k="' + k + '"><button class="sbbox" aria-label="Ankreuzen"></button><span class="sbtxt">' + sbHTML(t) +
+  $("sbRows").innerHTML = SB.rows.map((t, k) => '<div class="sbrow enter" style="--d:' + (k * 0.08) + 's" data-k="' + k + '"><button class="sbbox" aria-label="Ankreuzen"></button><span class="sbtxt">' + sbHTML(t, SB.pro) +
     '</span><button class="sbear" aria-label="Vorlesen">👂</button></div>').join("");
+  $("sbRows").classList.toggle("pro", SB.pro);
   $("sbNext").hidden = true; sbDotsDraw();
-  if (first) say([C("sb-intro")]);
+  if (first) say([C(SB.pro ? "sb-profi" : "sb-intro")]);
 }
 async function sbRead(k) {
   const row = $("sbRows").children[k]; if (!row) return;
@@ -5034,7 +5110,7 @@ async function sbAnswer(k, box) {
   const my = SB, t = SB.rows[k], [, right] = SB.list[SB.i];
   if (t !== right) {
     boop(); box.textContent = "✗"; box.classList.add("miss"); setTimeout(() => { if (box.isConnected) { box.textContent = ""; box.classList.remove("miss"); } }, 900);
-    SB.tries++;
+    SB.tries++; $("sbRows").classList.remove("pro");
     const place = sbWho(t) === sbWho(right);   // same who: im / am is wrong
     const hint = place ? [C("sb-ort"), C(/ im /.test(right) ? "sb-im" : "sb-am")] : [C("sb-wer")];
     if (SB.tries >= 2) $("sbRows").children[SB.rows.indexOf(right)].querySelector(".sbbox").classList.add("hint");
@@ -5050,6 +5126,8 @@ async function sbAnswer(k, box) {
 }
 function sbDone() {
   const rows = SB.list.map(([id], i) => ({ html: '<span class="tile"><img class="pic" src="img/sb-' + id + '.webp" alt="" style="object-fit:cover"></span>', mark: SB.res[i] ? "ok" : "miss" }));
+  const nRight = Object.values(SB.res).filter(Boolean).length;
+  if (nRight >= 5) state.progress.sbPro = true; else if (SB.pro && nRight < 3) state.progress.sbPro = false;
   const earned = SB.earned, grew = markDay(); logDay("g");
   SB = null; lastActivity = "sb"; state.progress.lastPlayed = today(); saveProgress();
   fanfare(); showDone(earned, rows, stickersNow(), quizDue(), grew);
@@ -5077,7 +5155,9 @@ let lastSil = null;
 function phonLog(k, ok) { k = String(k || "").toLowerCase(); if (!/^[a-zäöüß]{1,3}$/.test(k)) return; const m = state.progress.phon = state.progress.phon || {}; const r = m[k] = m[k] || [0, 0]; r[ok ? 0 : 1]++; saveProgress(); }
 function silLog(x, ok) { const m = state.progress.sil = state.progress.sil || {}; const r = m[x] = m[x] || [0, 0]; r[ok ? 0 : 1]++; saveProgress(); }
 function startSil(mode) {
-  stopAudio(); show("silScreen"); renderStars();
+  if (RD_MODES.includes(mode)) return startRd(mode);
+  stopAudio(); show("silScreen"); renderStars(); RD = null;
+  $("bauStage").hidden = $("liesStage").hidden = true;
   SY = { phase: "pick" };
   if (mode) return silPick(mode);
   $("silStage").hidden = true; $("silPickBox").hidden = false; $("silDots").innerHTML = "";
@@ -5157,7 +5237,7 @@ function silDone() {
   SY = null; lastActivity = "sil"; state.progress.lastPlayed = today(); saveProgress();
   fanfare(); showDone(earned, rows, stickersNow(), quizDue(), grew);
 }
-$("silPickBox").addEventListener("click", (e) => { const b = e.target.closest(".wtile"); if (b && SY && SY.phase === "pick") { pop(); silPick(b.dataset.mode); } });
+$("silPickBox").addEventListener("click", (e) => { const b = e.target.closest(".wtile"); if (!b) return; if (RD_MODES.includes(b.dataset.mode)) { pop(); return startRd(b.dataset.mode); } if (SY && SY.phase === "pick") { pop(); silPick(b.dataset.mode); } });
 $("silBtns").addEventListener("click", (e) => { const b = e.target.closest(".silbtn"); if (b) silAnswer(b); });
 $("silCard").addEventListener("click", () => { if (SY && SY.list && SY.list[SY.i]) say(silSay(SY.list[SY.i])); });
 $("silListen").addEventListener("click", () => { if (SY && SY.list && SY.list[SY.i]) say(silSay(SY.list[SY.i])); else if (SY) say([C("sil-intro")]); });
@@ -5172,7 +5252,7 @@ let ROOM = null;   // the room she came from: the home buttons take her back the
 const ROOM_SAY = { woerter: "door-woerter", lesen: "door-lesen", welt: "door-welt", laute: "door-laute" };
 const ROOM_NAME = { woerter: "Wörter", lesen: "Lesen & Laute", welt: "Meine Welt", laute: "Laute hören" };
 function openRoom(r) {
-  ROOM = r;
+  ROOM = r; $("plBtn").hidden = !plOpen() || plPool().length < 4;
   for (const el of document.querySelectorAll("#roomScreen .room")) el.hidden = el.dataset.room !== r;
   $("roomTitle").textContent = ROOM_NAME[r]; $("roomScreen").dataset.room = r;
   renderHome(); renderStars(); show("roomScreen");
@@ -5199,6 +5279,8 @@ const TODAY_WORDS = ["practice", "quiz", "bubbles", "memory", "max", "hear", "ju
 const TODAY_FOCUS = {
   sil: { acts: ["sil"], img: "img/ic-silben.webp", go: () => startSil("sil") },
   anl: { acts: ["sil"], img: "img/ic-laute.webp", go: () => startSil("anl") },
+  bau: { acts: ["sil"], img: "img/ic-silben.webp", go: () => startRd("bau") },
+  lies: { acts: ["sil"], img: "img/ic-lesen.webp", go: () => startRd("lies") },
   laut: { acts: ["laut", "pos", "det"], img: "img/ic-wohoer.webp", go: () => $("lautBtn").click() },
   write: { acts: ["write"], img: "img/ic-schreiben.webp", go: () => $("writeBtn").click() },
   sent: { acts: ["sent"], img: "img/ic-saetze.webp", go: () => $("sentBtn").click() },
@@ -5210,7 +5292,7 @@ function todayFocus() {
   const f = state.settings.focus;
   if (f && TODAY_FOCUS[f]) return f;
   const day = Math.floor(Date.parse(today()) / 864e5);
-  const turn = silTricky() >= 2 ? ["sil", "anl", "sil", "laut"] : ["sil", "anl", "laut"];
+  const turn = silTricky() >= 2 ? ["sil", "bau", "sil", "lies", "anl", "laut"] : ["sil", "bau", "anl", "lies", "laut"];
   return turn[day % turn.length];
 }
 function todayPlan() {
@@ -5323,8 +5405,8 @@ async function startZoo() {
   const known = (a) => ZOO[a].filter(isKnown);
   const order = ["drache", "fuchs", "katze"].sort((x, y) => known(x).length - known(y).length);
   // the button pictures (Buch, Fuchs) are met first, then one more word per animal while today's two last
-  const fresh = canMeet(["buch", "fuchs"], NEW_PER_DAY - newToday());
-  for (const a of order) { const f = canMeet(shuffle(ZOO[a]).filter(x => !fresh.includes(x)), 1); if (f.length && fresh.length < NEW_PER_DAY - newToday()) fresh.push(f[0]); }
+  const fresh = canMeet(["buch", "fuchs"], newPerDay() - newToday());
+  for (const a of order) { const f = canMeet(shuffle(ZOO[a]).filter(x => !fresh.includes(x)), 1); if (f.length && fresh.length < newPerDay() - newToday()) fresh.push(f[0]); }
   if (fresh.length) await meetWords(fresh);
   // each button shows the same picture the game uses for its word (some words have more than one picture in the app)
   for (const b of $("zooAnimals").children) { const w = findWord(ZOO_ANCHOR[b.dataset.a]); if (w) b.innerHTML = faceHTML(w); }
@@ -5576,8 +5658,8 @@ function bookThings(h) {
   restart($("mbPick"), "enter");
   say([C("bk-was")]);
 }
-function bookRead(h, objs, saved) {
-  MB = { step: "read", h, list: objs.map(o => makeSent(h, o)).filter(Boolean), i: 0, saved };
+function bookRead(h, objs, saved, d) {
+  MB = { step: "read", h, list: objs.map(o => makeSent(h, o)).filter(Boolean), i: 0, saved, d: d || today() };
   $("mbPick").hidden = true; $("mbPage").hidden = false;
   for (const t of MB.list) if (SENT_T["ss-" + t.s.id + "-" + t.o.id]) loadClip(sentFile("ss-" + t.s.id + "-" + t.o.id));
   bookPage(true);
@@ -5585,15 +5667,21 @@ function bookRead(h, objs, saved) {
 async function bookPage(first) {
   const my = MB, t = MB.list[MB.i];
   $("mbTitle").textContent = "Seite " + (MB.i + 1) + " von " + MB.list.length;
-  $("mbNext").hidden = true;
+  $("mbNext").hidden = true; $("mbMic").hidden = true;
   $("mbBig").innerHTML = picHTML(t.o); restart($("mbPage"), "enter");
   renderSentRow($("mbRow"), $("mbText"), t, [true, true], false);
   const alive = () => MB === my && !$("mybookScreen").hidden;
   if (first) { await say([C("bk-lies")]); if (!alive()) return; }
   await sayLit(t, $("mbRow"), $("mbText"), alive, true); if (!alive()) return;   // her turn: each part lights up
   await sleep(500); if (!alive()) return;
-  await sayLit(t, $("mbRow"), $("mbText"), alive, false); if (!alive()) return;  // then Mila reads it
+  const hers = MB.saved ? await mbGet(mbKey()) : null; if (!alive()) return;
+  if (hers) await mbPlay(hers);   // a page she read in herself: her own voice
+  else await sayLit(t, $("mbRow"), $("mbText"), alive, false);   // then Mila reads it
+  if (!alive()) return;
   $("mbNext").hidden = false; bump($("mbNext"));
+  if (state.settings.record !== false && typeof MediaRecorder !== "undefined" && navigator.mediaDevices) {
+    $("mbMic").hidden = false; if (MB.i === 0 && !hers) say([C("mb-dran")]);
+  }
 }
 async function bookDone() {
   const my = MB;
@@ -5618,6 +5706,289 @@ $("mbPick").addEventListener("click", (e) => {
 });
 $("mbNext").addEventListener("click", () => { if (!MB || MB.step !== "read") return; pop(); MB.i++; if (MB.i >= MB.list.length) bookDone(); else bookPage(false); });
 $("mbBig").addEventListener("click", () => { if (MB && MB.step === "read") { const my = MB; sayLit(MB.list[MB.i], $("mbRow"), $("mbText"), () => MB === my, false); } });
+
+
+/* ---------- Neon round 2 (Ohad, 2026-12-08: "All six") ----------
+   The reading ladder lives in the Silben screen as four more modes:
+   - Silben-Bau: a picture word she knows, Mila says it, she taps its syllables in order (one card is extra). The syllables are
+     coloured blue and red in turn, like the Silbenmethode at school.
+   - Lies das Wort: one written word with its syllables coloured, three pictures. Mila stays quiet; the ear is the backup
+     (no star then). A right tap: Mila says the word with its article.
+   - Wort-Werkstatt: a picture and its sounds as tiles (from LAUT_WORDS / LESEN_WORDS) plus one tricky extra (b for p, ei for ie);
+     she taps them into the slots in order.
+   - Eins & Viele: one thing or three of them; Mila says "die Ente" or "die Enten" and she taps the picture. The plural is
+     always die. It opens once she has learned 25 words. */
+const SYL = { lama: "La-ma", lupe: "Lu-pe", sofa: "So-fa", taxi: "Ta-xi", igel: "I-gel", tafel: "Ta-fel", tiger: "Ti-ger", auto: "Au-to", ente: "En-te",
+  tulpe: "Tul-pe", tasse: "Tas-se", teller: "Tel-ler", treppe: "Trep-pe", tinte: "Tin-te", tanne: "Tan-ne", lampe: "Lam-pe", ampel: "Am-pel", insel: "In-sel",
+  kiste: "Kis-te", birne: "Bir-ne", blume: "Blu-me", leiter: "Lei-ter", eimer: "Ei-mer", affe: "Af-fe", tasche: "Ta-sche", apfel: "Ap-fel", sonne: "Son-ne",
+  socke: "So-cke", suppe: "Sup-pe", schaukel: "Schau-kel", muschel: "Mu-schel", messer: "Mes-ser", iglu: "Ig-lu", mantel: "Man-tel", pinsel: "Pin-sel",
+  dackel: "Da-ckel", brille: "Bril-le", ameise: "A-mei-se", tomate: "To-ma-te", telefon: "Te-le-fon", elefant: "E-le-fant", banane: "Ba-na-ne", loewe: "Lö-we",
+  salami: "Sa-la-mi", murmel: "Mur-mel", flasche: "Fla-sche", teppich: "Tep-pich", schlitten: "Schlit-ten", spinne: "Spin-ne", spiegel: "Spie-gel",
+  spaten: "Spa-ten", stiefel: "Stie-fel", radio: "Ra-di-o",
+  hut: "Hut", tor: "Tor", tee: "Tee", tisch: "Tisch", topf: "Topf", turm: "Turm", bett: "Bett", maus: "Maus", ball: "Ball", mond: "Mond", fisch: "Fisch",
+  hand: "Hand", arm: "Arm", tuer: "Tür", helm: "Helm", wurm: "Wurm", schal: "Schal", schuh: "Schuh", stern: "Stern", stuhl: "Stuhl", stift: "Stift",
+  lamm: "Lamm", gras: "Gras", ast: "Ast", seil: "Seil", frosch: "Frosch", milch: "Milch", mund: "Mund" };
+const RD_MODES = ["bau", "lies", "ww", "pl"];
+const sylOf = (id) => { const s = SYL[id], w = findWord(id); return s && w && s.replace(/-/g, "") === w.noun ? s.split("-") : null; };
+const rdPool = (min) => Object.keys(SYL).map(id => ({ id, syl: sylOf(id), w: findWord(id) })).filter(t => t.syl && t.syl.length >= min && isKnown(t.id) && N(t.w).key);
+const sylHTML = (syl) => syl.map((s, k) => '<span class="sy s' + (k % 2 + 1) + '">' + esc(s) + "</span>").join("");
+const PLURALS = [["ente", "Enten"], ["tomate", "Tomaten"], ["tulpe", "Tulpen"], ["tasse", "Tassen"], ["hut", "Hüte"], ["auto", "Autos"], ["topf", "Töpfe"],
+  ["tiger", "Tiger"], ["elefant", "Elefanten"], ["teller", "Teller"], ["tisch", "Tische"], ["turm", "Türme"]];
+// the "many" pictures that were checked against their words (count three, same thing as the card)
+const PL_READY = new Set(["ente", "tomate", "tulpe", "tasse", "hut", "auto", "topf", "elefant", "teller", "tisch", "turm"]);
+function plOpen() { return allWords().filter(learned).length >= 25; }
+const plPool = () => PLURALS.filter(([id]) => PL_READY.has(id) && isKnown(id) && findWord(id) && N(findWord(id)).key);
+// the tricky extra tile in the Wort-Werkstatt: a sound that looks or sounds close to one in the word
+const WW_TRICK = { b: "p", p: "b", d: "t", t: "d", m: "n", n: "m", e: "i", i: "e", a: "o", o: "a", u: "o", au: "eu", ei: "ie", ie: "ei", sch: "s", s: "sch",
+  l: "r", r: "l", f: "w", w: "f", k: "g", g: "k", ll: "l", ss: "s", mm: "m", nn: "n", tt: "t", ü: "u", ö: "o", ä: "a" };
+const keepCase = (src, x) => src[0] === src[0].toUpperCase() && src[0] !== src[0].toLowerCase() ? x[0].toUpperCase() + x.slice(1) : x;
+let RD = null;
+function rdList(mode) {
+  if (mode === "bau") {
+    const pool = shuffle(rdPool(2)), all = pool.flatMap(t => t.syl.slice(1));
+    return pool.slice(0, 6).map(t => {
+      const low = t.syl.map(s => s.toLowerCase()), d = shuffle(all).find(s => !low.includes(s.toLowerCase())) || "ka";
+      return { w: t.w, parts: t.syl, opts: shuffle([...t.syl, d]) };
+    });
+  }
+  if (mode === "ww") {
+    const pool = shuffle(detPool().filter(t => t.parts.length >= 3 && t.parts.length <= 5));
+    return pool.slice(0, 6).map(t => {
+      const low = t.parts.map(p => p.toLowerCase());
+      const src = shuffle(t.parts.filter(p => WW_TRICK[p.toLowerCase()] && !low.includes(WW_TRICK[p.toLowerCase()]))).sort((a, b) => ("bpd".includes(b.toLowerCase()) ? 1 : 0) - ("bpd".includes(a.toLowerCase()) ? 1 : 0))[0];
+      const d = src ? keepCase(src, WW_TRICK[src.toLowerCase()]) : "e";
+      return { w: t.w, parts: t.parts, opts: shuffle([...t.parts, d]) };
+    });
+  }
+  if (mode === "lies") {
+    const pool = shuffle(rdPool(1));
+    return pool.slice(0, 8).map(t => {
+      const others = pool.filter(o => o.id !== t.id);
+      const same = others.filter(o => o.w.noun[0] === t.w.noun[0]);   // one picture that starts like it, so she has to read on
+      const d1 = shuffle(same)[0] || others[0], d2 = shuffle(others.filter(o => o !== d1))[0];
+      return { w: t.w, syl: t.syl, opts: shuffle([t.w, d1.w, d2.w]) };
+    });
+  }
+  const pl = shuffle(plPool()).slice(0, 6);
+  const many = shuffle(pl.map((_, i) => i % 2 === 0));
+  return pl.map(([id, noun], i) => ({ w: findWord(id), id, noun, many: many[i], opts: shuffle(["one", "many"]) }));
+}
+const rdSay = (q) => RD.mode === "pl" ? [q.many ? C("pl-" + q.id) : W(q.w)] : RD.mode === "lies" ? [] : [N(q.w)];
+const RD_INTRO = { bau: "rd-bau", lies: "rd-lies", ww: "rd-ww", pl: "rd-pl" };
+function startRd(mode) {
+  stopAudio(); show("silScreen"); renderStars(); SY = null;
+  const list = rdList(mode);
+  if (list.length < 3) { RD = null; $("silPickBox").hidden = false; $("silStage").hidden = $("bauStage").hidden = $("liesStage").hidden = true; return; }
+  lastSil = mode; bumpPlayed(mode);
+  RD = { mode, list, i: 0, res: {}, earned: 0, phase: "" };
+  $("silPickBox").hidden = true; $("silStage").hidden = true;
+  rdNext(true);
+}
+function rdDots() { $("silDots").innerHTML = RD.list.map((_, i) => '<span class="dot ' + (i in RD.res ? (RD.res[i] ? "ok" : "miss") : "") + (i === RD.i ? " now" : "") + '"></span>').join(""); }
+function rdNext(first) {
+  if (RD.i >= RD.list.length) return rdDone();
+  const q = RD.list[RD.i], build = RD.mode === "bau" || RD.mode === "ww";
+  q.tries = 0; q.at = 0; q.heard = false; RD.phase = "ask";
+  $("bauStage").hidden = !build; $("liesStage").hidden = build;
+  if (build) {
+    $("bauStage").classList.toggle("ww", RD.mode === "ww");
+    $("bauPic").innerHTML = faceHTML(q.w); restart($("bauPic"), "enter");
+    $("bauSlots").innerHTML = q.parts.map(() => '<span class="bslot"></span>').join("");
+    $("bauCards").innerHTML = q.opts.map((o, k) => '<button class="bcard enter" style="--d:' + (k * 0.06) + 's" data-k="' + k + '">' + esc(o) + "</button>").join("");
+    $("bauNext").hidden = true;
+  } else {
+    const pl = RD.mode === "pl";
+    $("liesStage").classList.toggle("pl", pl);
+    $("liesWord").innerHTML = pl ? '<span class="detq">👂</span>' : '<span class="lw">' + sylHTML(q.syl) + "</span>";
+    restart($("liesWord"), "enter");
+    $("liesPics").innerHTML = q.opts.map((o, k) => {
+      const inner = pl ? (o === "many" ? '<span class="tile"><img class="pic" src="img/pl-' + q.id + '.webp" alt=""></span>' : faceHTML(q.w)) : faceHTML(o);
+      return '<button class="lpic enter" style="--d:' + (k * 0.08) + 's" data-o="' + esc(pl ? o : o.id) + '">' + inner + "</button>";
+    }).join("");
+    $("liesNext").hidden = true;
+  }
+  rdDots();
+  const s = rdSay(q);
+  if (first) say([C(RD_INTRO[RD.mode]), ...s]); else if (s.length) say(s);
+}
+async function rdRight(q, el) {
+  const my = RD;
+  RD.phase = "busy"; chime(); sparkle(el, 14);
+  RD.res[RD.i] = q.tries === 0 && !q.heard; if (RD.res[RD.i]) { RD.earned++; addStars(); }
+  rdDots();
+  await say(RD.mode === "lies" ? [W(q.w)] : RD.mode === "pl" ? [C("sil-ja"), ...rdSay(q)] : [C("sil-ja"), N(q.w)]); if (RD !== my) return;
+  RD.phase = "next"; const nx = $(RD.mode === "bau" || RD.mode === "ww" ? "bauNext" : "liesNext"); nx.hidden = false; bump(nx);
+}
+async function rdMiss(q, el, again) {
+  const my = RD;
+  boop(); retrigger(el, "miss", 500); q.tries++;
+  RD.phase = "busy"; await say([C("sil-nochmal"), ...again]); if (RD === my) RD.phase = "ask";
+}
+$("bauCards").addEventListener("click", (e) => {
+  const b = e.target.closest(".bcard"); if (!b || !RD || RD.phase !== "ask" || b.disabled) return;
+  const q = RD.list[RD.i], need = q.parts[q.at];
+  if (b.textContent !== need) {
+    if (q.tries >= 1) [...$("bauCards").children].find(c => !c.disabled && c.textContent === need)?.classList.add("hint");
+    return rdMiss(q, b, [N(q.w)]);
+  }
+  pop(); b.disabled = true; b.classList.remove("hint"); b.classList.add("used");
+  const slot = $("bauSlots").children[q.at];
+  slot.textContent = need; slot.className = "bslot full" + (RD.mode === "bau" ? " sy s" + (q.at % 2 + 1) : ""); restart(slot, "pop");
+  if (RD.mode === "bau" && SIL_OK.has(need.toLowerCase())) say([C("sil-" + need.toLowerCase())]);
+  q.at++;
+  if (q.at >= q.parts.length) rdRight(q, $("bauSlots"));
+});
+$("liesPics").addEventListener("click", (e) => {
+  const b = e.target.closest(".lpic"); if (!b || !RD || RD.phase !== "ask") return;
+  const q = RD.list[RD.i], ok = RD.mode === "pl" ? (b.dataset.o === "many") === q.many : b.dataset.o === q.w.id;
+  if (!ok) {
+    if (q.tries >= 1) [...$("liesPics").children].find(c => RD.mode === "pl" ? (c.dataset.o === "many") === q.many : c.dataset.o === q.w.id)?.classList.add("hint");
+    return rdMiss(q, b, rdSay(q));
+  }
+  b.classList.add("right");
+  if (RD.mode === "pl") $("liesWord").innerHTML = '<span class="lw"><span class="art die">die</span> ' + esc(q.many ? q.noun : q.w.noun) + "</span>";
+  rdRight(q, b);
+});
+const rdAgain = () => { if (!RD || !RD.list[RD.i]) return; const q = RD.list[RD.i]; if (RD.mode === "lies") { q.heard = true; say([N(q.w)]); } else say(rdSay(q)); };
+$("bauPic").addEventListener("click", rdAgain);
+$("bauListen").addEventListener("click", rdAgain);
+$("liesEar").addEventListener("click", () => { pop(); rdAgain(); });
+$("liesWord").addEventListener("click", () => { if (RD && RD.mode === "pl") rdAgain(); });
+for (const id of ["bauNext", "liesNext"]) $(id).addEventListener("click", () => { if (RD && RD.phase === "next") { pop(); RD.i++; rdNext(); } });
+function rdDone() {
+  const rows = RD.list.map((q, i) => ({ html: RD.mode === "pl" && q.many ? '<span class="tile"><img class="pic" src="img/pl-' + q.id + '.webp" alt=""></span>' : faceHTML(q.w), mark: RD.res[i] ? "ok" : "miss" }));
+  const earned = RD.earned, grew = markDay(); logDay("g");
+  RD = null; lastActivity = "sil"; state.progress.lastPlayed = today(); saveProgress();
+  fanfare(); showDone(earned, rows, stickersNow(), quizDue(), grew);
+}
+$("plBtn").addEventListener("click", () => { pop(); startRd("pl"); });
+
+/* Memory level 2 (Neon: fewer hints): from her fourth Memory on, every other game pairs a picture with its written word
+   (the article in its colour). Flipping a word card stays quiet: she reads it. */
+function startMemory2() {
+  const ws = shuffle(mixWords(Math.max(12, state.words.length), 4)).filter((w, i, a) => N(w).key && a.findIndex(x => x.id === w.id) === i).slice(0, 6);
+  if (ws.length < 4) return false;
+  const cards = shuffle(ws.flatMap(w => [{ w, kind: "pic" }, { w, kind: "txt" }]));
+  M = { cards, open: [], matched: new Set(), pairs: ws.length, found: 0, earned: 0, lock: false, lv2: true };
+  const cols = 4, rows = Math.ceil(cards.length / cols);
+  $("mgrid").style.gridTemplateColumns = "repeat(" + cols + ",minmax(0,1fr))";
+  $("mgrid").style.width = "min(100%, 760px, calc((100vh - 170px) * " + (cols / rows).toFixed(2) + "))";
+  $("mgrid").innerHTML = cards.map((c, i) => '<button class="mcard deal lv2" data-i="' + i + '" style="animation-delay:' + (i * 0.05) + 's"><span class="in"><span class="f back">★</span><span class="f front">' +
+    (c.kind === "pic" ? faceHTML(c.w) : '<span class="mword"><span class="art ' + c.w.article + '">' + c.w.article + "</span><span>" + esc(c.w.noun) + "</span></span>") + "</span></span></button>").join("");
+  renderMDots(); renderStars(); show("memory");
+  say([C("mem-lesen")]);
+  return true;
+}
+
+/* Glitzer stickers: once a set is complete, its stickers can turn gold. A Glitzer comes on the same 30-star track when there is
+   no sticker left to win, for a quiz with no mistakes, and as the thank-you for a friend's wish (Wunsch-Auftrag). */
+function isGlitzer(id) { return (state.progress.glitzer || []).includes(id); }
+function glitzerUp(pref) {
+  const got = state.progress.stickers, g = state.progress.glitzer || (state.progress.glitzer = []);
+  const done = allSets().filter(t => t.ids.every(id => got.includes(id))).flatMap(t => t.ids);
+  const cand = (pref && pref.length ? pref : done).filter(id => got.includes(id) && !g.includes(id));
+  if (!cand.length) return null;
+  const id = pick(cand); g.push(id); return id;
+}
+function glitzerToast(id) {
+  document.querySelector(".stoast")?.remove();
+  const t = document.createElement("div");
+  t.className = "stoast glitzer"; t.innerHTML = '<img src="img/stk-' + id + '.webp" alt=""><span>Glitzer!</span>';
+  document.body.appendChild(t);
+  chime(); setTimeout(() => sparkle(t, 18), 350); say([C("gl-neu"), stickerSay(id)]);
+  setTimeout(() => t.remove(), 3000);
+}
+// a friend's wish: three stickers with the same article, from this island or the tray
+function questFor(isl) {
+  const here = islandData(isl.id).s, tray = new Set(trayIds());
+  const mine = state.progress.stickers.concat(ownedWelt()).filter(id => here[id] || tray.has(id));
+  const arts = ARTS.filter(a => mine.filter(id => (stickerInfo(id) || {}).art === a).length >= 3);
+  return arts.length ? pick(arts) : null;
+}
+
+/* Ich lese selbst: a story she has seen before, without Mila reading. Dots sit under the vowels (one dot, one syllable);
+   tapping a word with its article says it, tapping Mila reads the page. */
+function sylDots(el) {
+  if (!el) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+  for (const n of nodes) {
+    const t = n.nodeValue; if (!/[aeiouäöüy]/i.test(t)) continue;
+    // each word in its own unbreakable span: lines break only at spaces, never inside a word
+    const dots = (w) => w.split(/(qu|ie|ei|ai|au|eu|äu|aa|ee|oo|[aeiouäöüy])/i).map((p, k) => k % 2 && !/^qu$/i.test(p) ? '<span class="sk">' + esc(p) + "</span>" : esc(p)).join("");
+    const f = document.createElement("span"); f.className = "sylw";
+    f.innerHTML = t.split(/(\s+)/).map((w, k) => k % 2 || !w ? esc(w) : '<span class="syw">' + dots(w) + "</span>").join("");
+    n.replaceWith(f);
+  }
+}
+$("sSelf").addEventListener("click", () => {
+  if (!ST) return;
+  pop(); stopAudio(); ST.self = !ST.self; $("sSelf").classList.toggle("on", ST.self); $("sSelf").setAttribute("aria-pressed", String(ST.self));
+  showPage();
+  if (ST.self) say([C("st-selbst")]);
+});
+$("stext").addEventListener("click", (e) => {
+  if (!ST || !ST.self) return;
+  const nb = e.target.closest(".nb"); if (!nb) return;
+  const noun = nb.textContent.trim().split(/\s+/).slice(1).join(" ").replace(/[^A-Za-zÄÖÜäöüß-]/g, "");
+  const w = findWord(norm(noun));
+  if (w && W(w).key) { nb.classList.add("hi"); setTimeout(() => nb.classList.remove("hi"), 700); say([W(w)]); }
+});
+
+/* Mein Buch in her own voice: after Mila reads a page she can record herself (the mic, tap again to stop). Her pages are kept
+   on this device (IndexedDB "derdiedas.mybook"); opening the book from the shelf plays her voice instead of Mila's. */
+let mbDb = null, mbAudio = null;
+function mbOpen() {
+  if (mbDb) return mbDb;
+  mbDb = new Promise((res, rej) => {
+    try { const r = indexedDB.open("derdiedas.mybook", 1); r.onupgradeneeded = () => r.result.createObjectStore("pages", { keyPath: "k" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+    catch (e) { rej(e); }
+  }).catch(() => null);
+  return mbDb;
+}
+async function mbGet(k) {
+  const db = await mbOpen(); if (!db) return null;
+  return new Promise(res => { try { const r = db.transaction("pages").objectStore("pages").get(k); r.onsuccess = () => res(r.result ? r.result.blob : null); r.onerror = () => res(null); } catch (e) { res(null); } });
+}
+async function mbPut(k, blob) {
+  const db = await mbOpen(); if (!db) return;
+  return new Promise(res => { try { const tx = db.transaction("pages", "readwrite"); tx.objectStore("pages").put({ k, blob, d: today() }); tx.oncomplete = () => res(); tx.onerror = () => res(); } catch (e) { res(); } });
+}
+function mbPlay(blob) {
+  return new Promise(res => {
+    try {
+      if (mbAudio) mbAudio.pause();
+      const a = mbAudio = new Audio(URL.createObjectURL(blob)), end = () => { clearTimeout(t); res(); };
+      const t = setTimeout(end, 15000); a.onended = end; a.onerror = end; a.play().catch(end);
+    } catch (e) { res(); }
+  });
+}
+const mbKey = () => MB.h + "|" + MB.list.map(t => t.o.id).join(",") + "|" + MB.d + "#" + MB.i;
+async function mbRecord() {
+  if (!MB || MB.step !== "read") return;
+  if (MB.rec) { if (MB.stopRec) MB.stopRec(); return; }
+  const my = MB, key = mbKey(), btn = $("mbMic");
+  MB.rec = true; stopAudio(); btn.classList.add("rec"); tone([880], "sine", .08);
+  try {
+    audioMode("play-and-record");
+    const tr = micStream && micStream.getAudioTracks()[0];
+    if (!tr || tr.readyState === "ended") micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [], rec = new MediaRecorder(micStream);
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => rec.onstop = r);
+    rec.start(); my.stopRec = () => { try { if (rec.state !== "inactive") rec.stop(); } catch (e) {} };
+    setTimeout(my.stopRec, 9000);
+    await done; releaseMic();
+    const blob = new Blob(chunks, { type: rec.mimeType || "audio/mp4" });
+    btn.classList.remove("rec");
+    if (blob.size > 800) { await mbPut(key, blob); chime(); sparkle(btn, 12); await mbPlay(blob); if (MB === my) await say([C("mb-toll")]); }
+  } catch (e) { micStat.err = "Mein Buch: " + ((e && e.message) || e); releaseMic(); btn.classList.remove("rec"); }
+  my.rec = false; my.stopRec = null;
+}
+$("mbMic").addEventListener("click", () => { pop(); mbRecord(); });
+
+/* Save backup: everything she has (progress, settings, word lists) as one JSON text, to download or copy, and to paste back. */
+function backupJSON() { return JSON.stringify({ app: "derdiedas", v: 1, saved: new Date().toISOString(), words: state.words, bank: state.bank, settings: state.settings, progress: state.progress }); }
 
 /* ---------- this week's list (data/words.json) and stories (data/stories.json) ---------- */
 // Claude updates these files when you send a photo of the school list; a newer version replaces the word list once.
@@ -5713,7 +6084,7 @@ function renderGrown() {
     '<p class="small" style="margin-top:8px">Yellow dots count her right answers in a row for each word, in every game (the first answer to a word in each round counts). After ' + MASTERED + ' in a row the word is learned: it gets a star on the home screen and stops repeating, and comes back for a quick check after 4 days, then 7, 14 and 30. A mistake starts the count again. You can change the number under Progress.</p></section>' +
     (state.bank.length ? '<section><h3>Older words (' + state.bank.length + ')</h3><ul class="list">' + state.bank.map(w => wordRow(w, "")).join("").replace(/data-act="del"/g, 'data-act="delbank"') + '</ul><p class="small" style="margin-top:8px">Words from earlier weeks. Up to ' + REVIEW_SLOTS + ' come back in every practice round: the ones she missed first, the ones she knows only now and then.</p></section>' : "") +
     '<section><h3>New words (' + met.length + " met, " + waiting.length + " still to come)</h3>" +
-      '<p class="small">Picture words that are not from her school lists come slowly: Mila shows one on a “Neue Wörter!” card first, at most ' + NEW_PER_DAY + " a day, and only then is it used in the games.</p>" +
+      '<p class="small">Picture words that are not from her school lists come slowly: Mila shows one on a “Neue Wörter!” card first, at most ' + newPerDay() + " a day, and only then is it used in the games.</p>" +
       (met.length ? '<p style="margin-top:8px">' + met.map(([id]) => { const w = findWord(id); return w ? '<span class="chip ' + w.article + '" style="display:inline-block;padding:2px 10px;margin:2px">' + w.article + " " + esc(w.noun) + "</span>" : ""; }).join(" ") + "</p>" : "") +
       (waiting.length ? '<p class="small" style="margin-top:6px">Still to come: ' + waiting.map(w => esc(w.noun)).join(", ") + ".</p>" : "") + "</section>" +
     '<section><h3>Add a word</h3><div class="addrow">' +
@@ -5747,11 +6118,13 @@ function renderGrown() {
       [3, 4, 5].map(n => '<option value="' + n + '"' + (MASTERED === n ? " selected" : "") + ">" + n + " right answers in a row</option>").join("") +
       '</select>' +
       '<label for="firstSel">Say the answer first</label><select id="firstSel">' +
-      '<option value="always"' + (state.settings.sayFirst !== "new" ? " selected" : "") + '>Always</option>' +
+      '<option value="smart"' + (state.settings.sayFirst === "smart" ? " selected" : "") + '>Only while a word is new, then just the word (she picks der, die or das)</option>' +
+      '<option value="always"' + (state.settings.sayFirst === "always" ? " selected" : "") + '>Always</option>' +
       '<option value="new"' + (state.settings.sayFirst === "new" ? " selected" : "") + '>Only for new words, then she remembers it herself</option>' +
       '</select>' +
+      '<label for="newSel">New picture words a day</label><select id="newSel">' + [2, 4, 6].map(n => '<option value="' + n + '"' + (newPerDay() === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select>" +
       '<label for="focusSel">This week\'s focus (the middle game on Mila\'s path)</label><select id="focusSel">' +
-      [["", "Mila picks (Silben, Anlaute, Wo hörst du?)"], ["sil", "Silben"], ["anl", "Anlaute"], ["laut", "Wo hörst du?"], ["write", "Schreiben"], ["sent", "Sätze"], ["sch", "Sch-Lok"], ["echo", "Echo"]].map(([v, n]) => '<option value="' + v + '"' + ((state.settings.focus || "") === v ? " selected" : "") + ">" + n + "</option>").join("") +
+      [["", "Mila picks (Silben, Silben-Bau, Anlaute, Lies das Wort, Wo hörst du?)"], ["sil", "Silben"], ["bau", "Silben-Bau"], ["lies", "Lies das Wort"], ["anl", "Anlaute"], ["laut", "Wo hörst du?"], ["write", "Schreiben"], ["sent", "Sätze"], ["sch", "Sch-Lok"], ["echo", "Echo"]].map(([v, n]) => '<option value="' + v + '"' + ((state.settings.focus || "") === v ? " selected" : "") + ">" + n + "</option>").join("") +
       '</select>' +
       '<label for="warmSel">Colour warm-up before practice</label><select id="warmSel"><option value="on"' + (state.settings.warmup === true ? " selected" : "") + '>On (6 quick taps on blue/red/yellow)</option><option value="off"' + (state.settings.warmup !== true ? " selected" : "") + '>Off</option>' +
       '</select>' +
@@ -5762,6 +6135,10 @@ function renderGrown() {
       '<label for="mustSel">Must speak before next word</label><select id="mustSel"><option value="on"' + (state.settings.mustSpeak !== false ? " selected" : "") + '>Yes</option><option value="off"' + (state.settings.mustSpeak === false ? " selected" : "") + '>No</option>' +
       '</select>' +
     "</div></section>" +
+    '<section><h3>Save a backup</h3><p class="small">Keeps her stars, stickers, books and progress safe. Download the file (or copy the text) and keep it. To bring it back, paste it below.</p><div class="settings" style="margin-top:10px">' +
+      '<button class="btn" data-act="export">Download backup</button><button class="btn" data-act="copybk">Copy backup</button>' +
+      '<textarea id="impBox" rows="3" placeholder="Paste a backup here"></textarea>' +
+      '<button class="btn' + (armed === "import" ? " armed" : "") + '" data-act="import">' + (armed === "import" ? "Tap again: replace her progress with this backup" : "Load backup") + "</button></div></section>" +
     '<section class="danger-zone"><h3>Start over</h3><p class="small">Clears her stars, stickers and progress on this device. The word lists stay.</p><div class="settings" style="margin-top:10px">' +
       '<button class="btn danger' + (armed === "reset" ? " armed" : "") + '" data-act="reset">' + (armed === "reset" ? "Tap again: clear stars, stickers and progress" : "Reset progress") + "</button></div>" + "</section>") +
     tab("help",
@@ -5782,6 +6159,7 @@ function renderGrown() {
   $("learnSel").addEventListener("change", (e) => { state.settings.learnAfter = Number(e.target.value); syncLearn(); saveWords(); const y = $("grown").scrollTop; renderGrown(); $("grown").scrollTop = y; renderHome(); });
   $("voiceSel")?.addEventListener("change", (e) => { try { localStorage.setItem(LS_VOICE, e.target.value); } catch {} pickVoice(); say("der Hund"); });
   $("firstSel").addEventListener("change", (e) => { state.settings.sayFirst = e.target.value; saveWords(); });
+  $("newSel").addEventListener("change", (e) => { state.settings.newPerDay = Number(e.target.value); saveWords(); });
   $("focusSel").addEventListener("change", (e) => {
     state.settings.focus = e.target.value || null; saveWords();
     const t = state.progress.today; if (t && t.d === today() && !t.done[1]) { t.s[1] = todayFocus(); saveProgress(); renderToday(); }
@@ -5902,7 +6280,7 @@ function addOne() {
 $("sheet").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const act = b.dataset.act;
-  if (act !== "newlist" && act !== "reset") armed = "";
+  if (act !== "newlist" && act !== "reset" && act !== "import") armed = "";
   if (act === "close") return closeGrown();
   if (act === "gate") { if (b.dataset.ok === "1") { gateOk = true; renderGrown(); } else renderGate(); return; }
   if (act === "art") { addArt = b.dataset.a; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === addArt)); return; }
@@ -5929,6 +6307,26 @@ $("sheet").addEventListener("click", async (e) => {
     for (const w of out) { const i = state.words.findIndex(x => x.id === norm(w.noun)); if (i >= 0) state.words.splice(i, 1); state.words.push(w); }
     state.sample = false;
     await commitWords((act === "newlist" ? "New list: " : "Added ") + out.length + " words." + (bad.length ? " Skipped: " + bad.join(", ") : ""));
+    return;
+  }
+  if (act === "export" || act === "copybk") {
+    const j = backupJSON();
+    if (act === "copybk") { try { await navigator.clipboard.writeText(j); flash("Backup copied. Paste it into a note or a message to yourself."); } catch (err) { flash("Could not copy here. Use Download backup.", true); } return; }
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([j], { type: "application/json" })); a.download = "derdiedas-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); flash("Backup downloaded."); }
+    catch (err) { flash("Could not download here. Use Copy backup.", true); }
+    return;
+  }
+  if (act === "import") {
+    const txt = ($("impBox").value || "").trim(); let d = null;
+    try { d = JSON.parse(txt); } catch (err) {}
+    if (!d || typeof d !== "object" || !d.progress || typeof d.progress !== "object") { armed = ""; flash("That is not a backup from this app.", true); return; }
+    if (armed !== "import") { armed = "import"; renderGrown(); $("impBox").value = txt; return; }
+    armed = "";
+    state.progress = normalizeProgress(d.progress);
+    if (d.settings && typeof d.settings === "object") { state.settings = { ...state.settings, ...d.settings }; fixPace(); syncLearn(); }
+    if (Array.isArray(d.words) && d.words.length) state.words = normalizeWords(d.words);
+    if (Array.isArray(d.bank)) state.bank = normalizeWords(d.bank);
+    saveProgress(); saveWords(); renderGrown(); renderHome(); flash("Backup loaded.");
     return;
   }
   if (act === "reset") {
