@@ -410,13 +410,51 @@ function needsPractice(w) {
   return "";
 }
 
+/* ---------- keeping her progress safe (Ohad, 2026-12-08: "we don't delete her progress, but we take it into account") ----------
+   Her progress only grows: words met, stickers, days, sessions, stories, books. Stars go down in the Laden, so they are not
+   counted. A save that would shrink it a lot is a bug, never her, so it is refused. Only the grown-ups' Reset, Load backup
+   and Restore may shrink it (allowShrink). Every day the heaviest save of the day is kept as a snapshot (last 7 days),
+   in localStorage and, in the iPad app, in the native store too. Grown-ups → Settings can bring any of them back. */
+function progressWeight(p) {
+  if (!p || typeof p !== "object") return 0;
+  const n = (x) => Array.isArray(x) ? x.length : (x && typeof x === "object" ? Object.keys(x).length : 0);
+  return n(p.words) + n(p.stickers) + n(p.days) + (Number(p.sessions) || 0) + n(p.storiesSeen) + n(p.books) + n(p.glitzer) + n(p.met);
+}
+let peakWeight = 0, allowShrink = false;
+// what is already on this device, read before anything runs: a bug that saves before loading (the round-1 boot bug) is caught too
+let storedWeight = (() => { try { const d = JSON.parse(localStorage.getItem(LS_KEY) || "null"); return progressWeight(d && d.progress); } catch { return 0; } })();
+function shrinkBlocked() {
+  const w = progressWeight(state.progress);
+  if (allowShrink) { peakWeight = storedWeight = w; return false; }
+  const top = Math.max(peakWeight, storedWeight);
+  if (top > 5 && w < top * 0.6) { console.warn("save refused: her progress would shrink from", top, "to", w); return true; }
+  storedWeight = w;
+  if (w > peakWeight) peakWeight = w;
+  return false;
+}
+const SNAP_KEY = "derdiedas.snaps";
+function snapGet() { try { const a = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x.j === "string" && typeof x.d === "string") : []; } catch { return []; } }
+let snapAt = 0;
+function snapKeep(json) {
+  const now = Date.now(), d = today(), w = progressWeight(state.progress);
+  let a = snapGet(); const i = a.findIndex(x => x.d === d);
+  if (i >= 0 && (now - snapAt < 120000 || w < (a[i].w || 0))) return;   // at most every 2 minutes, and never a lighter copy over a heavier one
+  snapAt = now;
+  if (i >= 0) a[i] = { d, w, j: json }; else a.push({ d, w, j: json });
+  a = a.sort((x, y) => x.d < y.d ? -1 : 1).slice(-7);
+  for (let keep = a.length; keep > 0; keep--) { try { localStorage.setItem(SNAP_KEY, JSON.stringify(a.slice(-keep))); break; } catch {} }
+  const c = nativeRead && nativeStore(); if (c) c.nativePromise("SaveStore", "set", { key: SNAP_KEY, value: JSON.stringify(a) }).catch(() => {});
+}
+function saveJSON() { return JSON.stringify({ words: state.words, bank: state.bank, settings: state.settings, sample: state.sample, progress: state.progress, saved: Date.now() }); }
+
 /* ---------- local fallback storage ---------- */
 function lsGet() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch { return null; } }
 function lsSet() {
   if (!state.progressLoaded) return;   // never write before the saved state is read: boot renders Home (and builds today's path) first
-  const json = JSON.stringify({ words: state.words, bank: state.bank, settings: state.settings, sample: state.sample, progress: state.progress, saved: Date.now() });
+  if (shrinkBlocked()) return;
+  const json = saveJSON();
   try { localStorage.setItem(LS_KEY, json); } catch {}
-  nativeSave(json);
+  nativeSave(json); snapKeep(json);
 }
 // In the iPad app iOS can empty the web storage (her islands and stickers were lost after an app update), so the app also
 // keeps the save in its own settings (SaveStore in SceneDelegate.swift). At start the newer of the two copies wins.
@@ -442,8 +480,18 @@ async function restoreNative() {
   const copy = r && typeof r.value === "string" ? r.value : null;
   let mine = null; try { mine = localStorage.getItem(LS_KEY); } catch {}
   const at = (j) => { try { return Number(JSON.parse(j).saved) || 0; } catch { return -1; } };
-  if (copy && at(copy) >= 0 && (!mine || at(copy) > at(mine))) { try { localStorage.setItem(LS_KEY, copy); } catch {} }
-  else if (mine && (!copy || at(mine) > at(copy))) nativeSave(mine);
+  const wt = (j) => { try { return progressWeight(JSON.parse(j).progress); } catch { return 0; } };
+  // the newer copy wins, unless it lost most of her progress: then the fuller one wins
+  let useCopy = copy && at(copy) >= 0 && (!mine || at(copy) > at(mine));
+  if (copy && mine && at(copy) >= 0) { const wc = wt(copy), wm = wt(mine); if (useCopy && wm > 5 && wc < wm * 0.6) useCopy = false; else if (!useCopy && wc > 5 && wm < wc * 0.6) useCopy = true; }
+  if (useCopy) { try { localStorage.setItem(LS_KEY, copy); } catch {} }
+  else if (mine && (!copy || at(mine) !== at(copy))) nativeSave(mine);
+  // snapshots: keep whichever list holds more days
+  try {
+    const rs = await Promise.race([c.nativePromise("SaveStore", "get", { key: SNAP_KEY }), sleep(3000).then(() => null)]);
+    const ns = rs && typeof rs.value === "string" ? JSON.parse(rs.value) : null;
+    if (Array.isArray(ns) && ns.length > snapGet().length) localStorage.setItem(SNAP_KEY, rs.value);
+  } catch {}
 }
 function loadLocal() {
   const d = lsGet();
@@ -454,6 +502,8 @@ function loadLocal() {
   } else {
     state.words = normalizeWords(SAMPLE); state.sample = true;
   }
+  // nothing saved here, but a snapshot is: then she can be brought back (Grown-ups → Settings)
+  peakWeight = progressWeight(state.progress);
   state.wordsLoaded = true; state.progressLoaded = true;
 }
 
@@ -462,6 +512,8 @@ let progSaving = false, progDirty = false;
 async function saveProgress() {
   if (!state.progressLoaded) return;
   if (state.mode !== "online") { lsSet(); return; }
+  if (shrinkBlocked()) return;
+  snapKeep(saveJSON());
   if (progSaving) { progDirty = true; return; }
   progSaving = true;
   try { await state.db.doc("progress/main").set(clone(state.progress)); }
@@ -6138,7 +6190,13 @@ function renderGrown() {
     '<section><h3>Save a backup</h3><p class="small">Keeps her stars, stickers, books and progress safe. Download the file (or copy the text) and keep it. To bring it back, paste it below.</p><div class="settings" style="margin-top:10px">' +
       '<button class="btn" data-act="export">Download backup</button><button class="btn" data-act="copybk">Copy backup</button>' +
       '<textarea id="impBox" rows="3" placeholder="Paste a backup here"></textarea>' +
-      '<button class="btn' + (armed === "import" ? " armed" : "") + '" data-act="import">' + (armed === "import" ? "Tap again: replace her progress with this backup" : "Load backup") + "</button></div></section>" +
+      '<button class="btn' + (armed === "import" ? " armed" : "") + '" data-act="import">' + (armed === "import" ? "Tap again: replace her progress with this backup" : "Load backup") + "</button></div>" +
+      '<h3 style="margin-top:16px">Saved copies on this device</h3><p class="small">A copy of her progress is kept every day she plays (the last 7 days). Tap one to bring it back.</p><div class="settings" style="margin-top:10px">' +
+      (snapGet().map((sn, i) => { let p = null; try { p = JSON.parse(sn.j).progress || {}; } catch { p = {}; }
+        const learnedN = Object.values(p.words || {}).filter(x => (x && x.box || 0) >= MASTERED).length;
+        const label = sn.d + ": " + (p.stars || 0) + " stars, " + (p.stickers || []).length + " stickers, " + learnedN + " words learned";
+        return '<button class="btn' + (armed === "snap" + i ? " armed" : "") + '" data-act="snap" data-i="' + i + '">' + (armed === "snap" + i ? "Tap again: go back to " + esc(sn.d) : esc(label)) + "</button>"; }).reverse().join("") || '<p class="small">None yet.</p>') +
+      "</div></section>" +
     '<section class="danger-zone"><h3>Start over</h3><p class="small">Clears her stars, stickers and progress on this device. The word lists stay.</p><div class="settings" style="margin-top:10px">' +
       '<button class="btn danger' + (armed === "reset" ? " armed" : "") + '" data-act="reset">' + (armed === "reset" ? "Tap again: clear stars, stickers and progress" : "Reset progress") + "</button></div>" + "</section>") +
     tab("help",
@@ -6280,7 +6338,7 @@ function addOne() {
 $("sheet").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const act = b.dataset.act;
-  if (act !== "newlist" && act !== "reset" && act !== "import") armed = "";
+  if (act !== "newlist" && act !== "reset" && act !== "import" && act !== "snap") armed = "";
   if (act === "close") return closeGrown();
   if (act === "gate") { if (b.dataset.ok === "1") { gateOk = true; renderGrown(); } else renderGate(); return; }
   if (act === "art") { addArt = b.dataset.a; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.a === addArt)); return; }
@@ -6322,16 +6380,30 @@ $("sheet").addEventListener("click", async (e) => {
     if (!d || typeof d !== "object" || !d.progress || typeof d.progress !== "object") { armed = ""; flash("That is not a backup from this app.", true); return; }
     if (armed !== "import") { armed = "import"; renderGrown(); $("impBox").value = txt; return; }
     armed = "";
+    allowShrink = true;
     state.progress = normalizeProgress(d.progress);
     if (d.settings && typeof d.settings === "object") { state.settings = { ...state.settings, ...d.settings }; fixPace(); syncLearn(); }
     if (Array.isArray(d.words) && d.words.length) state.words = normalizeWords(d.words);
     if (Array.isArray(d.bank)) state.bank = normalizeWords(d.bank);
-    saveProgress(); saveWords(); renderGrown(); renderHome(); flash("Backup loaded.");
+    await saveProgress(); await saveWords(); allowShrink = false; renderGrown(); renderHome(); flash("Backup loaded.");
+    return;
+  }
+  if (act === "snap") {
+    const sn = snapGet()[Number(b.dataset.i)]; if (!sn) return;
+    if (armed !== "snap" + b.dataset.i) { armed = "snap" + b.dataset.i; renderGrown(); return; }
+    armed = ""; let d = null; try { d = JSON.parse(sn.j); } catch {}
+    if (!d || !d.progress) { flash("That copy could not be read.", true); return; }
+    allowShrink = true;
+    state.progress = normalizeProgress(d.progress);
+    if (d.settings && typeof d.settings === "object") { state.settings = { ...state.settings, ...d.settings }; fixPace(); syncLearn(); }
+    if (Array.isArray(d.words) && d.words.length) state.words = normalizeWords(d.words);
+    if (Array.isArray(d.bank)) state.bank = normalizeWords(d.bank);
+    await saveProgress(); await saveWords(); allowShrink = false; renderGrown(); renderHome(); flash("Progress from " + sn.d + " is back.");
     return;
   }
   if (act === "reset") {
     if (armed !== "reset") { armed = "reset"; renderGrown(); return; }
-    armed = ""; state.progress = blankProgress(); saveProgress(); renderGrown(); return;
+    armed = ""; snapKeep(saveJSON()); state.progress = blankProgress(); allowShrink = true; await saveProgress(); allowShrink = false; renderGrown(); return;
   }
 });
 $("gearBtn").addEventListener("click", openGrown);
@@ -6348,7 +6420,7 @@ renderHome();
   let db = null;
   try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch { db = null; }
   if (!db) { state.mode = "local"; await restoreNative(); loadLocal(); renderHome(); applyDataFiles(); if (grownOpen) renderGrown(); return; }
-  state.db = db; state.mode = "online";
+  state.db = db; state.mode = "online"; storedWeight = 0;   // online the cloud copy counts, not an old copy on this device
   const onErr = (e) => { state.dbError = "Online storage stopped responding. Reload the page."; console.warn(e); if (grownOpen) renderGrown(); };
   db.doc("lists/current").onSnapshot((snap) => {
     const d = snap.exists ? snap.data() : null;
@@ -6363,7 +6435,7 @@ renderHome();
   }, onErr);
   db.doc("progress/main").onSnapshot((snap) => {
     if (progSaving || busy() || snap.metadata.hasPendingWrites) return;
-    state.progress = normalizeProgress(snap.exists ? snap.data() : null); state.progressLoaded = true;
+    state.progress = normalizeProgress(snap.exists ? snap.data() : null); state.progressLoaded = true; peakWeight = progressWeight(state.progress);
     renderHome();
     if (grownOpen && !document.activeElement?.matches?.("input,textarea,select")) renderGrown();
   }, onErr);
