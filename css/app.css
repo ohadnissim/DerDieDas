@@ -1377,8 +1377,8 @@ circle.inked{fill:#8E3FC7;stroke:none}
 .vwant.wiggle{animation:wiggle .6s ease}
 .garden.night .visit .vin img{filter:brightness(.78) drop-shadow(0 7px 5px rgba(0,0,0,.35))}
 /* the sticker she is pulling out of the tray */
-.ghost{position:fixed;z-index:50;left:0;top:0;pointer-events:none;transform-origin:50% 100%;will-change:transform}
-.ghost img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 16px rgba(60,30,40,.32));animation:peel .25s cubic-bezier(.3,1.6,.5,1) both}
+.stkghost{position:fixed;z-index:50;left:0;top:0;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+.stkghost img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 16px rgba(60,30,40,.32));animation:peel .25s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes peel{from{transform:scale(.7) rotate(8deg)}to{transform:scale(1.1) rotate(-5deg)}}
 /* the tray with the stickers she hasn't placed yet */
 .tray{position:absolute;z-index:6;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
