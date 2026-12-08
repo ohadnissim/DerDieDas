@@ -290,6 +290,29 @@ already exists in `gen/`: move the old takes aside first. No lettering in pictur
   next time her voice plays instead of Mila's second read. Not yet tried on the iPad microphone.
 - Lines: packs `pk-r2` (80 clips) and `pk-r2b`.
 
+## Neon round 3 (2026-12-08, Ohad: "build neon round 3, all six")
+- **Syllables:** pk-sil2 adds Pi, Ta, Te, To, Le, Ne, Pe (cut from "Pi." carrier takes, scored against the round-2 syllables
+  in phon.js). Be, Bo, Po, Me, Se still were not clear enough: they stay out of SIL_OK until a better take. Easy rounds use
+  e and o too now.
+- **Reading tiers:** progress.read = { wordId: [right, wrong] } from Lies das Wort and Silben-Bau. Missed words come first,
+  then short ones (2 syllables, 3 after 5 mastered words, any after 12), mastered last. Wrong cards are b/p/d look-alikes.
+  The grown-ups report lists words she reads well and words still tricky.
+- **Silben-Schreiben:** five tiles under the letters in Schreiben (ba pa da, bu pu du, ma mi la, Mila Mia Mil, Mama Lama Auto).
+  Each item is traced full, then on dots. New glyphs u, o, e; wordGlyph() joins letters.
+- **Insel-Runde:** on an island where she has won 6+ of its stickers, a play button opens Lesen, Test or Memory with those
+  sticker words only (stkWord(), STK_SYL syllables). Sticker words never write school-word progress or the reading log.
+- **Wort-Kombis** (Wörter room): WK_LIST, 13 real compounds whose two parts are both known words (Sonne + Blume, Haus + Tür,
+  Mond + Auto ...). No compound picture exists, so the new word shows as its emoji (Mondauto uses its sticker). The last
+  word sets the article. The tile shows only when 4+ pairs have both parts known.
+- **Echt oder Quatsch?** (Lesen room): EQ_LIST, 8 true and 8 silly sentences, one known word each. No picture until she
+  answers; Mila reads it only after the answer (or on a second tap of her face).
+- **Heute mit Mila:** step 1 rotates by day (Üben, Memory, Blasen, Üben, Stimmt das?, Hör mal); any words game ticks it.
+- **Satz & Bild:** 13 more scenes from story pictures (4th item = picture path), each checked by eye against its sentence;
+  two candidates (Mia am Turm, Max am Tor) were dropped because the picture did not show it. New places include auf, unter,
+  in der, an der. progress.sbSeen keeps the last 12 scenes so new ones come first. A scene only plays if all 3 sentences
+  are recorded.
+- Mila's new lines: pk-r3.
+
 ## Files
 `index.html` is the markup only; styles are `css/app.css`, the app is `js/app.js` (one classic script, no build step;
 `PACKS`, `CLIP_TEXT`, `LADEN`, `SB_SCENES` and the word lists live there). `tools/make_week.py` edits `js/app.js`.
