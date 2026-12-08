@@ -1974,7 +1974,7 @@ function openGarden(pref) {
 }
 function goIsland(id) {
   const isl = islandById(id);
-  paradeToken++; wd = null; document.querySelector(".ghost")?.remove(); clearVisit();
+  paradeToken++; wd = null; document.querySelector(".stkghost")?.remove(); clearVisit();
   curIsland = isl.id; state.progress.lastIsland = isl.id;
   const g = $("garden");
   g.style.background = isl.sky; g.classList.toggle("night", night); $("nightBtn").classList.toggle("on", night);
@@ -2185,7 +2185,7 @@ $("gardenScreen").addEventListener("pointermove", (e) => {
     if (wd.kind === "tray") {
       document.querySelector("#gardenScreen .hand")?.remove();
       wd.src.classList.add("taken");
-      const g = document.createElement("div"); g.className = "ghost"; g.innerHTML = '<img src="img/cut-' + wd.id + '.webp" alt="">';
+      const g = document.createElement("div"); g.className = "stkghost"; g.innerHTML = '<img src="img/cut-' + wd.id + '.webp" alt="">';
       document.body.appendChild(g); wd.ghost = g; pop();
     } else {
       if (Math.abs(dx) + Math.abs(dy) < 8) return;
