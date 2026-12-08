@@ -336,6 +336,18 @@ when they change, so phones don't keep an old copy.
   generated while she plays; new heroes or things need their Sätze recordings first.
 
 ## Saved progress
+**Ohad, 2026-12-08: "Make sure please, that despite all the changes and upgrades, we don't delete her progress, but we take
+it into account."** Every change keeps what she has earned and builds on it (new games unlock from her learned words,
+Glitzer comes after her full album, hints fade by her own boxes). Four guards, keep all of them:
+- **Before every PR**: `node tools/progress_safety_test.js` loads a full save through the app's own `normalizeProgress` and
+  fails if any field is dropped or changed. A new progress field goes into `normalizeProgress` AND into the test's save.
+- **No save before loading**: `lsSet` / `saveProgress` wait for `state.progressLoaded` (round-1 boot bug, hotfix #47).
+- **No shrinking save**: `progressWeight()` counts what only grows (words met, stickers, days, sessions, stories, books,
+  Glitzer, met words; not stars, they are spent in the Laden). `shrinkBlocked()` refuses a save under 60% of the most she
+  had this session or of the copy already on the device. Only Reset, Load backup and Restore set `allowShrink`. At start in
+  the iPad app the newer copy wins unless it lost most of her progress (`restoreNative`).
+- **Daily copies**: `snapKeep()` keeps the fullest save of each day, last 7 days, in `derdiedas.snaps` and the native store.
+  Grown-ups → Settings → Saved copies brings one back (two taps). Reset takes a copy first.
 - On the website and in the iPad app her progress lives in `localStorage` (`derdiedas.local.v1`). In the app iOS can empty
   that, so the app also keeps the save natively: `SaveStore` in `app/ios/App/App/SceneDelegate.swift` (UserDefaults),
   written right after every save and read at start, and the newer copy wins (`saved` stamp).
