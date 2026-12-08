@@ -4402,6 +4402,269 @@
      }
     }
    ]
+  },
+  {
+   "id": "story19",
+   "title": "Die Weihnachtsparty!",
+   "cover": "img/story19-1.webp",
+   "titleAudio": "t-story19",
+   "sprite": {
+    "file": "sp-story19",
+    "map": {
+     "t-story19": [
+      0.3,
+      1.566
+     ],
+     "story19-1": [
+      2.166,
+      4.51
+     ],
+     "story19-2": [
+      6.976,
+      3.379
+     ],
+     "story19-3": [
+      10.655,
+      3.301
+     ],
+     "story19-4": [
+      14.256,
+      5.695
+     ],
+     "sf19-telefon": [
+      20.251,
+      1.553
+     ],
+     "story19-5": [
+      22.103,
+      3.823
+     ],
+     "story19-6": [
+      26.226,
+      3.192
+     ],
+     "story19-7": [
+      29.718,
+      4.559
+     ],
+     "sf19-tuer": [
+      34.577,
+      2.004
+     ],
+     "story19-8": [
+      36.881,
+      3.156
+     ],
+     "sq19-topf": [
+      40.336,
+      1.185
+     ],
+     "story19-9": [
+      41.821,
+      4.07
+     ],
+     "story19-10": [
+      46.191,
+      5.943
+     ],
+     "sk19-1a": [
+      52.434,
+      5.309
+     ],
+     "sk19-4a": [
+      58.043,
+      2.7
+     ],
+     "sk19-9a": [
+      61.043,
+      1.976
+     ],
+     "sk19-5a": [
+      63.319,
+      1.507
+     ],
+     "sk19-7a": [
+      65.127,
+      1.359
+     ],
+     "sk19-6a": [
+      66.785,
+      1.418
+     ],
+     "sk19-10a": [
+      68.503,
+      1.253
+     ]
+    }
+   },
+   "pages": [
+    {
+     "img": "img/story19-1.webp",
+     "text": "Bald ist Weihnachten! Mia, Mil, Max und Mila machen eine Party.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Eine Weihnachtsparty!",
+       "audio": "sk19-1a"
+      }
+     ],
+     "audio": "story19-1",
+     "laut": {
+      "word": "tanne",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story19-2.webp",
+     "text": "Mil malt eine Karte. Auf der Karte ist ein Taxi.",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Für Tonio und Tim!",
+       "audio": "sk19-2a"
+      }
+     ],
+     "audio": "story19-2",
+     "satz": {
+      "s": "mil",
+      "o": "taxi"
+     }
+    },
+    {
+     "img": "img/story19-3.webp",
+     "text": "Mil deckt den Tisch. Er stellt Teller und Tassen hin.",
+     "lines": [
+      {
+       "who": "mil",
+       "text": "Fertig!",
+       "audio": "sk19-3a"
+      }
+     ],
+     "audio": "story19-3",
+     "ask": {
+      "word": "teller",
+      "who": "mil"
+     }
+    },
+    {
+     "img": "img/story19-4.webp",
+     "text": "Wer fehlt noch? Tonio und Tim! Mia nimmt das Telefon und telefoniert.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Hallo Tonio! Komm zu unserer Party!",
+       "audio": "sk19-4a"
+      }
+     ],
+     "audio": "story19-4",
+     "find": {
+      "text": "Wo ist das Telefon? Zeig mal!",
+      "answer": "telefon",
+      "audio": "sf19-telefon",
+      "x": 66,
+      "y": 63,
+      "r": 12
+     }
+    },
+    {
+     "img": "img/story19-5.webp",
+     "text": "Bei Tonio klingelt das Telefon. Tonio telefoniert mit Mia.",
+     "lines": [
+      {
+       "who": "tonio",
+       "text": "Ja, ich komme gern!",
+       "audio": "sk19-5a"
+      }
+     ],
+     "audio": "story19-5",
+     "pos": {
+      "word": "telefon",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story19-6.webp",
+     "text": "Max telefoniert mit Tim. Aber Tim ist traurig.",
+     "lines": [
+      {
+       "who": "tim",
+       "text": "Ich kann nicht tanzen!",
+       "audio": "sk19-6a"
+      }
+     ],
+     "audio": "story19-6"
+    },
+    {
+     "img": "img/story19-7.webp",
+     "text": "Ding-dong! Ein Taxi hält vor der Tür. Da sind Tonio und Tim!",
+     "lines": [
+      {
+       "who": "tonio",
+       "text": "Frohe Weihnachten!",
+       "audio": "sk19-7a"
+      }
+     ],
+     "audio": "story19-7",
+     "find": {
+      "text": "Wo ist die Tür? Zeig mal!",
+      "answer": "tuer",
+      "audio": "sf19-tuer",
+      "x": 67,
+      "y": 48,
+      "r": 18
+     }
+    },
+    {
+     "img": "img/story19-8.webp",
+     "text": "Tonio bringt einen Topf mit Suppe. Tim bringt Tee.",
+     "lines": [
+      {
+       "who": "max",
+       "text": "Lecker!",
+       "audio": "sk19-8a"
+      }
+     ],
+     "audio": "story19-8",
+     "q": {
+      "text": "Was bringt Tonio?",
+      "answer": "topf",
+      "choices": [
+       "topf",
+       "tasse",
+       "tulpe"
+      ],
+      "audio": "sq19-topf"
+     }
+    },
+    {
+     "img": "img/story19-9.webp",
+     "text": "Jetzt kommt Musik! Alle tanzen. Nur Tim tanzt nicht.",
+     "lines": [
+      {
+       "who": "mia",
+       "text": "Komm, Tim! Tanz mit uns!",
+       "audio": "sk19-9a"
+      }
+     ],
+     "audio": "story19-9",
+     "pos": {
+      "word": "ast",
+      "letter": "t"
+     }
+    },
+    {
+     "img": "img/story19-10.webp",
+     "text": "Mila tanzt mit Tim. Eins, zwei, drei! Jetzt tanzt Tim auch. Frohe Weihnachten!",
+     "lines": [
+      {
+       "who": "tim",
+       "text": "Ich kann tanzen!",
+       "audio": "sk19-10a"
+      }
+     ],
+     "audio": "story19-10"
+    }
+   ]
   }
  ]
 }
