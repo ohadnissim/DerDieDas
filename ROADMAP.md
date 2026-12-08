@@ -59,13 +59,14 @@ everything else is built. She finishes sticker sets fast: more sets are welcome,
 7. [x] **Grown-ups fixes**: the sticker "/24" count, the help text; split `index.html` into modules.
 8. [x] **Bugs it found**: `quitSession` / `busy` do not clear H, ZO, EC, MB; `.rooms` is hidden.
 
-## Neon's round-2 ideas (2026-12-08, full text in tools/pending-t/neon-2.txt), waiting for Ohad's pick
-1. [ ] Reading ladder: Silben-Bau, "Lies das Wort", Satz & Bild Profi-Modus.
-2. [ ] Glitzer stickers, visitor quests, new sets (Weltraum, Dinosaurier, Safari).
-3. [ ] Fewer hints: smarter "say first", word-picture Memory, faster Blasen.
-4. [ ] b / p / d tracing in Schreiben, Wort-Werkstatt.
-5. [ ] "Ich lese selbst!" stories, her voice in Mein Buch.
-6. [ ] New-words-per-day setting, plurals, save backup.
+## Neon's round-2 ideas (2026-12-08, full text in tools/pending-t/neon-2.txt)
+**Ohad, 2026-12-08: "All six"** (asked: build all six, or only 1 to 3).
+1. [x] Reading ladder: Silben-Bau, "Lies das Wort", Satz & Bild Profi-Modus.
+2. [x] Glitzer stickers, visitor quests, new sets (Weltraum, Dinosaurier, Safari).
+3. [x] Fewer hints: smarter "say first", word-picture Memory, faster Blasen.
+4. [x] b / p / d tracing in Schreiben, Wort-Werkstatt.
+5. [x] "Ich lese selbst!" stories, her voice in Mein Buch.
+6. [x] New-words-per-day setting, plurals, save backup.
 
 ## Rules for every step
 - Known words first: games use only words she knows; new words are shown on a "Neue Wörter!" card first, at most two a day

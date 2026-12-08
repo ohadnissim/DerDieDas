@@ -935,7 +935,7 @@ textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
 .meetcard .tile,.meetcard .tile img{width:100%;height:100%;object-fit:contain;border-radius:0}
 .meetcard.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .meetword{font:800 clamp(30px,5.6vmin,48px)/1 var(--display);color:var(--ink)}
-.meetword .art.der{color:var(--der,#2F7FD8)}.meetword .art.die{color:var(--die,#D9343A)}.meetword .art.das{color:#E0A800}
+.meetword .art.der{color:var(--der,#2F7FD8)}.meetword .art.die{color:var(--die,#D9343A)}.meetword .art.das{color:var(--das-ink)}
 .gtabs{position:sticky;top:0;z-index:3;display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px;padding:8px 0;background:inherit}
 .gtabs button{flex:1 1 auto;min-width:88px;padding:10px 14px;border-radius:999px;font:800 15px/1 var(--display);color:var(--ink);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px var(--line)}
 .gtabs button[aria-selected="true"]{background:var(--grape);color:#fff;box-shadow:none}
@@ -1329,7 +1329,7 @@ circle.inked{fill:#8E3FC7;stroke:none}
 .wchip{position:absolute;left:50%;bottom:104%;translate:-50% 0;white-space:nowrap;background:#fff;color:#3B2352;border-radius:999px;padding:4px 14px;
   font-family:var(--display);font-weight:800;font-size:clamp(18px,2.8vmin,26px);box-shadow:0 8px 18px rgba(92,38,130,.22);pointer-events:none;
   animation:chip 2.2s cubic-bezier(.3,1.5,.5,1) both;transform:translateZ(40px)}
-.wchip b.der{color:var(--der)} .wchip b.die{color:var(--die)} .wchip b.das{color:#C2A300}
+.wchip b.der{color:var(--der)} .wchip b.die{color:var(--die)} .wchip b.das{color:var(--das-ink)}
 @keyframes chip{0%{opacity:0;scale:.4}12%{opacity:1;scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:.9}}
 .ghouse.wdrag{touch-action:none}
 .ghouse.happy .gorb{animation:happy .6s cubic-bezier(.3,1.6,.5,1)}
@@ -1495,7 +1495,7 @@ circle.inked{fill:#8E3FC7;stroke:none}
   transition:bottom .55s cubic-bezier(.3,1.3,.5,1),translate .55s cubic-bezier(.3,1.3,.5,1),scale .55s cubic-bezier(.3,1.3,.5,1)}
 .bfriend .orb{width:100%}
 .blabel{display:block;margin-top:2px;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(22px,4vmin,34px);line-height:1;color:var(--c)}
-.blabel.der{--c:var(--der)} .blabel.die{--c:var(--die)} .blabel.das{--c:#B08A00}
+.blabel.der{--c:var(--der)} .blabel.die{--c:var(--die)} .blabel.das{--c:var(--das-ink)}
 .bfriend .orb::after{display:none}
 .bfriend.intro{bottom:50%;translate:-50% 50%;scale:2}
 .bfriend.nope{animation:w-nope .5s}
@@ -1512,3 +1512,79 @@ circle.inked{fill:#8E3FC7;stroke:none}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- Neon round 2 (2026-12-08) ---------- */
+/* syllables in turn, like the Silbenmethode at school (deeper than the der / die colours) */
+.sy.s1{color:#1F5FAF} .sy.s2{color:#C23A2E}
+.wtile .pair .sy{font:inherit}
+/* Silben-Bau and Wort-Werkstatt */
+.bstage,.lstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,22px);min-height:0;padding:0 12px}
+.bpic{width:clamp(130px,26vmin,230px);aspect-ratio:1;border-radius:28px;background:var(--paper);box-shadow:0 0 0 3px var(--line),var(--lift);padding:0;overflow:hidden;display:grid;place-items:center}
+.bpic .tile,.bpic .tile img,.lpic .tile,.lpic .tile img{width:100%;height:100%;object-fit:contain;border-radius:0}
+.bpic.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.bslots{display:flex;gap:clamp(8px,1.6vw,14px);justify-content:center;flex-wrap:wrap;position:relative}
+.bslot{min-width:clamp(78px,min(14vw,12vh),120px);height:clamp(70px,min(12vw,11vh),104px);padding:0 10px;box-sizing:border-box;border-radius:22px;border:3px dashed rgba(59,35,82,.28);
+  display:grid;place-items:center;font:800 clamp(40px,min(8vw,8vh),72px)/1 var(--display);color:#3B2352;background:rgba(255,255,255,.4)}
+.bslot.full{border:3px solid #F5D9A0;background:linear-gradient(180deg,#FFFDF6,#FFF1D6)}
+.bslot.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.bcards{display:flex;gap:clamp(10px,2vw,22px);flex-wrap:wrap;justify-content:center;max-width:900px}
+.bcard{min-width:clamp(86px,min(16vw,14vh),140px);padding:clamp(10px,1.8vh,18px) clamp(14px,2vw,24px);border-radius:24px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6);
+  box-shadow:inset 0 0 0 3px #F5D9A0,0 7px 0 #E2BE7A;font:800 clamp(40px,min(8vw,8vh),72px)/1 var(--display);color:#3B2352;transition:opacity .2s,transform .2s}
+.bcard:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px #F5D9A0,0 3px 0 #E2BE7A}
+.bcard.used,.bcard.enter.used{animation:none;opacity:.25;transform:scale(.9);box-shadow:inset 0 0 0 3px #F5D9A0}
+.bcard.miss{animation:w-nope .5s}
+.bcard.hint{box-shadow:0 0 0 6px var(--star),0 7px 0 #E2BE7A;animation:pulse 1s ease-in-out infinite}
+.bcard.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.bstage.ww .bslot{min-width:clamp(58px,min(10vw,9vh),90px)}
+.bstage.ww .bcard{min-width:clamp(64px,min(11vw,10vh),104px)}
+/* Lies das Wort and Eins & Viele */
+.lword{min-width:min(80vw,420px);padding:clamp(14px,2.4vh,24px) clamp(22px,4vw,44px);border-radius:30px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6);
+  box-shadow:inset 0 0 0 3px #F5D9A0,0 7px 0 #E2BE7A;font:800 clamp(52px,min(11vw,10vh),100px)/1.1 var(--display);color:#3B2352;letter-spacing:.02em}
+.lword .sy{position:relative;display:inline-block;padding-bottom:.12em}
+.lword .sy::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:.14em;border:.05em solid currentColor;border-top:0;border-radius:0 0 1em 1em;opacity:.55}
+.lword .art.die{color:var(--die)}
+.lword.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.lstage.pl .lword{min-width:0;width:clamp(110px,20vmin,180px);aspect-ratio:1;padding:0;border-radius:28px;background:var(--grape);box-shadow:0 0 0 3px var(--line),var(--lift);display:grid;place-items:center}
+.lstage.pl .lword .detq{font-size:clamp(56px,11vmin,100px);animation:pulse 1.6s ease-in-out infinite}
+.lstage.pl .lword:has(.lw){width:auto;aspect-ratio:auto;padding:14px 30px;background:linear-gradient(180deg,#FFFDF6,#FFF1D6)}
+.lpics{display:flex;gap:clamp(12px,2.6vw,30px);flex-wrap:wrap;justify-content:center}
+.lpic{width:clamp(130px,min(26vw,28vh),230px);aspect-ratio:1;border-radius:28px;background:var(--paper);box-shadow:0 0 0 3px var(--line),0 7px 0 var(--line);padding:0;overflow:hidden;display:grid;place-items:center}
+.lpic:active{transform:translateY(4px)}
+.lpic.right{box-shadow:0 0 0 6px #3FB37F,0 7px 0 var(--line)}
+.lpic.miss{animation:w-nope .5s}
+.lpic.hint{box-shadow:0 0 0 6px var(--star),0 7px 0 var(--line);animation:pulse 1s ease-in-out infinite}
+.lpic.enter{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.lpic .emo{font-size:clamp(60px,12vmin,110px)}
+#liesEar .earic{font-size:clamp(26px,4vmin,34px)}
+/* Satz & Bild Profi-Modus: the place is a written word, the ear waits for a miss */
+.sbtxt .reb.word{width:auto;height:auto;font-weight:800;color:var(--grape)}
+#sbRows.pro .sbear{visibility:hidden}
+/* Memory level 2: the written word */
+.mword{display:flex;flex-direction:column;align-items:center;gap:.1em;font:800 clamp(18px,3.4vmin,34px)/1.05 var(--display);color:#3B2352;text-align:center;padding:6px;word-break:break-word}
+.mword .art.der{color:var(--der)} .mword .art.die{color:var(--die)} .mword .art.das{color:var(--das-ink)}
+.mcard.lv2.matched .front{box-shadow:0 0 0 6px #3FB37F,var(--lift)}
+/* Glitzer stickers: gold shimmer and a halo */
+.slot.got.glitzer{background:radial-gradient(circle at 50% 40%,#FFF6C8,#FFE07A 60%,#F2C14E);box-shadow:0 0 0 4px #F2C14E,0 0 18px 4px rgba(255,205,70,.65),var(--lift);position:relative;overflow:hidden}
+.slot.got.glitzer::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);animation:glz 3.2s ease-in-out infinite;pointer-events:none}
+.pic.glz{filter:drop-shadow(0 0 6px rgba(255,200,40,.9)) saturate(1.15)}
+.stk.glitzer .in{filter:drop-shadow(0 0 6px rgba(255,210,60,.95)) drop-shadow(0 0 14px rgba(255,190,40,.6))}
+.stoast.glitzer{box-shadow:0 0 0 4px #F2C14E,0 0 24px 6px rgba(255,205,70,.7),var(--lift);background:linear-gradient(180deg,#FFF8D8,#FFE9A0)}
+@keyframes glz{0%,60%{translate:-60% 0}100%{translate:60% 0}}
+/* a friend's wish: three stickers with the same article */
+.vwant.quest{display:grid;place-items:center}
+.vwant.quest .qart{font:800 clamp(14px,2.6vmin,26px)/1 var(--display)}
+.vwant.quest .qart.der{color:var(--der)} .vwant.quest .qart.die{color:var(--die)} .vwant.quest .qart.das{color:var(--das-ink)}
+.vwant.quest .qn{position:absolute;right:4%;top:2%;min-width:1.6em;height:1.6em;border-radius:50%;background:var(--star);color:#3B2352;font:800 clamp(11px,1.8vmin,18px)/1.6em var(--display);text-align:center}
+.vwant.quest .qn.wiggle{animation:wiggle .6s ease}
+/* Blasen Schnell-Modus */
+#bubbles.fast .bfriend::after{content:"⚡";position:absolute;right:-6px;top:-10px;font-size:28px}
+/* Ich lese selbst: a dot under each vowel, one dot is one syllable */
+.sself.on{background:var(--grape);color:#fff}
+.stext.self .sk{position:relative}
+.stext.self .sk::after{content:"";position:absolute;left:50%;bottom:-.16em;width:.2em;height:.2em;border-radius:50%;background:currentColor;opacity:.5;translate:-50% 0}
+.stext.self .nb{cursor:pointer;border-radius:8px;transition:background .2s}
+.stext.self .nb.hi{background:rgba(255,225,90,.6)}
+.stext.self{line-height:1.6}
+#mbMic.rec{background:#E2553F;color:#fff;animation:pulse 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.slot.got.glitzer::after,.bcard.hint,.lpic.hint,#mbMic.rec{animation:none}}
+.stext.self .syw{white-space:nowrap}
