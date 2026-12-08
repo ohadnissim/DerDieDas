@@ -1292,8 +1292,10 @@ circle.inked{fill:#8E3FC7;stroke:none}
 .wend{display:flex;gap:12px}
 #nightBtn.on{background:#2B2560;color:#FFE27A}
 /* islands to fly to */
-.islands{position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left));top:44%;transform:translateY(-50%);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
-.inav{position:relative;width:clamp(44px,min(8.5vmin,7.4vh),76px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+/* the island column sits between the top bar and the tray, so it never covers the back button (10 islands since round 2) */
+.islands{position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left));--itop:calc(max(14px,env(safe-area-inset-top)) + 72px);--ibot:calc(max(12px,env(safe-area-inset-bottom)) + clamp(96px,14vmin,124px) + 12px);
+  --igap:clamp(6px,1.2vh,14px);top:var(--itop);bottom:var(--ibot);display:flex;flex-direction:column;justify-content:center;gap:var(--igap)}
+.inav{position:relative;--isz:clamp(30px,min(8.5vmin,7.4vh,(100vh - var(--itop) - var(--ibot) - 9 * var(--igap)) / 10),76px);width:var(--isz);height:var(--isz);flex:none;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:var(--lift);display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .inav img{width:76%;height:76%;object-fit:contain;pointer-events:none}
 .inav.on{box-shadow:0 0 0 5px var(--star),var(--lift);transform:scale(1.08)}
