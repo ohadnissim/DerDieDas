@@ -49,7 +49,7 @@ PR as a draft until the assets are made the usual way.
   this one is <the island>. The top surface stays big, flat and mostly empty …". Two takes, keep the better one. Every
   sticker also has a cut-out, `img/cut-<id>.webp`: the sticker picture through Higgsfield `image_background_remover`
   (keeps the white die-cut edge), alpha under 10 dropped, trimmed with a 6 px margin, WebP q82. A new sticker set needs
-  its island, its cut-outs and an entry in `ISLANDS` in `index.html`.
+  its island, its cut-outs and an entry in `ISLANDS` in `js/app.js`.
   A new island also needs its two visitor spots (front edge, left and right) in `VISIT_SPOTS`.
 - **Mila's tree** (`img/mila-tree.webp`, 2400×1792 WebP q80) and its pictures: the leaf `img/leaf.webp` and Mila growing,
   `img/mila-2.webp` to `img/mila-5.webp` (bigger, chubby, cocoon, butterfly). Higgsfield `nano_banana_flash`, the story
@@ -94,7 +94,7 @@ the word must be in `LAUT_WORDS` for that letter and in the page's picture). The
 
 ## Where audio goes
 - Each word: `w-<id>` (with its article), `n-<id>` (the word alone), `q-<id>-der|die|das` (said as a question) and
-  `st-den-<id>` for der-words. These are packed into `audio/pw-<id>.mp3` and listed in `PACKS` in `index.html`.
+  `st-den-<id>` for der-words. These are packed into `audio/pw-<id>.mp3` and listed in `PACKS` in `js/app.js`.
 - Max's claims: `x-max-<id>-<article>`, listed in `MAX_CLAIMS`.
 - Sätze: one recording per sentence. `SENT_T` holds `[start, length, time of "malt", time of second article, file?]`.
 - Stories: one sprite file `audio/sp-storyN.mp3`, mapped in `data/stories.json`.
@@ -106,12 +106,12 @@ the word must be in `LAUT_WORDS` for that letter and in the page's picture). The
 - Seed Audio can't say every word: for Arzt every take came out as "der A", so Arzt has no Max claim. Check Max's and Mil's
   clips with a real speech-to-text run (attach the pushed pack's raw GitHub URL, then `creative_transcribe_audio`), not with
   the transcript of an ElevenLabs TTS take: that one only lines up the prompt text (it even keeps the `<break>` tags).
-- Lines written but not recorded yet go in `PENDING` in `index.html`, so the app uses the device voice until they exist.
+- Lines written but not recorded yet go in `PENDING` in `js/app.js`, so the app uses the device voice until they exist.
 - Every sticker says its word (Mila): themed ones are `stk-<set>-<id>` in `pk-stk`; the first stickers' words are in
   `FIRST_WORDS` (`stk-<id>` in `pk-stk-first`, or an existing clip of the same word).
 
 ## The Laden
-`LADEN` in `index.html` lists what she can buy: `welt` things go into her island tray like stickers (`img/stk-laden-<id>.webp`,
+`LADEN` in `js/app.js` lists what she can buy: `welt` things go into her island tray like stickers (`img/stk-laden-<id>.webp`,
 cut-out `img/cut-laden-<id>.webp`, made like the stickers), `konfetti`, `farbe` (CSS under `data-farbe`), and `insel` (an island
 with `shop:` in `ISLANDS`, opened by buying it). Each has a shopkeeper line that says its price (`ld-<id>` in `pk-laden`).
 A `gift:` on an item is a `welt` thing that comes with it (marked `extra`, so it has no card of its own; `normalizeProgress` hands it out if she bought the item before the gift existed). Buying takes `progress.stars` only; `progress.owned`, `farbe` and `konfetti` hold what she has.
@@ -124,7 +124,7 @@ Home icons are `img/ic-<name>.webp`: Higgsfield `nano_banana_flash` with the sto
   2 × `W_HALF`. The t's bar stays centred on the middle line.
 
 ## Halloween
-- From 15 October to 2 November (`HW_SEASON` in `index.html`; `?halloween=1` / `?halloween=0` force it for testing)
+- From 15 October to 2 November (`HW_SEASON` in `js/app.js`; `?halloween=1` / `?halloween=0` force it for testing)
   everyone dresses up, unless she picked another Laden colour; the Laden colour Kürbisnacht (`farbe-halloween`) keeps it all
   year. `hwDress()` sets `data-hw` on the root: orange and purple background with floating bats and pumpkins (`.hwfly`), the
   der/die/das circles in costume (a `.hw` span: vampire, witch hat, black cat), and every picture listed in `HW_IMG` swapped
@@ -187,7 +187,7 @@ Home icons are `img/ic-<name>.webp`: Higgsfield `nano_banana_flash` with the sto
   gezischt, wie eine Schlange!").
 - Mouth guide: `img/mund-sch|s|ich|ach.webp` (Mila's head, Higgsfield `nano_banana_flash` with the story style and Mila
   references, "close-up … showing clearly how to make a sound with the mouth: …", two takes, `image_background_remover`, cropped to
-  the head, 512 px). `MUND` in `index.html`; the Sch-Lok bubble shows the Sch mouth, and S → Sch when the meter or model heard Sss.
+  the head, 512 px). `MUND` in `js/app.js`; the Sch-Lok bubble shows the Sch mouth, and S → Sch when the meter or model heard Sss.
 - When TTS has to say "Sch" or "S" alone, write "Schhh" / "Sss", or it spells the letters.
 
 ## Lesen (removed)
@@ -206,7 +206,7 @@ Home icons are `img/ic-<name>.webp`: Higgsfield `nano_banana_flash` with the sto
 - `phon.js`: facebook/wav2vec2-lv-60-espeak-cv-ft, the onnx-community **q4** build, through transformers.js 3.5.1 from jsDelivr
   (WebGPU when there is one, else WASM). Not q4f16: on WebGPU it lost almost every sound. For a known word it scores the right
   sounds against the likely mistake (CTC log-likelihood, `phonMargin`); above 0 means the right way fits better.
-- `PHON_IPA` in `index.html` (espeak-ng `-v de --ipa`, stress kept, `phon.js` drops it and splits into the model's tokens);
+- `PHON_IPA` in `js/app.js` (espeak-ng `-v de --ipa`, stress kept, `phon.js` drops it and splits into the model's tokens);
   the mistake is every ʃ made an s. A new Sch-Lok word needs its line there.
 - Off until a grown-up switches it on (`state.settings.phon`); it loads when the Sch-Lok opens (`phonStart`). In `slSayCheck`
   the meter still listens, and when it heard a hiss the model's verdict replaces the meter's. Her scores go to
@@ -241,22 +241,37 @@ vowels (German b/d/g come out as unaspirated p/t/k, p/t/k as ph/th/kh). Two spel
 Bie"); the better clear take was kept. Not yet clear: Be, Pe, Pi, Bo, Po and the R and F syllables. Ohad should still
 listen to Ba / Pa / Da on the iPad once.
 
-## Satz & Bild (built, hidden until its pictures exist)
+## Satz & Bild
 From the "Welcher Text passt zum Bild?" sheet: a picture, three sentences, the wrong two differ by im / am or by who.
 `sbScreen`, 12 scenes in `SB_SCENES`, picture `img/sb-<id>.webp`, all 43 clips in `pk-sb`. Mila first reads all three
-(ear buttons), then she picks; a miss explains `sb-im` / `sb-am` / `sb-wer`. The home tile `sbBtn` is `hidden` until the
-12 scene pictures are made (Higgsfield was out of credits on 2026-12-08): then unhide it and add it to the map.
+(ear buttons), then she picks; a miss explains `sb-im` / `sb-am` / `sb-wer`. In the Lesen room.
 
-## Waiting for Higgsfield credits (2026-12-08: the account had 0.02 credits)
-Everything is ready in `tools/pending-t/` (run `gen.py` from there; it writes to the app):
-- `jobs-sb.json`: the 12 Satz & Bild scenes → then unhide `sbBtn`.
-- `jobs-story.json` + `stories-new.json`: stories 17 "Tee für den Tiger" and 18 "Wo ist der Hut?" (10 pages each, text,
-  find targets and Mia lines). Mila and Mia audio are recorded (`audio/sp-story17.mp3`, `sp-story18.mp3`, kept out of git
-  until the pictures exist). Still to do: the Mil/Max lines (`pk-sk17`), find x/y/r from the pictures, `stories.json`.
-- `jobs-stk.json`: 9 new Christmas stickers for the existing "weihnachten" set and the two tile icons (`ic-satzbild`,
-  `ic-silben`, now a glyph). Five sticker takes are already made and picked in `gen/` (Weihnachtsmann, Schneemann, Engel,
-  Eisbär, Mütze): they still need the cut-out and Mila's `stk-weihnachten-<id>` clips.
-- Cards still on emoji: Teller, Tomate, Tee, Treppe, Ente, Tulpe (Tasse uses `x-tasse.webp`).
+## Every picture must match its sentence (Ohad, 2026-12-08)
+"the ball is from the wrong side of the net. when we make those images, we have to make sure they are correct."
+After every take, zoom on the relation the sentence is about (ball vs net lines, on vs next to the bed, the colour the
+text names) and read it against the text before picking. If both takes fail, rewrite the prompt: name the camera angle and
+say what must NOT be in front ("no net between the viewer and the ball"), and retake. `gen.py` skips a take whose file
+already exists in `gen/`: move the old takes aside first. No lettering in pictures ("CRASH!" takes are out).
+
+## Home (Neon round 1, 2026-12-08)
+- **Heute mit Mila**: a path of 3 stones and a chest (`progress.today`). Stone 1 a word game, stone 2 the focus game
+  (`todayFocus()`: Silben / Anlaute / Wo hörst du?, or `settings.focus` set in grown-ups), stone 3 a new story or Satz & Bild.
+  After a game the done screen ticks the stone and shows **Weiter** (`doneNext`) to the next one. The chest gives 3 leaves.
+- **Three doors**: Wörter, Lesen & Laute (with the inner room "Laute hören": Wo hörst du?, Anfang/Ende, Detektiv),
+  Meine Welt. `roomScreen`, `openRoom()`, `goHome()` returns to the room she came from. "Stimmt das?" sits in Wörter with a
+  "Mit Mama/Papa" tag.
+- **Gift leaves**: every finished game adds one (`progress.gift`); opening Mila's tree feeds them to her.
+- **Phonics**: `progress.phon = { letter: [right, wrong] }` from Anlaute, Wo hörst du? and Detektiv; with `progress.sil`
+  it fills the grown-ups "Reading & sounds" box.
+- Mila's lines for all this are `pk-home` (door-*, hm-*, gl-danke).
+- Laden prices were lowered on 2026-12-08 (Zuckerinsel 700, the rest about 60 %); stars per sticker stay 30. The price
+  lines are re-recorded in `pk-ldp` (later packs override earlier keys).
+
+## Files
+`index.html` is the markup only; styles are `css/app.css`, the app is `js/app.js` (one classic script, no build step;
+`PACKS`, `CLIP_TEXT`, `LADEN`, `SB_SCENES` and the word lists live there). `tools/make_week.py` edits `js/app.js`.
+`app/scripts/copy-web.sh` copies `css/` and `js/` into the iOS bundle. Bump the `?v=` on both links in `js/app.js`
+when they change, so phones don't keep an old copy.
 
 ## Known words first (Ohad, 2026-11-25)
 "We have to make sure to currently use words she knows … happy to introduce slowly new words, but we cant stir too far away."
@@ -312,7 +327,7 @@ to the sheet. Stories, Max's claims and Mil/Max lines are still made by hand. `-
 Higgsfield replies also list the reference images: read `result_url`, never the first link in the reply.
 `data/words.json` (bump `version`) and `data/stories.json`. When the list changes, the previous week's words move to
 review; build them into `index.html` the way `M_WORDS` and `I_WORDS` are.
-Every game picks its words with `mixWords` in `index.html`: this week's words she hasn't learned yet (the ones she finds
+Every game picks its words with `mixWords` in `js/app.js`: this week's words she hasn't learned yet (the ones she finds
 tricky always come along), plus a few older words she still struggles with (`reviewWords`). Learned words only fill a game
 up when there are too few others. A new game should pick its words the same way, so it follows the new list on its own,
 and count her answers with `scoreWord` (the first answer to each word in a round). Like Duolingo, a word is learned after

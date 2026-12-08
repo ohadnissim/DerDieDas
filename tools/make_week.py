@@ -6,8 +6,8 @@ Claude reads the photo of the school sheet and writes the list; this tool makes 
     --pick says otherwise; a crop of the sheet's own drawing in --refs/<id>.png is used as the first reference when it exists),
   - Mila's recordings for each word: w- ("der Bär"), n- ("Bär"), q-…-der/die/das ("der Bär?"), and st-den- for der-words
     ("den Bären"), ElevenLabs PCM, the CLAUDE.md processing, each checked with speech-to-text, packed into audio/pw-<id>.mp3,
-  - data/words.json (the new week, version + 1), and in index.html: PACKS, NOUN_IDS, DEN_IDS and AUDIO_V; the previous week's
-    words are built into index.html (const <LETTER>_WORDS, added to KNOWN_WORDS) the way M_WORDS and I_WORDS are, so they keep
+  - data/words.json (the new week, version + 1), and in js/app.js: PACKS, NOUN_IDS, DEN_IDS and AUDIO_V; the previous week's
+    words are built into js/app.js (const <LETTER>_WORDS, added to KNOWN_WORDS) the way M_WORDS and I_WORDS are, so they keep
     working as review words after words.json moves on.
 
   python3 tools/make_week.py week.txt --title "Wortschatz B,b" [--letter b] [--refs dir] [--pick bär=2,ball=1] [--dry]
@@ -189,8 +189,8 @@ def main():
            "words": [{"id": w["id"], "noun": w["noun"], "article": w["article"], "emoji": w["emoji"], "rec": True, **({"pic": w["pic"]} if w.get("pic") else {})} for w in words]}
     json.dump(new, open(wj, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     prev = [w for w in old.get("words", []) if w.get("id")]
-    # index.html: packs, noun ids, den ids, audio version
-    p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
+    # js/app.js: packs, noun ids, den ids, audio version
+    p = os.path.join(ROOT, "js", "app.js"); s = open(p, encoding="utf-8").read()
     for name, m in packs.items():
         s = re.sub(r',"' + re.escape(name) + r'":\{[^}]*\}', "", s)   # a re-run replaces the word's old pack entry
         s = s.replace("}/*END*/", "," + json.dumps(name) + ":" + json.dumps(m, separators=(",", ":")) + "}/*END*/", 1)
@@ -208,7 +208,7 @@ def main():
             s = s.replace("const KNOWN_WORDS = () => normalizeWords([", row + "const KNOWN_WORDS = () => normalizeWords([..." + name + ", ", 1)
             print(f"last week's {len(prev)} words built in as {name}")
     open(p, "w", encoding="utf-8").write(s)
-    print(f"data/words.json → version {new['version']} ({a.title}); index.html updated; review the cards in {a.work}")
+    print(f"data/words.json → version {new['version']} ({a.title}); js/app.js updated; review the cards in {a.work}")
     if wrong:
         print("Read back differently (listen, re-record by deleting the .pcm in --work and running again):")
         for x in wrong:
